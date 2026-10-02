@@ -210,7 +210,7 @@ body {
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px var(--accent-glow));
 }
 
-/* About Section Frameless Seamless Portrait */
+/* About Section Clean Portrait Presentation (Studio Contrast in Dark and Light) */
 .about-frameless-container {
   position: relative;
   display: flex;
@@ -239,10 +239,12 @@ body {
 .about-frameless-img-wrap {
   position: relative;
   width: 100%;
-  overflow: visible;
+  overflow: hidden;
   z-index: 2;
-  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 98%);
-  mask-image: linear-gradient(to bottom, black 82%, transparent 98%);
+  border-radius: 1.5rem;
+  background-color: #0b0d0e;
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border-color);
 }
 
 .about-frameless-img {
@@ -250,9 +252,8 @@ body {
   height: auto;
   max-height: 480px;
   object-fit: contain;
-  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+  display: block;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  border-radius: 1.5rem;
 }
 
 .about-frameless-container:hover .about-frameless-img {
@@ -265,15 +266,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.1rem;
   border-radius: 9999px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-soft);
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  font-weight: 600;
   color: var(--text-primary);
-  margin-top: -1.5rem;
+  margin-top: -1.25rem;
   transition: all 0.2s ease;
 }
 

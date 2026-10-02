@@ -410,13 +410,13 @@ function renderAbout(about, personal) {
   container.innerHTML = `
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       
-      <!-- Left Column: Frameless Organic Profile Portrait Looking Towards Text -->
+      <!-- Left Column: Clean Profile Portrait Looking Towards Text -->
       <div class="lg:col-span-4 flex flex-col items-center sticky top-24">
         <div class="about-frameless-container">
           <!-- Ambient Backlight -->
           <div class="about-frameless-glow"></div>
           
-          <!-- Cutout Image with Bottom Gradient Blend -->
+          <!-- Image Box with Clean Studio Contrast -->
           <div class="about-frameless-img-wrap">
             <img src="${aboutAvatar}" alt="${escapeHtml(personal.fullName)} Profile" 
                  class="about-frameless-img" />
@@ -425,19 +425,23 @@ function renderAbout(about, personal) {
           <!-- Minimal Floating Metadata Badge -->
           <div class="about-floating-badge">
             <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)] animate-pulse"></span>
-            <span>B.Sc. Eng (Hons) EE &bull; Top 5%</span>
+            <span>${escapeHtml(about.badgeText || 'B.Sc. Eng (Hons) EEE • Final Year')}</span>
           </div>
         </div>
 
         <!-- Quick Credentials Info below -->
-        <div class="w-full mt-6 grid grid-cols-2 gap-2 text-left">
-          <div class="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)]">
+        <div class="w-full mt-6 grid grid-cols-1 gap-2.5 text-left">
+          <div class="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)]">
             <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">Department</span>
-            <span class="text-xs font-bold font-heading text-[var(--text-primary)]">Electrical Eng</span>
+            <span class="text-xs sm:text-sm font-bold font-heading text-[var(--text-primary)] leading-tight mt-0.5 block">
+              ${escapeHtml(about.departmentName || 'Department of Electrical & Electronic Engineering')}
+            </span>
           </div>
-          <div class="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)]">
+          <div class="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)]">
             <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">University</span>
-            <span class="text-xs font-bold font-heading text-[var(--text-primary)]">UoM, Sri Lanka</span>
+            <span class="text-xs sm:text-sm font-bold font-heading text-[var(--text-primary)] leading-tight mt-0.5 block">
+              ${escapeHtml(about.universityName || 'University of Peradeniya')}
+            </span>
           </div>
         </div>
       </div>

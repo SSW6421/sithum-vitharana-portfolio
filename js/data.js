@@ -22,7 +22,7 @@ const portfolioData = {
     // Hero Section specific copy
     heroIntroPrefix: "Introducing",
     heroHeadline: "Electrical & Electronic Engineer, based in Sri Lanka.",
-    heroBio: "Third-year undergraduate at the University of Peradeniya focusing on Electronics, Robotics, Embedded Systems, and Intelligent System Design. Experienced in national and international engineering competitions with multiple awards.",
+    heroBio: "Final-year Electrical and Electronic Engineering undergraduate at the University of Peradeniya focusing on Electronics, Robotics, Embedded Systems, and Intelligent System Design. Experienced in national and international engineering competitions with multiple awards.",
     heroCtaText: "Explore My Works",
     heroCtaTarget: "#projects",
     
@@ -75,8 +75,8 @@ const portfolioData = {
   heroStats: [
     { label: "Engineering Major", value: "B.Sc. Eng (Hons) EEE" },
     { label: "Institution", value: "Univ. of Peradeniya" },
-    { label: "Academic Standing", value: "GPA: 3.51 (Top Tier)" },
-    { label: "A/L Merit", value: "3A (z-score: 2.0306)" }
+    { label: "Academic Standing", value: "GPA: 3.68" },
+    { label: "G.C.E. Advanced Level", value: "3A (z-score: 2.0306)" }
   ],
 
   // ----------------------------------------------------------------------------
@@ -85,9 +85,12 @@ const portfolioData = {
   about: {
     title: "About Me",
     subtitle: "ENGINEERING PHILOSOPHY & ACADEMIC BACKGROUND",
-    avatar: "assets/images/sithum-hero-side.png", // Clean side-profile portrait looking towards content
+    avatar: "assets/images/sithum-side.jpg", // Original side-profile photo as provided
+    badgeText: "B.Sc. Eng (Hons) EEE • Final Year",
+    departmentName: "Department of Electrical & Electronic Engineering",
+    universityName: "University of Peradeniya",
     paragraphs: [
-      "I am a third-year Electrical and Electronic Engineering undergraduate at the University of Peradeniya with a strong passion for Electronics, Robotics, Embedded Systems, and Intelligent Product Development.",
+      "I am a final-year Electrical and Electronic Engineering undergraduate at the University of Peradeniya with a strong passion for Electronics, Robotics, Embedded Systems, and Intelligent Product Development.",
       "My practical and academic experience spans multidisciplinary engineering challenges—including biomedical signal processing, autonomous underwater robotics, IoT telemetry, and custom sensor instrumentation. I enjoy taking complex engineering systems from foundational circuit architecture and PCB design to real-time firmware execution and field testing.",
       "As an active participant in national and international engineering competitions (such as SAUVC Singapore, UPAA USA, and SLIoT), I thrive in collaborative, high-stakes technical environments and aspire to gain international industrial research experience."
     ],
@@ -96,7 +99,7 @@ const portfolioData = {
         degree: "B.Sc. (Hons) in Electrical and Electronic Engineering",
         institution: "University of Peradeniya, Sri Lanka",
         period: "June 2023 – August 2027 (Expected)",
-        gpa: "Current GPA: 3.51 / 4.00 (Through 5th Semester)",
+        gpa: "Current GPA: 3.68 / 4.00",
         highlights: [
           "Specialization in Embedded Systems, Control Systems, Signal Processing, Power Electronics, and Robotics.",
           "Elected Secretary of the Electrical & Electronic Engineering Society (UoP) and 2nd Year Department Representative."
@@ -525,7 +528,7 @@ const portfolioData = {
     phone: "+94 76 430 4439",
     location: "Department of Electrical & Electronic Engineering, University of Peradeniya, Sri Lanka",
     formAction: "https://formspree.io/f/placeholder",
-    availability: "Currently open for International Engineering Internships (2026/2027) & Research Collaborations."
+    availability: "Currently open for International Engineering Internships & Research Collaborations."
   },
 
   // ----------------------------------------------------------------------------
