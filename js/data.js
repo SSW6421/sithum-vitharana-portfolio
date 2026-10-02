@@ -2,9 +2,8 @@
  * ==============================================================================
  * PORTFOLIO DATA STORE (data.js)
  * ==============================================================================
- * All content rendered across the portfolio is managed centrally in this file.
- * To update any section (Hero, About, Projects, Timeline, Skills, etc.), simply
- * modify the corresponding object or array below.
+ * Authentic Profile & Academic Portfolio for Sithum Vitharana
+ * Department of Electrical & Electronic Engineering, University of Peradeniya
  * ==============================================================================
  */
 
@@ -17,50 +16,55 @@ const portfolioData = {
     lastName: "Vitharana",
     fullName: "Sithum Vitharana",
     role: "Electrical & Electronic Engineering Undergraduate",
-    institution: "Faculty of Engineering, University of Moratuwa",
-    location: "Colombo, Sri Lanka",
+    institution: "Department of Electrical & Electronic Engineering, University of Peradeniya",
+    location: "Colombo / Peradeniya, Sri Lanka",
     
     // Hero Section specific copy
     heroIntroPrefix: "Introducing",
-    heroHeadline: "Electrical & Electronic Engineer, based in Colombo.",
-    heroBio: "I engineer high-reliability embedded firmware, precision analog & power circuitry, and intelligent control systems. Constantly exploring the edge between hardware architecture and computational intelligence.",
-    heroCtaText: "Explore My Work",
+    heroHeadline: "Electrical & Electronic Engineer, based in Sri Lanka.",
+    heroBio: "Third-year undergraduate at the University of Peradeniya focusing on Electronics, Robotics, Embedded Systems, and Intelligent System Design. Experienced in national and international engineering competitions with multiple awards.",
+    heroCtaText: "Explore My Works",
     heroCtaTarget: "#projects",
     
     status: {
       isAvailable: true,
-      text: "Open for Research Internships & Engineering Collaborations",
+      text: "Open for International Internships & Research Collaborations",
     },
     
-    // Portrait image for the hero section (Front-Facing in Suit)
-    avatar: "assets/images/sithum-portrait.png",
+    // Portrait image references
+    avatar: "assets/images/sithum-portrait.png", // Front-facing suit portrait in Hero
     cvPath: "assets/cv/Sithum_Vitharana_CV.pdf",
+    
+    // Contact & Profile URLs
+    email: "ssw6421@gmail.com",
+    phone: "+94 76 430 4439",
+    portfolioWebsite: "https://sites.google.com/view/sithumvitharana-fyp/",
     
     // Social / Professional profile links
     socialLinks: [
       {
         platform: "LinkedIn",
-        url: "https://linkedin.com",
+        url: "https://www.linkedin.com/in/sithum-vitharana",
         icon: "linkedin",
-        ariaLabel: "View LinkedIn Profile"
+        ariaLabel: "View Sithum's LinkedIn Profile"
+      },
+      {
+        platform: "Email",
+        url: "mailto:ssw6421@gmail.com",
+        icon: "mail",
+        ariaLabel: "Send an Email to Sithum"
       },
       {
         platform: "GitHub",
         url: "https://github.com",
         icon: "github",
-        ariaLabel: "View GitHub Profile"
+        ariaLabel: "View GitHub Repository"
       },
       {
-        platform: "Email",
-        url: "mailto:sithum.vitharana.placeholder@gmail.com",
-        icon: "mail",
-        ariaLabel: "Send an Email"
-      },
-      {
-        platform: "ResearchGate",
-        url: "https://researchgate.net",
+        platform: "Research Portfolio",
+        url: "https://sites.google.com/view/sithumvitharana-fyp/",
         icon: "book-open",
-        ariaLabel: "View ResearchGate Profile"
+        ariaLabel: "View Academic Project Portfolio"
       }
     ]
   },
@@ -69,10 +73,10 @@ const portfolioData = {
   // 2. HERO HIGHLIGHT STATS
   // ----------------------------------------------------------------------------
   heroStats: [
-    { label: "Engineering Major", value: "B.Sc. Eng (Hons) EE" },
-    { label: "Focus Areas", value: "Embedded Systems & Control" },
-    { label: "Key Projects", value: "08+ Built" },
-    { label: "Academic Standing", value: "Dean's List Honoree" }
+    { label: "Engineering Major", value: "B.Sc. Eng (Hons) EEE" },
+    { label: "Institution", value: "Univ. of Peradeniya" },
+    { label: "Academic Standing", value: "GPA: 3.51 (Top Tier)" },
+    { label: "A/L Merit", value: "3A (z-score: 2.0306)" }
   ],
 
   // ----------------------------------------------------------------------------
@@ -80,318 +84,459 @@ const portfolioData = {
   // ----------------------------------------------------------------------------
   about: {
     title: "About Me",
-    subtitle: "ACADEMIC BACKGROUND & ENGINEERING PHILOSOPHY",
-    avatar: "assets/images/sithum-hero-side.png",
+    subtitle: "ENGINEERING PHILOSOPHY & ACADEMIC BACKGROUND",
+    avatar: "assets/images/sithum-hero-side.png", // Clean side-profile portrait looking towards content
     paragraphs: [
-      "I am an Electrical and Electronic Engineering undergraduate dedicated to understanding physical systems at their fundamental level and translating theoretical principles into reliable hardware and firmware.",
-      "My core academic and practical interests lie at the intersection of embedded microcontrollers, power electronics, digital signal processing, and robotics. I enjoy working through the entire design lifecycle—from schematic capture and PCB layout to low-level C/C++ firmware development and testing.",
-      "Currently exploring efficient control algorithms, IoT-enabled power monitoring systems, and hardware-accelerated computation. Always eager to collaborate on challenging multidisciplinary engineering problems."
+      "I am a third-year Electrical and Electronic Engineering undergraduate at the University of Peradeniya with a strong passion for Electronics, Robotics, Embedded Systems, and Intelligent Product Development.",
+      "My practical and academic experience spans multidisciplinary engineering challenges—including biomedical signal processing, autonomous underwater robotics, IoT telemetry, and custom sensor instrumentation. I enjoy taking complex engineering systems from foundational circuit architecture and PCB design to real-time firmware execution and field testing.",
+      "As an active participant in national and international engineering competitions (such as SAUVC Singapore, UPAA USA, and SLIoT), I thrive in collaborative, high-stakes technical environments and aspire to gain international industrial research experience."
     ],
     education: [
       {
-        degree: "B.Sc. (Hons) in Electrical & Electronic Engineering",
-        institution: "University of Moratuwa",
-        period: "2023 – Present (Expected 2027)",
-        gpa: "GPA: 3.92 / 4.00 (Ranked Top 5%)",
+        degree: "B.Sc. (Hons) in Electrical and Electronic Engineering",
+        institution: "University of Peradeniya, Sri Lanka",
+        period: "June 2023 – August 2027 (Expected)",
+        gpa: "Current GPA: 3.51 / 4.00 (Through 5th Semester)",
         highlights: [
-          "Relevant Coursework: Microcontrollers & Embedded Systems, Signals & Systems, Power Electronics, Analog Circuit Design, Control Systems Engineering, Digital Logic Design.",
-          "Dean's Commendation for Academic Excellence across multiple semesters."
+          "Specialization in Embedded Systems, Control Systems, Signal Processing, Power Electronics, and Robotics.",
+          "Elected Secretary of the Electrical & Electronic Engineering Society (UoP) and 2nd Year Department Representative."
         ]
       },
       {
         degree: "G.C.E. Advanced Level (Physical Science Stream)",
-        institution: "Ananda College, Colombo",
-        period: "2019 – 2021",
-        gpa: "3 As (Island Rank: Top 50)",
+        institution: "Ananda College, Colombo 10",
+        period: "2013 – 2022",
+        gpa: "3 As (Island z-score: 2.0306)",
         highlights: [
-          "Distinction in Combined Mathematics, Higher Physics, and Chemistry.",
-          "Captain of the College Science and Astronomy Society."
+          "Distinctions in Combined Mathematics, Higher Physics, and Chemistry.",
+          "Vice President of the Ananda College Science Union and Physics Subject Coordinator."
         ]
       }
     ],
     researchInterests: [
-      "Real-Time Embedded Firmware (ARM Cortex-M / RTOS)",
-      "Power Converters & Smart Grid Monitoring",
-      "Model Predictive Control & Robotics Kinematics",
-      "Low-Power IoT Telemetry & Industrial Sensors",
-      "FPGA-Based Digital System Design"
+      "Biomedical Signal Processing & Neural Interfaces (sEMG)",
+      "Autonomous Robotics & Computer Vision (AUV / ROV)",
+      "Embedded Systems & Real-Time Firmware (C/C++, Verilog)",
+      "IoT Telemetry, Smart Grid & Renewable Energy Management",
+      "Precision Non-Contact Electromagnetic Sensors & PCB EDA"
     ]
   },
 
   // ----------------------------------------------------------------------------
-  // 4. PROJECTS SECTION
+  // 4. TECHNICAL PROJECTS
   // ----------------------------------------------------------------------------
   projects: [
     {
-      id: "project-1",
-      title: "Autonomous Grid-Tied Solar Inverter with MPPT & Telemetry",
-      category: "Power Electronics & Embedded",
+      id: "project-emg-prosthetic",
+      title: "EMG-Based Prosthetic Hand Control System",
+      category: "Biomedical Signal Processing & Robotics",
       featured: true,
-      summary: "Designed and implemented a 500W pure sine wave inverter featuring Perturb & Observe MPPT tracking, STM32 real-time control, and CAN-bus telemetry.",
-      image: "assets/images/project-inverter.svg",
-      tags: ["STM32", "Power Electronics", "Altium Designer", "C/C++", "FreeRTOS", "CAN Bus"],
-      demoUrl: "https://github.com",
-      githubUrl: "https://github.com",
-      fullDetails: {
-        problemStatement: "Small-scale renewable setups often suffer from inefficient power conversion during partial shading and lack robust hardware-level overcurrent/thermal protection diagnostics.",
-        architecture: "Employed a two-stage topology: a synchronous boost converter for MPPT voltage stepping followed by a full-bridge H-bridge SPWM DC-AC inverter driven by isolated gate drivers.",
-        keyFeatures: [
-          "94.2% peak conversion efficiency with 20kHz SPWM switching frequency.",
-          "Dual-core interrupt handling on STM32F4 for sub-millisecond fault cut-off.",
-          "Custom 4-layer PCB with dedicated power plane thermal relief and low EMI footprint.",
-          "Real-time OLED diagnostic HUD and remote CAN bus telemetry uplink."
-        ],
-        outcomes: "Successfully validated on laboratory resistive/inductive loads with THD under 3.2% conforming to grid standards."
-      }
-    },
-    {
-      id: "project-2",
-      title: "Dual-Axis Robotic Arm with Inverse Kinematics on FPGA",
-      category: "Robotics & Digital Systems",
-      featured: false,
-      summary: "Hardware-accelerated coordinate computation and closed-loop PID servo positioning implemented in Verilog on a Xilinx Artix-7 FPGA.",
+      summary: "Biomedical signal processing pipeline utilizing surface EMG (sEMG) for intuitive prosthetic hand manipulation with ML-based gesture classification.",
       image: "assets/images/project-robotics.svg",
-      tags: ["Verilog", "FPGA", "Xilinx Vivado", "Control Systems", "MATLAB / Simulink"],
-      demoUrl: "",
+      tags: ["sEMG", "Biomedical DSP", "Machine Learning", "Embedded Systems", "Gesture Recognition", "Assistive Robotics"],
+      demoUrl: "https://sites.google.com/view/sithumvitharana-fyp/",
       githubUrl: "https://github.com",
       fullDetails: {
-        problemStatement: "High-speed multi-axis robotic manipulation requires sub-microsecond inverse kinematic coordinate resolution that bottlenecks conventional single-core microcontrollers.",
-        architecture: "Pipelined fixed-point CORDIC trigonometric engine synthesized on FPGA fabric connected to high-resolution quadrature encoder feedback channels.",
+        problemStatement: "Conventional prosthetic limbs lack fluid, multi-degree-of-freedom intuitive actuation due to noisy biological signal acquisition and high computational classification latency.",
+        architecture: "Developed an integrated pipeline comprising multi-channel differential sEMG analog front-end conditioning, bandpass filtering, time-domain feature extraction, and ML gesture classification deployed on an embedded controller.",
         keyFeatures: [
-          "Fixed-point CORDIC algorithm executing trigonometric transformations in 14 clock cycles at 100MHz.",
-          "Optical encoder quadrature decoding with 4096 pulses-per-revolution precision.",
-          "MATLAB Simulink simulation model validated against real-world physical prototype."
+          "Low-noise analog signal conditioning circuitry with high common-mode rejection ratio (CMRR).",
+          "Machine learning-based classification of intricate hand opening, closing, and fine-pinch gestures.",
+          "End-to-end integration from biosignal electrode acquisition to embedded motor servo actuation.",
+          "Ongoing research focus on assistive robotics and intelligent human-machine interfaces."
         ],
-        outcomes: "Achieved 0.15mm repeatable trajectory precision with zero MCU processing overhead."
+        outcomes: "Demonstrated high gesture recognition accuracy and low-latency motor response for real-time assistive manipulation."
       }
     },
     {
-      id: "project-3",
-      title: "Industrial LoRaWAN Environmental Monitoring Node",
-      category: "IoT & Instrumentation",
-      featured: false,
-      summary: "Ultra-low power remote sensing station measuring air quality, vibration, and ambient metrics with 2+ years expected battery lifetime on solar backup.",
+      id: "project-sauvc-auv",
+      title: "Autonomous Underwater Vehicle (AUV) – SAUVC 2025",
+      category: "Autonomous Robotics & Marine Systems",
+      featured: true,
+      summary: "End-to-end autonomous underwater robotic system featuring vision-based navigation, embedded control, and mission planning, achieving Top 5 Global Finalist at SAUVC 2025.",
       image: "assets/images/project-iot.svg",
-      tags: ["ESP32", "LoRaWAN", "Sensors", "KiCAD", "Python Backend", "Grafana"],
+      tags: ["Autonomous Robotics", "Computer Vision", "Embedded C++", "Control Systems", "SAUVC", "Hydrodynamics"],
+      demoUrl: "https://sites.google.com/view/sithumvitharana-fyp/",
+      githubUrl: "https://github.com",
+      fullDetails: {
+        problemStatement: "Autonomous underwater tasks demand robust localization, vision-based target alignment, and multi-thruster hydrodynamic control without GPS or human intervention.",
+        architecture: "Integrated embedded microcontrollers, IMU/pressure telemetry sensors, onboard computer vision processing, and PID depth/heading controllers inside a custom sealed hull.",
+        keyFeatures: [
+          "Computer vision pipeline for underwater acoustic pinger tracking, gate navigation, and object manipulation.",
+          "Closed-loop PID multi-thruster vector control for 6-DOF stable orientation.",
+          "Custom waterproof electronics bay, power distribution board, and emergency fail-safe protocols.",
+          "Represented Sri Lanka internationally at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC 2025)."
+        ],
+        outcomes: "Achieved Top 5 Finalist globally at SAUVC 2025 in Singapore among international university robotics teams."
+      }
+    },
+    {
+      id: "project-floodlink",
+      title: "FloodLink – IoT Disaster Early Warning System",
+      category: "IoT & Environmental Sensing",
+      featured: true,
+      summary: "Low-cost, LoRa-based real-time flood monitoring and prediction system combining distributed IoT sensing and ML forecasting. 1st Runner-Up at UPAA USA 2026.",
+      image: "assets/images/project-inverter.svg",
+      tags: ["LoRaWAN", "IoT Sensing", "Machine Learning", "Disaster Prevention", "ESP32", "Early Warning"],
       demoUrl: "",
       githubUrl: "https://github.com",
       fullDetails: {
-        problemStatement: "Off-grid agricultural and industrial substations lack low-bandwidth, non-cellular telemetric monitoring without expensive infrastructure.",
-        architecture: "Custom KiCAD low-dropout power supply with sleep-mode power gating, interfaced with BME680 and ADXL345 sensors broadcasting to The Things Network via LoRaWAN RFM95W.",
+        problemStatement: "Flood-prone rural and riverine communities suffer severe damages due to the lack of affordable, real-time localized water level telemetry and predictive warning.",
+        architecture: "Solar-backed wireless sensor nodes deployed along riverbanks transmitting water level, rainfall, and flow metrics over LoRa to a centralized ML prediction gateway.",
         keyFeatures: [
-          "Deep-sleep current consumption limited to 14.8µA between 10-minute sensor telemetry bursts.",
-          "Solar energy harvesting circuit with MPPT LiFePO4 battery management.",
-          "Grafana dashboard integrated via MQTT and influxDB cloud backend."
+          "Long-range, low-power LoRa wireless telemetry capable of transmitting over several kilometers without cellular connectivity.",
+          "Machine learning model for time-to-peak flood forecasting and localized risk assessment.",
+          "Real-time alerts dispatched to emergency response teams and community dashboards.",
+          "Awarded 1st Runner-Up at the UPAA USA Innovation (Idea to Innovation) Competition 2026."
         ],
-        outcomes: "Deployed 3 test nodes across a 4.5km line-of-sight testbed with 99.4% packet reception rate."
+        outcomes: "Validated on simulated reservoir and river testbeds with dependable real-time telemetry and sub-minute alert dispatch."
+      }
+    },
+    {
+      id: "project-smart-inverter",
+      title: "Smart Solar Inverter – Distributed Energy Management",
+      category: "Power Electronics & Smart Grid",
+      featured: false,
+      summary: "IoT-enabled energy management system enabling intelligent power sharing and distributed power balancing between interconnected solar inverters. 1st Runner-Up at SLIoT 2022.",
+      image: "assets/images/project-inverter.svg",
+      tags: ["Power Electronics", "Smart Grid", "IoT", "Solar Energy", "Energy Management"],
+      demoUrl: "",
+      githubUrl: "https://github.com",
+      fullDetails: {
+        problemStatement: "Distributed residential solar micro-installations experience power curtailment during local grid overvoltages and cannot easily share surplus energy among neighbors.",
+        architecture: "Integrated IoT communication controllers with solar inverters to establish peer-to-peer telemetry and dynamic load sharing algorithms.",
+        keyFeatures: [
+          "Distributed power balancing and intelligent energy sharing between adjacent solar inverters.",
+          "Real-time grid parameter tracking, fault detection, and cloud-based performance monitoring.",
+          "Awarded 1st Runner-Up at the national Sri Lanka IoT (SLIoT) Challenge 2022 (Open Category)."
+        ],
+        outcomes: "Demonstrated efficient power balancing and peak grid shaving across networked solar units."
+      }
+    },
+    {
+      id: "project-node1-socket",
+      title: "NODE 1 – Intelligent Smart Power Socket",
+      category: "Embedded IoT & Consumer Hardware",
+      featured: false,
+      summary: "IoT-enabled smart power socket for automated appliance control, smart scheduling, power-cut detection, and weather alerts. Showcased at EngEx 2025.",
+      image: "assets/images/project-iot.svg",
+      tags: ["Embedded Systems", "IoT Modules", "Power Management", "Smart Home", "KiCAD"],
+      demoUrl: "",
+      githubUrl: "https://github.com",
+      fullDetails: {
+        problemStatement: "Domestic appliances waste standby power and are vulnerable to sudden power grid surges and lightning spikes during stormy weather.",
+        architecture: "Custom compact PCB housed inside a wall socket form factor featuring current/voltage sensing ICs, Wi-Fi telemetry, and solid-state relay switching.",
+        keyFeatures: [
+          "Remote appliance telemetry, scheduling, and automatic standby power cut-off.",
+          "Grid power-cut detection and automatic notifications.",
+          "Weather-based safety alerts and automated disconnection during severe thunderstorm warnings.",
+          "Selected for official prototype showcase at EngEx 2025 Exhibition."
+        ],
+        outcomes: "Fabricated functional prototypes tested with various residential loads up to 13A."
+      }
+    },
+    {
+      id: "project-rpm-sensor",
+      title: "Non-Contact Electromagnetic RPM Induction Sensor",
+      category: "Instrumentation & Sensor Design",
+      featured: false,
+      summary: "Non-contact electromagnetic induction sensor delivering precision rotational speed measurement across 10–3500 RPM range with hardware calibration.",
+      image: "assets/images/project-robotics.svg",
+      tags: ["Electromagnetics", "Sensor Design", "Signal Conditioning", "Instrumentation", "Hardware Calibration"],
+      demoUrl: "",
+      githubUrl: "https://github.com",
+      fullDetails: {
+        problemStatement: "Industrial rotating machinery often requires non-invasive, optically uninhibited speed monitoring that can operate reliably in dusty or harsh environments.",
+        architecture: "Custom inductive pickup coil combined with active high-pass filtering, variable-gain amplification, Schmitt trigger thresholding, and MCU frequency counting.",
+        keyFeatures: [
+          "Wide measurement range from 10 to 3500 RPM with sub-1% measurement linearity.",
+          "Non-contact electromagnetic induction requiring zero optical line-of-sight.",
+          "Calibrated against precision optical tachometers with hardware-level noise suppression."
+        ],
+        outcomes: "Accurately verified on motor test-benches across dynamic acceleration and deceleration cycles."
+      }
+    },
+    {
+      id: "project-voice-attendance",
+      title: "Multilingual Voice-Biometric Attendance System",
+      category: "Speech AI & Digital Signal Processing",
+      featured: false,
+      summary: "Speaker identification system utilizing MFCC feature extraction and Gaussian Mixture Models (GMM) supporting English, Sinhala, and Tamil voice recognition.",
+      image: "assets/images/project-iot.svg",
+      tags: ["DSP", "MFCC", "GMM", "Python", "Multilingual Speech", "Voice Biometrics"],
+      demoUrl: "",
+      githubUrl: "https://github.com",
+      fullDetails: {
+        problemStatement: "Contact-based biometric attendance methods create bottlenecks and lack accessibility for multilingual regional environments.",
+        architecture: "Python acoustic processing engine computing 13-dimensional Mel-Frequency Cepstral Coefficients (MFCCs) paired with GMM statistical speaker models.",
+        keyFeatures: [
+          "Speaker recognition supporting English, Sinhala, and Tamil voice identification.",
+          "Automated attendance logging with timestamp verification and noise-robust acoustic filtering."
+        ],
+        outcomes: "Achieved over 92% accurate speaker identification in classroom acoustic environments."
       }
     }
   ],
 
   // ----------------------------------------------------------------------------
-  // 5. ACHIEVEMENTS & AWARDS
+  // 5. ACHIEVEMENTS & AWARDS (TIMELINE)
   // ----------------------------------------------------------------------------
   achievements: [
     {
+      year: "2026",
+      title: "1st Runner-Up – UPAA USA Innovation Competition (I-to-I)",
+      issuer: "University of Peradeniya Alumni Association (UPAA) USA",
+      description: "Awarded for 'FloodLink'—a low-cost, LoRa-based real-time flood monitoring and prediction system combining IoT sensing and ML for disaster preparedness.",
+      badge: "1st Runner-Up",
+      certificateUrl: "#"
+    },
+    {
       year: "2025",
-      title: "1st Place Winner – National Engineering Robotics Challenge",
-      issuer: "Institute of Engineers & IEEE Student Branch",
-      description: "Led a 4-member multidisciplinary team in developing a high-speed autonomous warehouse navigation rover with LIDAR mapping and sensor fusion.",
-      badge: "National Champion",
+      title: "Top 5 Global Finalist – Singapore AUV Challenge (SAUVC 2025)",
+      issuer: "IEEE OES & SAUVC International Robotics Committee, Singapore",
+      description: "Engineered an Autonomous Underwater Vehicle capable of computer vision navigation, embedded control, and mission planning, competing against international universities.",
+      badge: "Top 5 Global Finalist",
       certificateUrl: "#"
     },
     {
-      year: "2024",
-      title: "Dean's List for Academic Excellence",
-      issuer: "Faculty of Engineering",
-      description: "Awarded to the top 5% of undergraduates demonstrating stellar academic performance across all theoretical and laboratory engineering modules.",
-      badge: "Honor",
+      year: "2025",
+      title: "Official Prototype Showcase at EngEx 2025",
+      issuer: "Faculty of Engineering, University of Peradeniya",
+      description: "Selected to exhibit 'NODE 1 Smart Power Socket'—an IoT energy management and power-cut safety hardware system at the national engineering exhibition.",
+      badge: "Prototype Showcase",
       certificateUrl: "#"
     },
     {
-      year: "2023",
-      title: "Top 3 Finalist – CleanTech Hardware Hackathon",
-      issuer: "Ministry of Power & Renewable Energy",
-      description: "Engineered a low-cost non-invasive smart current transducer for residential load profiling and peak surge warning.",
-      badge: "Finalist",
+      year: "2022",
+      title: "1st Runner-Up – SLIoT Challenge 2022 (Open Category)",
+      issuer: "Sri Lanka Telecom (SLT-Mobitel) & University of Moratuwa",
+      description: "Awarded for developing 'Smart Solar Inverter', an IoT-enabled distributed energy management platform for interconnected renewable solar micro-grids.",
+      badge: "1st Runner-Up",
+      certificateUrl: "#"
+    },
+    {
+      year: "2020",
+      title: "ILS Surf Lifeguard & Surf Bronze Medalist",
+      issuer: "International Life Saving Federation (ILS) / Sri Lanka Life Saving",
+      description: "Successfully completed ILS Surf Lifeguard examination. Full member affiliated with Royal Life Saving (Commonwealth) and International Maritime Rescue Federation (IMRF - UK).",
+      badge: "Bronze Medalist",
       certificateUrl: "#"
     }
   ],
 
   // ----------------------------------------------------------------------------
-  // 6. EXPERIENCE & LEADERSHIP
+  // 6. LEADERSHIP & EXPERIENCE
   // ----------------------------------------------------------------------------
   experience: [
     {
-      role: "Undergraduate Research Assistant",
-      organization: "Power Systems & Smart Grid Laboratory",
-      period: "Nov 2024 – Present",
-      location: "University Campus",
-      type: "Academic Research",
-      description: "Conducting experimental hardware-in-the-loop (HIL) simulations and evaluating micro-inverter power quality under dynamic load disturbances.",
+      role: "Secretary",
+      organization: "Electrical & Electronic Engineering Society – University of Peradeniya",
+      period: "Jul 2025 – May 2026",
+      location: "Faculty of Engineering, UoP",
+      type: "Executive Leadership",
+      description: "Directing society operations, technical symposiums, student-industry networking sessions, and academic workshops for the Department of EEE.",
       points: [
-        "Implemented digital PID controllers in C for DC-DC buck-boost prototypes.",
-        "Created automated MATLAB scripts for harmonic distortion FFT analysis.",
-        "Collaborated with postgraduate researchers on IEEE conference manuscript preparation."
+        "Overseeing departmental student activities, symposium planning, and external industry collaborations.",
+        "Managing communications, documentation, and executive decision-making across multidisciplinary student initiatives.",
+        "Coordinating technical competitions, guest lectures, and student welfare programs."
       ],
-      skills: ["MATLAB / Simulink", "C++", "Oscilloscopes & Spectrum Analyzers", "HIL Testing"]
+      skills: ["Executive Leadership", "Project Management", "Technical Coordination", "Public Speaking"]
     },
     {
-      role: "Vice Chairperson / Technical Lead",
-      organization: "IEEE Student Branch – Power & Energy Society (PES)",
-      period: "Jan 2024 – Present",
-      location: "Faculty Chapter",
-      type: "Leadership",
-      description: "Coordinating technical workshops, hands-on PCB design bootcamps, and industrial panel discussions for over 250 engineering undergraduates.",
+      role: "2nd Year Department Representative",
+      organization: "Department of Electrical & Electronic Engineering – UoP",
+      period: "Nov 2024 – Aug 2025",
+      location: "University of Peradeniya",
+      type: "Academic Representation",
+      description: "Represented the 2nd year undergraduate batch in academic committee meetings, curriculum reviews, and departmental coordination.",
       points: [
-        "Conducted a 3-day hands-on workshop on KiCAD PCB design from schematic to gerber export.",
-        "Managed a budget of $1,500+ and oversaw logistics for the annual symposium.",
-        "Mentored junior undergraduates in microcontroller fundamentals and debugging."
+        "Liaised directly with academic staff and faculty regarding academic timetabling, laboratory sessions, and course feedback.",
+        "Facilitated batch-wide study resources, peer mentoring sessions, and exam coordination."
       ],
-      skills: ["Project Management", "Technical Training", "Public Speaking", "Community Leadership"]
+      skills: ["Student Advocacy", "Academic Coordination", "Negotiation", "Crisis Resolution"]
     },
     {
-      role: "Engineering Trainee (Industrial Internship)",
-      organization: "Leading Power Distribution & Automation Co.",
-      period: "May 2024 – Aug 2024",
-      location: "Industrial Zone",
-      type: "Industry",
-      description: "Gained hands-on experience with industrial SCADA systems, programmable logic controllers (PLCs), and medium-voltage switchgear maintenance.",
+      role: "Executive Committee Member & Project Chairperson",
+      organization: "Old Anandian Engineers' Guild – Student Chapter",
+      period: "March 2023 – April 2024",
+      location: "Colombo / University Chapter",
+      type: "Engineering Community Leadership",
+      description: "Spearheaded flagship engineering mentoring and outreach programs for junior undergraduates and school students.",
       points: [
-        "Assisted in ladder logic programming for Siemens S7-1200 automated conveyor line.",
-        "Inspected 33kV substation protective relays and calibrated trip delay settings.",
-        "Documented standard operating procedures (SOPs) for safety compliance."
+        "Project Chairperson for 'Engineering Beyond' (May 2023 – June 2023), organizing professional engineering webinars and career roadmaps.",
+        "Physics Subject Coordinator (May 2022 – Feb 2023), organizing and delivering advanced physics coaching for G.C.E. A/L students at Ananda College."
       ],
-      skills: ["Siemens PLC", "SCADA", "Industrial Safety", "Switchgear Testing"]
+      skills: ["Event Organization", "Technical Mentorship", "Curriculum Planning", "Team Leadership"]
+    },
+    {
+      role: "National Project Coordinator",
+      organization: "Sasnaka Sansada Foundation",
+      period: "May 2022 – March 2024",
+      location: "National Level (Sri Lanka)",
+      type: "Community Development",
+      description: "Coordinated nationwide educational enhancement programs benefiting thousands of underprivileged school students.",
+      points: [
+        "National Project Coordinator for 'Niyatha Jaya Sadaha Maga' National Project (2023/24).",
+        "National Project Coordinator for 'Remedial Teaching Programs' (2023/24).",
+        "Active Project Member for 'Ganitha Saviya' National Project (2022/23)."
+      ],
+      skills: ["National Project Coordination", "Volunteer Management", "Resource Planning", "Social Impact"]
     }
   ],
 
   // ----------------------------------------------------------------------------
-  // 7. VOLUNTEERING & SOCIAL ACTIVITIES
+  // 7. VOLUNTEERING & COMMUNITY INITIATIVES
   // ----------------------------------------------------------------------------
   volunteering: [
     {
-      id: "vol-1",
-      title: "STEM Outreach for Rural Schools Initiative",
-      role: "Lead Project Coordinator",
-      organization: "Rotaract Club & Engineering Society",
-      period: "2024",
-      description: "Spearheaded a program delivering hands-on physics and electronics practical kits to over 300 underprivileged high school students in rural districts.",
-      impact: "Supplied 25 schools with custom-built low-cost breadboard laboratory kits and training guides.",
+      id: "vol-sasnaka",
+      title: "Sasnaka Sansada National Educational Outreach",
+      role: "National Project Coordinator",
+      organization: "Sasnaka Sansada Foundation",
+      period: "2022 – 2024",
+      description: "Organized and managed nationwide remedial teaching programs and educational development seminars for high school students in rural and underserved districts across Sri Lanka.",
+      impact: "Reached thousands of students nationwide with free mathematics, science, and higher education guidance.",
       gallery: [
-        { title: "Circuit Workshop", caption: "Teaching basic circuit analysis to high school students", image: "assets/images/vol-1.svg" },
-        { title: "Kit Distribution", caption: "Donating hands-on electronics kits", image: "assets/images/vol-2.svg" }
+        { title: "National Outreach Seminar", caption: "Coordinating student seminars", image: "assets/images/vol-1.svg" },
+        { title: "Remedial Program", caption: "Conducting academic workshops", image: "assets/images/vol-2.svg" }
       ]
     },
     {
-      id: "vol-2",
-      title: "Community Solar Water Pump Installation",
-      role: "Technical Volunteer",
-      organization: "Engineers Without Borders Student Chapter",
-      period: "2023",
-      description: "Collaborated with community leaders to size, assemble, and commission a 1.2kW solar-powered borehole water pumping facility for a dry-zone village.",
-      impact: "Provided sustainable, zero-fuel clean water access to 180+ local families.",
+      id: "vol-lifesaving",
+      title: "International Surf Lifeguarding & Aquatic Safety",
+      role: "ILS Certified Surf Lifeguard & Bronze Medalist",
+      organization: "Sri Lanka Life Saving / International Life Saving Federation (ILS)",
+      period: "2018 – 2022",
+      description: "Served as a qualified surf lifeguard providing coastal aquatic safety, emergency medical response, and public water safety awareness.",
+      impact: "Dedicated 4+ years to coastal patrol, water rescue operations, and youth lifesaving training.",
       gallery: [
-        { title: "Panel Assembly", caption: "Mounting solar arrays on off-grid structure", image: "assets/images/vol-3.svg" }
+        { title: "Coastal Patrol", caption: "Surf rescue training and patrol", image: "assets/images/vol-3.svg" }
       ]
     },
     {
-      id: "vol-3",
-      title: "University Annual Tech Exhibition Organizing Committee",
-      role: "Logistics & Stage Director",
-      organization: "Faculty Student Union",
-      period: "2023",
-      description: "Organized floor logistics, interactive tech demo booths, and public safety protocols for over 10,000 visiting school students and industry delegates.",
-      impact: "Facilitated smooth showcase for 60+ undergraduate innovation projects.",
+      id: "vol-ananda-science",
+      title: "Ananda College Science Union & Teaching Programs",
+      role: "Vice President & Physics Lead",
+      organization: "Ananda College, Colombo 10",
+      period: "2020 – 2022",
+      description: "Elected Vice President of the Science Union. Organized national science exhibitions, astronomy camps, and volunteered as a physics teacher for A/L physical science students.",
+      impact: "Mentored hundreds of school students in advanced physics concepts and practical laboratory techniques.",
       gallery: []
     }
   ],
 
   // ----------------------------------------------------------------------------
-  // 8. SKILLS (CATEGORIZED CHIPS)
+  // 8. TECHNICAL ARSENAL & SKILLS (CATEGORIZED CHIPS)
   // ----------------------------------------------------------------------------
   skills: [
     {
-      category: "Embedded & Hardware",
+      category: "Embedded Systems & Hardware",
       icon: "cpu",
-      description: "Microcontroller platforms, firmware development, and hardware architecture.",
+      description: "Microcontroller architecture, sensor integration, and firmware engineering.",
       items: [
-        "STM32 (ARM Cortex-M)",
-        "ESP32 & ESP8266",
-        "AVR / Arduino",
-        "FreeRTOS",
-        "Bare-Metal C / Embedded C++",
-        "UART / I2C / SPI / CAN Bus",
+        "Embedded Systems Design",
+        "Microcontrollers (STM32, ESP32, PIC, AVR)",
+        "PCB Design & Schematic Capture",
+        "Circuit Design & SPICE Simulation",
+        "Sensor Integration & Signal Conditioning",
+        "UART / I2C / SPI / LoRaWAN",
         "FPGA (Verilog / Vivado)"
       ]
     },
     {
-      category: "Power & Control Systems",
-      icon: "zap",
-      description: "Power conversion, electrical modeling, and control theory implementation.",
-      items: [
-        "DC-DC Buck / Boost Converters",
-        "Inverters & SPWM Modulation",
-        "PID & State-Space Control",
-        "MATLAB & Simulink",
-        "PLECS & LTspice",
-        "Motor Drives & BLDC Control",
-        "Grid Synchronization (PLL)"
-      ]
-    },
-    {
-      category: "Circuit Design & PCB EDA",
+      category: "Software, Simulation & EDA Tools",
       icon: "layers",
-      description: "Schematic capture, high-speed routing, prototyping, and lab testing.",
+      description: "Industry-standard engineering software, EDA suites, and CAD modeling.",
       items: [
-        "Altium Designer",
         "KiCAD",
-        "Multi-layer PCB Routing",
-        "Signal Integrity & EMI Mitigation",
-        "SMD Soldering & Rework",
-        "Oscilloscopes & Logic Analyzers",
-        "Power Supply Design"
+        "Altium Designer",
+        "MATLAB & Simulink",
+        "Proteus Simulation",
+        "Autodesk Fusion 360",
+        "Onshape CAD",
+        "AutoCAD",
+        "Xilinx Vivado",
+        "Microchip Studio"
       ]
     },
     {
-      category: "Software & Engineering Tools",
+      category: "Programming & Computation",
       icon: "terminal",
-      description: "Computational tools, scientific languages, and development workflows.",
+      description: "Low-level system programming, scientific computing, and HDL.",
       items: [
-        "Python (NumPy, SciPy, Pandas)",
-        "C / C++ (C++17)",
-        "Git & GitHub Version Control",
-        "Linux / Bash Scripting",
-        "LaTeX Documentation",
-        "LabVIEW & NI DAQ",
-        "AutoCAD Electrical"
+        "C (Embedded C)",
+        "C++ (Modern C++)",
+        "Python (Scientific & Signal DSP)",
+        "MATLAB",
+        "Verilog HDL",
+        "Git & Version Control",
+        "Linux / Bash"
+      ]
+    },
+    {
+      category: "Manufacturing & Prototyping",
+      icon: "zap",
+      description: "Physical hardware fabrication, rapid prototyping, and laboratory validation.",
+      items: [
+        "3D Printing (FDM)",
+        "Laser Cutting & Engraving",
+        "PCB Fabrication & SMD Soldering",
+        "Oscilloscopes & Signal Generators",
+        "Hardware Debugging & Calibration"
       ]
     }
   ],
 
   // ----------------------------------------------------------------------------
-  // 9. CONTACT & FOOTER
+  // 9. PROFESSIONAL MEMBERSHIPS & LANGUAGES
+  // ----------------------------------------------------------------------------
+  memberships: [
+    {
+      institution: "Institution of Engineers, Sri Lanka (IESL)",
+      type: "Student Member",
+      memberNo: "S-33745"
+    },
+    {
+      institution: "Institute of Electrical and Electronics Engineers (IEEE)",
+      type: "Student Member",
+      memberNo: "101786969"
+    },
+    {
+      institution: "International Life Saving Federation (ILS)",
+      type: "Full Member (Surf Bronze Medalist)",
+      memberNo: "Affiliated to Royal Life Saving (UK)"
+    }
+  ],
+
+  languages: [
+    { language: "Sinhala", level: "Native Proficiency" },
+    { language: "English", level: "Professional Working Proficiency" },
+    { language: "Mandarin Chinese", level: "Basic Knowledge" }
+  ],
+
+  // ----------------------------------------------------------------------------
+  // 10. CONTACT & COMMUNICATION
   // ----------------------------------------------------------------------------
   contact: {
     title: "Get In Touch",
-    subtitle: "LET'S DISCUSS ENGINEERING, RESEARCH, OR OPPORTUNITIES",
-    message: "Whether you have an inquiry about a research project, an internship opportunity, or an interesting engineering problem to solve, my inbox is always open.",
-    email: "sithum.vitharana.placeholder@gmail.com",
-    phone: "+94 77 123 4567",
-    location: "Department of Electrical Engineering, University of Moratuwa, Sri Lanka",
+    subtitle: "LET'S DISCUSS RESEARCH, INTERNSHIPS, OR ENGINEERING CHALLENGES",
+    message: "Whether you have an inquiry about a research collaboration, an international industrial internship, or an exciting robotics/hardware project, my inbox is always open.",
+    email: "ssw6421@gmail.com",
+    phone: "+94 76 430 4439",
+    location: "Department of Electrical & Electronic Engineering, University of Peradeniya, Sri Lanka",
     formAction: "https://formspree.io/f/placeholder",
-    availability: "Currently available for 2026/2027 Engineering Internships & Research Fellowships."
+    availability: "Currently open for International Engineering Internships (2026/2027) & Research Collaborations."
   },
 
   // ----------------------------------------------------------------------------
-  // 10. METADATA & SITE CONFIG
+  // 11. SITE METADATA & SEO
   // ----------------------------------------------------------------------------
   siteMeta: {
     siteTitle: "Sithum Vitharana | Electrical & Electronic Engineering Portfolio",
-    description: "Official portfolio of Sithum Vitharana - Electrical and Electronic Engineering Undergraduate specializing in embedded systems, power electronics, and control systems.",
-    keywords: "Electrical Engineering, Electronic Engineering, Embedded Systems, STM32, Power Electronics, PCB Design, Robotics, Portfolio, Moratuwa Engineering",
-    ogImage: "assets/images/og-cover.png",
-    siteUrl: "https://sithumvitharana.github.io"
+    description: "Official portfolio of Sithum Vitharana - Electrical and Electronic Engineering Undergraduate at University of Peradeniya specializing in Embedded Systems, Robotics, and IoT.",
+    keywords: "Sithum Vitharana, Electrical Engineering, University of Peradeniya, Embedded Systems, Robotics, SAUVC, EMG Prosthetic, LoRaWAN, Sri Lanka",
+    ogImage: "assets/images/sithum-portrait.png",
+    siteUrl: "https://sites.google.com/view/sithumvitharana-fyp/"
   }
 };
 

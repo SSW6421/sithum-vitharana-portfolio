@@ -690,12 +690,12 @@ function renderVolunteering(volunteering) {
     .join("");
 }
 
-// --- 3.7 Skills Section (Grouped Chips) ---
+// --- 3.7 Skills & Memberships Section (Grouped Chips & Professional Affiliations) ---
 function renderSkills(skills) {
   const container = document.getElementById("skills-grid");
   if (!container) return;
 
-  container.innerHTML = skills
+  const skillsHtml = skills
     .map((group) => {
       const chipsHtml = group.items
         .map((skill) => `
@@ -724,6 +724,61 @@ function renderSkills(skills) {
       `;
     })
     .join("");
+
+  // Append Professional Memberships and Languages cards
+  const memberships = portfolioData.memberships || [];
+  const languages = portfolioData.languages || [];
+
+  const membershipsHtml = memberships
+    .map((m) => `
+      <div class="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)]">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold font-heading text-[var(--text-primary)]">${escapeHtml(m.institution)}</span>
+          <span class="text-[10px] font-mono text-[var(--accent-primary)] px-2 py-0.5 rounded bg-[var(--accent-subtle)]">${escapeHtml(m.type)}</span>
+        </div>
+        <p class="text-[11px] font-mono text-[var(--text-muted)] mt-1">ID / Note: ${escapeHtml(m.memberNo)}</p>
+      </div>
+    `)
+    .join("");
+
+  const languagesHtml = languages
+    .map((l) => `
+      <div class="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] flex items-center justify-between">
+        <span class="text-xs font-bold font-heading text-[var(--text-primary)]">${escapeHtml(l.language)}</span>
+        <span class="text-[11px] font-mono text-[var(--accent-primary)]">${escapeHtml(l.level)}</span>
+      </div>
+    `)
+    .join("");
+
+  const extraCardHtml = `
+    <div class="card-glass p-6 space-y-5 md:col-span-2">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Memberships -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 border-b border-[var(--border-color)] pb-2">
+            ${getIconSvg("book-open", "w-4 h-4 text-[var(--accent-primary)]")}
+            <h4 class="text-sm font-bold font-heading uppercase tracking-wider text-[var(--text-primary)]">Professional Affiliations &amp; Memberships</h4>
+          </div>
+          <div class="space-y-2">
+            ${membershipsHtml}
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 border-b border-[var(--border-color)] pb-2">
+            ${getIconSvg("terminal", "w-4 h-4 text-[var(--accent-primary)]")}
+            <h4 class="text-sm font-bold font-heading uppercase tracking-wider text-[var(--text-primary)]">Language Proficiencies</h4>
+          </div>
+          <div class="space-y-2">
+            ${languagesHtml}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.innerHTML = skillsHtml + extraCardHtml;
 }
 
 // --- 3.8 Contact Section ---
