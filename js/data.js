@@ -32,8 +32,8 @@ const portfolioData = {
       text: "Open for Research Internships & Engineering Collaborations",
     },
     
-    // Portrait image for the hero section
-    avatar: "assets/images/hero-portrait.svg",
+    // Portrait image for the hero and about section
+    avatar: "assets/images/sithum-portrait.png",
     cvPath: "assets/cv/Sithum_Vitharana_CV.pdf",
     
     // Social / Professional profile links

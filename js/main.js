@@ -29,7 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. Initialize Interactive Canvas Tech Mesh
   initTechMeshCanvas();
 
-  // 4. Initialize UI Behaviors & Observers
+  // 4. Initialize Hero-to-About Portrait Scroll Transition
+  initPortraitScrollTransition();
+
+  // 5. Initialize UI Behaviors & Observers
   initNavbarAndScrollSpy();
   initScrollReveal();
   initModalListeners();
@@ -309,10 +312,11 @@ function renderHero(data) {
         </div>
       </div>
 
-      <!-- Center Column: Focal Cutout / Portrait Frame -->
+      <!-- Center Column: Focal Portrait Frame with Scroll Transition -->
       <div class="lg:col-span-4 flex justify-center items-end relative z-10 order-first lg:order-none my-2 lg:my-0">
-        <div class="hero-portrait-frame">
-          <img src="${personal.avatar}" alt="${escapeHtml(personal.fullName)} Portrait" 
+        <div id="hero-portrait-frame" class="hero-portrait-frame">
+          <div class="hero-portrait-glow"></div>
+          <img id="hero-portrait-img" src="${personal.avatar}" alt="${escapeHtml(personal.fullName)} Portrait" 
                class="hero-portrait-img" />
         </div>
       </div>
@@ -337,9 +341,9 @@ function renderHero(data) {
 
         <!-- Arrow Link CTA & Action Row -->
         <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
-          <a href="${personal.heroCtaTarget || '#projects'}" 
+          <a href="${personal.heroCtaTarget || '#about'}" 
              class="inline-flex items-center gap-2 text-sm sm:text-base font-bold font-heading text-[var(--accent-primary)] hover:underline group">
-            <span>${escapeHtml(personal.heroCtaText || 'My story')}</span>
+            <span>${escapeHtml(personal.heroCtaText || 'Explore My Work')}</span>
             <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
             </svg>
@@ -368,7 +372,7 @@ function renderHero(data) {
   `;
 }
 
-// --- 3.2 About Section ---
+// --- 3.2 About Section (With Transitioned Profile Spotlight Card) ---
 function renderAbout(about, personal) {
   const container = document.getElementById("about-content");
   if (!container) return;
@@ -402,9 +406,48 @@ function renderAbout(about, personal) {
     .join("");
 
   container.innerHTML = `
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <!-- Left Bio & Research Column -->
-      <div class="lg:col-span-6 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- Left Column: Spotlight Profile Card (Photo anchored seamlessly to the side) -->
+      <div class="lg:col-span-4">
+        <div id="about-portrait-card" class="about-portrait-card sticky top-24">
+          <div class="relative bg-gradient-to-b from-slate-900/50 to-transparent overflow-hidden">
+            <img src="${personal.avatar}" alt="${escapeHtml(personal.fullName)}" class="about-portrait-img" />
+            <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)]">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-[var(--accent-primary)] font-semibold">${escapeHtml(personal.fullName)}</span>
+                <span class="text-[var(--text-muted)]">EE Undergrad</span>
+              </div>
+              <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">${escapeHtml(personal.institution.split(',')[0])}</p>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3 text-left">
+              <div class="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)]">
+                <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">Academic Rank</span>
+                <span class="text-xs font-bold font-heading text-[var(--text-primary)]">Top 5% (Dean's List)</span>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)]">
+                <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">Expected Grad</span>
+                <span class="text-xs font-bold font-heading text-[var(--text-primary)]">Class of 2027</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+              <span>Department of EE</span>
+              <a href="${personal.cvPath}" target="_blank" class="text-[var(--accent-primary)] hover:underline flex items-center gap-1 font-semibold">
+                <span>View Full CV</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Bio, Research & Education -->
+      <div class="lg:col-span-8 space-y-8">
+        <!-- Bio Card -->
         <div class="card-static p-6 sm:p-8">
           <h3 class="text-xl font-bold font-heading text-[var(--text-primary)] mb-4 flex items-center gap-2">
             <svg class="w-5 h-5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
@@ -419,16 +462,17 @@ function renderAbout(about, personal) {
             </div>
           </div>
         </div>
+
+        <!-- Formal Education -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold font-heading text-[var(--text-primary)] mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            <span>Formal Education</span>
+          </h3>
+          ${educationHtml}
+        </div>
       </div>
 
-      <!-- Right Education Column -->
-      <div class="lg:col-span-6 space-y-4">
-        <h3 class="text-xl font-bold font-heading text-[var(--text-primary)] mb-4 flex items-center gap-2">
-          <svg class="w-5 h-5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
-          <span>Formal Education</span>
-        </h3>
-        ${educationHtml}
-      </div>
     </div>
   `;
 }
@@ -1015,7 +1059,70 @@ function initModalListeners() {
 }
 
 /* ==============================================================================
-   5. NAVBAR & SCROLLSPY
+   6. HERO-TO-ABOUT PORTRAIT SCROLL TRANSITION
+   ============================================================================== */
+function initPortraitScrollTransition() {
+  const heroPortrait = document.getElementById("hero-portrait-frame");
+  const heroSection = document.getElementById("hero");
+  const aboutCard = document.getElementById("about-portrait-card");
+
+  if (!heroPortrait || !heroSection) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  let ticking = false;
+
+  function updatePortraitPosition() {
+    const scrollY = window.scrollY;
+    const isDesktop = window.innerWidth >= 1024;
+
+    if (isDesktop && scrollY > 0) {
+      const heroHeight = heroSection.offsetHeight || 600;
+      // Calculate scroll progress from top down through hero into about (0 to 1)
+      const progress = Math.min(Math.max(scrollY / (heroHeight * 0.75), 0), 1);
+
+      // Smoothly translate, scale, and fade the hero portrait
+      const moveX = -progress * 70; // Shift gently towards the left column orientation
+      const moveY = progress * 35;  // Parallax downward float
+      const scale = 1 - progress * 0.10;
+      const opacity = Math.max(1 - progress * 0.55, 0.45);
+
+      heroPortrait.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(${scale})`;
+      heroPortrait.style.opacity = `${opacity}`;
+
+      if (aboutCard) {
+        // Give about card a subtle entrance glow effect
+        const aboutProgress = Math.max(0, (scrollY - heroHeight * 0.3) / (heroHeight * 0.5));
+        if (aboutProgress > 0 && aboutProgress <= 1) {
+          aboutCard.style.boxShadow = `0 12px 32px -6px rgba(45, 212, 191, ${aboutProgress * 0.25})`;
+        }
+      }
+    } else {
+      heroPortrait.style.transform = "none";
+      heroPortrait.style.opacity = "1";
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updatePortraitPosition);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    updatePortraitPosition();
+  });
+
+  updatePortraitPosition();
+}
+
+/* ==============================================================================
+   7. NAVBAR & SCROLLSPY
    ============================================================================== */
 function initNavbarAndScrollSpy() {
   const navbar = document.getElementById("main-navbar");

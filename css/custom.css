@@ -170,22 +170,64 @@ body {
   align-items: flex-end;
   justify-content: center;
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   margin: 0 auto;
   z-index: 5;
+  will-change: transform, opacity;
+  transition: filter 0.3s ease;
+}
+
+.hero-portrait-glow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 280px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .hero-portrait-img {
   width: 100%;
   height: auto;
-  max-height: 520px;
+  max-height: 540px;
   object-fit: contain;
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.5));
+  will-change: transform, opacity;
+  transform-origin: bottom center;
 }
 
-.hero-portrait-frame:hover .hero-portrait-img {
-  transform: scale(1.02);
+/* About Section Portrait Spotlight Card */
+.about-portrait-card {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-portrait-card:hover {
+  border-color: var(--border-highlight);
+  box-shadow: 0 16px 36px -8px var(--accent-glow);
+}
+
+.about-portrait-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 1rem 1rem 0 0;
+  transition: transform 0.4s ease;
+}
+
+.about-portrait-card:hover .about-portrait-img {
+  transform: scale(1.03);
 }
 
 /* --- Glassmorphic / Matte Cards --- */
