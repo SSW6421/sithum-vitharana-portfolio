@@ -10,33 +10,45 @@
 
 const portfolioData = {
   // ----------------------------------------------------------------------------
-  // 1. GENERAL / PROFILE CONFIGURATION
+  // 1. GENERAL / PROFILE & HERO CONFIGURATION
   // ----------------------------------------------------------------------------
   personal: {
-    name: "Sithum Vitharana",
+    firstName: "Sithum",
+    lastName: "Vitharana",
+    fullName: "Sithum Vitharana",
     role: "Electrical & Electronic Engineering Undergraduate",
-    institution: "Faculty of Engineering, University of Moratuwa", // Placeholder
+    institution: "Faculty of Engineering, University of Moratuwa",
     location: "Colombo, Sri Lanka",
-    tagline: "Bridging hardware architecture, embedded systems, and intelligent control to build robust real-world engineering solutions.",
+    
+    // Hero Section specific copy
+    heroIntroPrefix: "Introducing",
+    heroHeadline: "Electrical & Electronic Engineer, based in Colombo.",
+    heroBio: "I engineer high-reliability embedded firmware, precision analog & power circuitry, and intelligent control systems. Constantly exploring the edge between hardware architecture and computational intelligence.",
+    heroCtaText: "Explore My Work",
+    heroCtaTarget: "#projects",
+    
     status: {
       isAvailable: true,
       text: "Open for Research Internships & Engineering Collaborations",
     },
-    bioShort: "Passionate about embedded firmware, analog/digital circuit design, power systems, and robotics. Striving to engineer efficient, high-performance hardware and software systems.",
-    avatar: "assets/images/profile-placeholder.svg",
+    
+    // Portrait image for the hero section
+    avatar: "assets/images/hero-portrait.svg",
     cvPath: "assets/cv/Sithum_Vitharana_CV.pdf",
+    
+    // Social / Professional profile links
     socialLinks: [
-      {
-        platform: "GitHub",
-        url: "https://github.com",
-        icon: "github",
-        ariaLabel: "View GitHub Profile"
-      },
       {
         platform: "LinkedIn",
         url: "https://linkedin.com",
         icon: "linkedin",
         ariaLabel: "View LinkedIn Profile"
+      },
+      {
+        platform: "GitHub",
+        url: "https://github.com",
+        icon: "github",
+        ariaLabel: "View GitHub Profile"
       },
       {
         platform: "Email",
@@ -366,7 +378,7 @@ const portfolioData = {
     email: "sithum.vitharana.placeholder@gmail.com",
     phone: "+94 77 123 4567",
     location: "Department of Electrical Engineering, University of Moratuwa, Sri Lanka",
-    formAction: "https://formspree.io/f/placeholder", // Replace with real Formspree endpoint or backend
+    formAction: "https://formspree.io/f/placeholder",
     availability: "Currently available for 2026/2027 Engineering Internships & Research Fellowships."
   },
 

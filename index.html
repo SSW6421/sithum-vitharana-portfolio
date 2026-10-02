@@ -45,9 +45,9 @@
             }
           },
           fontFamily: {
-            heading: ['Space Grotesk', 'sans-serif'],
-            body: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
       }
@@ -138,13 +138,17 @@
   <!-- =========================================================================
        MAIN CONTENT CONTAINER
        ========================================================================= -->
-  <main class="relative z-10 pt-20">
+  <main class="relative z-10 pt-16">
 
     <!-- =======================================================================
-         SECTION 1: HERO
+         SECTION 1: HERO (WITH INTERACTIVE TECH MESH CANVAS)
          ======================================================================= -->
-    <section id="hero" class="relative min-h-[90vh] flex items-center py-16 sm:py-20 engineering-grid border-b border-[var(--border-color)]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <section id="hero" class="hero-wrapper relative min-h-[92vh] flex items-center py-12 sm:py-16 border-b border-[var(--border-color)]">
+      
+      <!-- Interactive Tech Mesh Canvas Background -->
+      <canvas id="tech-mesh-canvas" aria-hidden="true"></canvas>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div id="hero-content" class="reveal-on-scroll">
           <!-- Populated dynamically by main.js from portfolioData.personal -->
         </div>
