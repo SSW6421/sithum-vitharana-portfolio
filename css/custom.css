@@ -201,33 +201,76 @@ body {
   transform-origin: bottom center;
 }
 
-/* About Section Portrait Spotlight Card */
-.about-portrait-card {
+/* About Section Frameless Seamless Portrait */
+.about-frameless-container {
   position: relative;
-  border-radius: 1.25rem;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.about-frameless-glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -20%);
+  width: 260px;
+  height: 260px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  filter: blur(32px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.about-frameless-img-wrap {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 98%);
+  mask-image: linear-gradient(to bottom, black 82%, transparent 98%);
+}
+
+.about-frameless-img {
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 1.5rem;
+}
+
+.about-frameless-container:hover .about-frameless-img {
+  transform: scale(1.02);
+}
+
+.about-floating-badge {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  margin-top: -1.5rem;
+  transition: all 0.2s ease;
 }
 
-.about-portrait-card:hover {
-  border-color: var(--border-highlight);
-  box-shadow: 0 16px 36px -8px var(--accent-glow);
-}
-
-.about-portrait-img {
-  width: 100%;
-  height: 380px;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 1rem 1rem 0 0;
-  transition: transform 0.4s ease;
-}
-
-.about-portrait-card:hover .about-portrait-img {
-  transform: scale(1.03);
+.about-floating-badge:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 4px 16px -2px var(--accent-glow);
 }
 
 /* --- Glassmorphic / Matte Cards --- */

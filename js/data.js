@@ -81,6 +81,7 @@ const portfolioData = {
   about: {
     title: "About Me",
     subtitle: "ACADEMIC BACKGROUND & ENGINEERING PHILOSOPHY",
+    avatar: "assets/images/about-portrait.jpg",
     paragraphs: [
       "I am an Electrical and Electronic Engineering undergraduate dedicated to understanding physical systems at their fundamental level and translating theoretical principles into reliable hardware and firmware.",
       "My core academic and practical interests lie at the intersection of embedded microcontrollers, power electronics, digital signal processing, and robotics. I enjoy working through the entire design lifecycle—from schematic capture and PCB layout to low-level C/C++ firmware development and testing.",

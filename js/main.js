@@ -372,10 +372,12 @@ function renderHero(data) {
   `;
 }
 
-// --- 3.2 About Section (With Transitioned Profile Spotlight Card) ---
+// --- 3.2 About Section (With Frameless Blended Portrait) ---
 function renderAbout(about, personal) {
   const container = document.getElementById("about-content");
   if (!container) return;
+
+  const aboutAvatar = about.avatar || personal.avatar;
 
   const paragraphsHtml = about.paragraphs
     .map((p) => `<p class="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base mb-4">${escapeHtml(p)}</p>`)
@@ -406,41 +408,36 @@ function renderAbout(about, personal) {
     .join("");
 
   container.innerHTML = `
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       
-      <!-- Left Column: Spotlight Profile Card (Photo anchored seamlessly to the side) -->
-      <div class="lg:col-span-4">
-        <div id="about-portrait-card" class="about-portrait-card sticky top-24">
-          <div class="relative bg-gradient-to-b from-slate-900/50 to-transparent overflow-hidden">
-            <img src="${personal.avatar}" alt="${escapeHtml(personal.fullName)}" class="about-portrait-img" />
-            <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)]">
-              <div class="flex items-center justify-between text-xs font-mono">
-                <span class="text-[var(--accent-primary)] font-semibold">${escapeHtml(personal.fullName)}</span>
-                <span class="text-[var(--text-muted)]">EE Undergrad</span>
-              </div>
-              <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">${escapeHtml(personal.institution.split(',')[0])}</p>
-            </div>
+      <!-- Left Column: Frameless Organic Profile Portrait Looking Towards Text -->
+      <div class="lg:col-span-4 flex flex-col items-center sticky top-24">
+        <div class="about-frameless-container">
+          <!-- Ambient Backlight -->
+          <div class="about-frameless-glow"></div>
+          
+          <!-- Cutout Image with Bottom Gradient Blend -->
+          <div class="about-frameless-img-wrap">
+            <img src="${aboutAvatar}" alt="${escapeHtml(personal.fullName)} Profile" 
+                 class="about-frameless-img" />
           </div>
 
-          <div class="p-5 space-y-4">
-            <div class="grid grid-cols-2 gap-3 text-left">
-              <div class="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)]">
-                <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">Academic Rank</span>
-                <span class="text-xs font-bold font-heading text-[var(--text-primary)]">Top 5% (Dean's List)</span>
-              </div>
-              <div class="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)]">
-                <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">Expected Grad</span>
-                <span class="text-xs font-bold font-heading text-[var(--text-primary)]">Class of 2027</span>
-              </div>
-            </div>
+          <!-- Minimal Floating Metadata Badge -->
+          <div class="about-floating-badge">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)] animate-pulse"></span>
+            <span>B.Sc. Eng (Hons) EE &bull; Top 5%</span>
+          </div>
+        </div>
 
-            <div class="pt-2 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
-              <span>Department of EE</span>
-              <a href="${personal.cvPath}" target="_blank" class="text-[var(--accent-primary)] hover:underline flex items-center gap-1 font-semibold">
-                <span>View Full CV</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </a>
-            </div>
+        <!-- Quick Credentials Info below -->
+        <div class="w-full mt-6 grid grid-cols-2 gap-2 text-left">
+          <div class="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)]">
+            <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">Department</span>
+            <span class="text-xs font-bold font-heading text-[var(--text-primary)]">Electrical Eng</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)]">
+            <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">University</span>
+            <span class="text-xs font-bold font-heading text-[var(--text-primary)]">UoM, Sri Lanka</span>
           </div>
         </div>
       </div>
