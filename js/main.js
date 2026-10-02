@@ -1,0 +1,1005 @@
+/**
+ * ==============================================================================
+ * MAIN INTERACTION & RENDERING SCRIPT (main.js)
+ * ==============================================================================
+ * Handles:
+ * - Dark/Light Theme Switching with LocalStorage persistence
+ * - Dynamic Section Rendering from data.js
+ * - Sticky Navbar & Active Section ScrollSpy
+ * - Mobile Hamburger Navigation
+ * - Project Detail Modals & Lightbox with Accessible Focus Management
+ * - Scroll-Reveal Intersection Observers
+ * - Contact Form Handler & Email Copy Clipboard Utility
+ * ==============================================================================
+ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Initialize Theme System
+  initTheme();
+
+  // Populate all sections from window.portfolioData
+  if (typeof portfolioData !== "undefined") {
+    renderAllSections(portfolioData);
+  } else {
+    console.error("portfolioData is not defined. Ensure js/data.js is loaded before main.js.");
+  }
+
+  // Initialize UI Behaviors
+  initNavbarAndScrollSpy();
+  initScrollReveal();
+  initModalListeners();
+  initContactForm();
+});
+
+/* ==============================================================================
+   1. THEME TOGGLE CONTROLLER
+   ============================================================================== */
+function initTheme() {
+  const themeToggleButtons = document.querySelectorAll(".theme-toggle");
+  const htmlElement = document.documentElement;
+
+  // Retrieve saved theme or default to 'dark'
+  const savedTheme = localStorage.getItem("portfolio_theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  
+  // Apply dark mode by default if not explicitly saved as light
+  if (savedTheme === "light") {
+    htmlElement.classList.remove("dark");
+  } else {
+    htmlElement.classList.add("dark");
+  }
+
+  updateThemeIcons();
+
+  themeToggleButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const isDark = htmlElement.classList.toggle("dark");
+      localStorage.setItem("portfolio_theme", isDark ? "dark" : "light");
+      updateThemeIcons();
+    });
+  });
+
+  function updateThemeIcons() {
+    const isDark = htmlElement.classList.contains("dark");
+    themeToggleButtons.forEach((btn) => {
+      const icon = btn.querySelector(".theme-icon");
+      if (icon) {
+        icon.innerHTML = isDark
+          ? `<svg class="w-5 h-5 text-amber-300 transition-transform duration-300 rotate-0 hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>`
+          : `<svg class="w-5 h-5 text-slate-700 transition-transform duration-300 -rotate-12 hover:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>`;
+      }
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    });
+  }
+}
+
+/* ==============================================================================
+   2. DYNAMIC SECTION RENDERERS
+   ============================================================================== */
+function renderAllSections(data) {
+  renderHero(data);
+  renderAbout(data.about, data.personal);
+  renderProjects(data.projects);
+  renderAchievements(data.achievements);
+  renderExperience(data.experience);
+  renderVolunteering(data.volunteering);
+  renderSkills(data.skills);
+  renderContact(data.contact, data.personal);
+  renderFooter(data.personal);
+}
+
+// --- 2.1 Hero Section ---
+function renderHero(data) {
+  const heroContent = document.getElementById("hero-content");
+  if (!heroContent) return;
+
+  const { personal, heroStats } = data;
+
+  const socialLinksHtml = personal.socialLinks
+    .map((item) => `
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer" 
+         class="p-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all duration-200" 
+         aria-label="${item.ariaLabel}">
+        ${getIconSvg(item.icon, "w-5 h-5")}
+      </a>
+    `)
+    .join("");
+
+  const statsHtml = heroStats
+    .map((stat) => `
+      <div class="card-glass p-4 text-left">
+        <div class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">${escapeHtml(stat.label)}</div>
+        <div class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] mt-1">${escapeHtml(stat.value)}</div>
+      </div>
+    `)
+    .join("");
+
+  heroContent.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Hero Text Column -->
+      <div class="lg:col-span-7 text-left space-y-6">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)] animate-pulse"></span>
+          <span>${escapeHtml(personal.status.text)}</span>
+        </div>
+
+        <!-- Name and Role -->
+        <div class="space-y-2">
+          <p class="text-sm font-mono tracking-widest uppercase text-[var(--accent-primary)]">HELLO, I AM</p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight text-[var(--text-primary)]">
+            ${escapeHtml(personal.name)}
+          </h1>
+          <h2 class="text-lg sm:text-xl font-medium text-[var(--text-secondary)] font-heading">
+            ${escapeHtml(personal.role)}
+          </h2>
+        </div>
+
+        <!-- Tagline / Bio Hook -->
+        <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl font-body">
+          ${escapeHtml(personal.tagline)}
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm bg-[var(--accent-primary)] text-slate-950 hover:bg-[var(--accent-hover)] transition-all shadow-md shadow-teal-500/10 font-heading">
+            <span>Explore Projects</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="${personal.cvPath}" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-all font-heading">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Curriculum Vitae</span>
+          </a>
+          <div class="flex items-center gap-2 ml-auto sm:ml-0">
+            ${socialLinksHtml}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Profile Avatar Card -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-2xl p-2 card-glass border border-[var(--border-color)]">
+          <img src="${personal.avatar}" alt="${escapeHtml(personal.name)} Portrait Placeholder" 
+               class="w-full h-full object-cover rounded-xl shadow-inner" />
+          <div class="absolute -bottom-3 -right-3 px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] text-xs font-mono text-[var(--accent-primary)] shadow-md">
+            ${escapeHtml(personal.institution.split(",")[0])}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats Grid Under Hero -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-[var(--border-color)]">
+      ${statsHtml}
+    </div>
+  `;
+}
+
+// --- 2.2 About Section ---
+function renderAbout(about, personal) {
+  const container = document.getElementById("about-content");
+  if (!container) return;
+
+  const paragraphsHtml = about.paragraphs
+    .map((p) => `<p class="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base mb-4">${escapeHtml(p)}</p>`)
+    .join("");
+
+  const educationHtml = about.education
+    .map((edu) => `
+      <div class="card-glass p-5 mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+          <h4 class="text-base font-bold font-heading text-[var(--text-primary)]">${escapeHtml(edu.degree)}</h4>
+          <span class="text-xs font-mono text-[var(--accent-primary)] px-2.5 py-1 rounded bg-[var(--accent-subtle)] w-fit">${escapeHtml(edu.period)}</span>
+        </div>
+        <p class="text-sm font-medium text-[var(--text-muted)] mb-2">${escapeHtml(edu.institution)} &bull; <span class="text-[var(--text-primary)]">${escapeHtml(edu.gpa)}</span></p>
+        <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+          ${edu.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+        </ul>
+      </div>
+    `)
+    .join("");
+
+  const researchHtml = about.researchInterests
+    .map((res) => `
+      <span class="skill-chip">
+        <svg class="w-3.5 h-3.5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>${escapeHtml(res)}</span>
+      </span>
+    `)
+    .join("");
+
+  container.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Left Bio & Research Column -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="card-static p-6 sm:p-8">
+          <h3 class="text-xl font-bold font-heading text-[var(--text-primary)] mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span>Background &amp; Focus</span>
+          </h3>
+          ${paragraphsHtml}
+
+          <div class="pt-4 border-t border-[var(--border-color)]">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-3">Core Research &amp; Technical Interests</h4>
+            <div class="flex flex-wrap gap-2">
+              ${researchHtml}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Education Column -->
+      <div class="lg:col-span-6 space-y-4">
+        <h3 class="text-xl font-bold font-heading text-[var(--text-primary)] mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          <span>Formal Education</span>
+        </h3>
+        ${educationHtml}
+      </div>
+    </div>
+  `;
+}
+
+// --- 2.3 Projects Section ---
+function renderProjects(projects) {
+  const container = document.getElementById("projects-grid");
+  if (!container) return;
+
+  container.innerHTML = projects
+    .map((project, idx) => {
+      const tagsHtml = project.tags
+        .slice(0, 4)
+        .map((tag) => `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(tag)}</span>`)
+        .join("");
+
+      return `
+        <article class="card-glass overflow-hidden flex flex-col group" data-project-id="${project.id}">
+          <!-- Project Preview Image Container -->
+          <div class="relative w-full aspect-video overflow-hidden border-b border-[var(--border-color)] bg-slate-900">
+            <img src="${project.image}" alt="${escapeHtml(project.title)}" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--accent-primary)]">
+              ${escapeHtml(project.category)}
+            </div>
+          </div>
+
+          <!-- Card Content -->
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                ${escapeHtml(project.title)}
+              </h3>
+              <p class="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed line-clamp-3">
+                ${escapeHtml(project.summary)}
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${tagsHtml}
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-[var(--border-color)]">
+                <button type="button" onclick="openProjectModal('${project.id}')" 
+                        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent-primary)] hover:underline">
+                  <span>View Details</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <div class="flex items-center gap-2">
+                  ${project.githubUrl ? `
+                    <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" 
+                       class="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors" 
+                       title="View Source on GitHub">
+                      ${getIconSvg("github", "w-4 h-4")}
+                    </a>` : ''}
+                  ${project.demoUrl ? `
+                    <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" 
+                       class="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors" 
+                       title="Live Demonstration">
+                      ${getIconSvg("external-link", "w-4 h-4")}
+                    </a>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+// --- 2.4 Achievements Section (Vertical Timeline) ---
+function renderAchievements(achievements) {
+  const container = document.getElementById("achievements-timeline");
+  if (!container) return;
+
+  container.innerHTML = achievements
+    .map((item, index) => `
+      <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-12 md:gap-8 items-start group mb-8">
+        <!-- Node Marker -->
+        <div class="absolute left-0 md:relative md:col-span-1 md:col-start-6 flex md:justify-center">
+          <div class="timeline-node">
+            <span class="text-xs font-mono font-bold">${escapeHtml(item.year.slice(-2))}</span>
+          </div>
+        </div>
+
+        <!-- Left / Right alternating cards on desktop -->
+        <div class="md:col-span-5 ${index % 2 === 0 ? 'md:col-start-1 md:text-right md:order-first' : 'md:col-start-7'}">
+          <div class="card-glass p-5 sm:p-6">
+            <div class="flex items-center ${index % 2 === 0 ? 'md:justify-end' : 'justify-start'} gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+                ${escapeHtml(item.badge)}
+              </span>
+              <span class="text-xs font-mono text-[var(--text-muted)]">${escapeHtml(item.year)}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)]">
+              ${escapeHtml(item.title)}
+            </h3>
+            <p class="text-xs font-mono text-[var(--accent-primary)] mt-1 mb-2">
+              ${escapeHtml(item.issuer)}
+            </p>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              ${escapeHtml(item.description)}
+            </p>
+          </div>
+        </div>
+      </div>
+    `)
+    .join("");
+}
+
+// --- 2.5 Experience & Leadership Section ---
+function renderExperience(experience) {
+  const container = document.getElementById("experience-list");
+  if (!container) return;
+
+  container.innerHTML = experience
+    .map((exp) => {
+      const skillsHtml = exp.skills
+        .map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`)
+        .join("");
+
+      return `
+        <div class="card-glass p-6 sm:p-7 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-color)] pb-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)] mb-1">
+                ${escapeHtml(exp.type)}
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)]">
+                ${escapeHtml(exp.role)}
+              </h3>
+              <p class="text-sm font-medium text-[var(--accent-primary)]">
+                ${escapeHtml(exp.organization)} &bull; <span class="text-[var(--text-muted)] font-normal">${escapeHtml(exp.location)}</span>
+              </p>
+            </div>
+            <span class="text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded bg-[var(--bg-elevated)] border border-[var(--border-color)] w-fit self-start sm:self-center">
+              ${escapeHtml(exp.period)}
+            </span>
+          </div>
+
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            ${escapeHtml(exp.description)}
+          </p>
+
+          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+            ${exp.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+          </ul>
+
+          <div class="pt-2">
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">Technologies &amp; Competencies</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${skillsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+// --- 2.6 Volunteering Section ---
+function renderVolunteering(volunteering) {
+  const container = document.getElementById("volunteering-grid");
+  if (!container) return;
+
+  container.innerHTML = volunteering
+    .map((item) => {
+      const galleryThumbnails = (item.gallery || [])
+        .map((img, i) => `
+          <div class="relative group/thumb cursor-pointer overflow-hidden rounded border border-[var(--border-color)] aspect-video bg-slate-900"
+               onclick="openGalleryModal('${item.id}', ${i})">
+            <img src="${img.image}" alt="${escapeHtml(img.title)}" class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-200" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center text-white transition-opacity">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+            </div>
+          </div>
+        `)
+        .join("");
+
+      return `
+        <div class="card-glass p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] mb-2">
+              <span class="text-[var(--accent-primary)] font-semibold">${escapeHtml(item.organization)}</span>
+              <span>${escapeHtml(item.period)}</span>
+            </div>
+            <h3 class="text-lg font-bold font-heading text-[var(--text-primary)]">
+              ${escapeHtml(item.title)}
+            </h3>
+            <p class="text-xs font-medium text-[var(--text-muted)] mt-0.5 mb-3">${escapeHtml(item.role)}</p>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              ${escapeHtml(item.description)}
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-[var(--border-color)]">
+            ${item.impact ? `
+              <div class="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] text-xs text-[var(--text-secondary)]">
+                <span class="font-bold text-[var(--text-primary)]">Key Impact:</span> ${escapeHtml(item.impact)}
+              </div>
+            ` : ''}
+
+            ${galleryThumbnails ? `
+              <div>
+                <p class="text-xs font-mono text-[var(--text-muted)] mb-1.5">Activity Photo Gallery</p>
+                <div class="grid grid-cols-2 gap-2">
+                  ${galleryThumbnails}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+// --- 2.7 Skills Section (Grouped Chips) ---
+function renderSkills(skills) {
+  const container = document.getElementById("skills-grid");
+  if (!container) return;
+
+  container.innerHTML = skills
+    .map((group) => {
+      const chipsHtml = group.items
+        .map((skill) => `
+          <span class="skill-chip">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]"></span>
+            <span>${escapeHtml(skill)}</span>
+          </span>
+        `)
+        .join("");
+
+      return `
+        <div class="card-glass p-6 space-y-4">
+          <div class="flex items-center gap-3 border-b border-[var(--border-color)] pb-3">
+            <div class="p-2.5 rounded-lg bg-[var(--accent-subtle)] text-[var(--accent-primary)]">
+              ${getIconSvg(group.icon, "w-5 h-5")}
+            </div>
+            <div>
+              <h3 class="text-lg font-bold font-heading text-[var(--text-primary)]">${escapeHtml(group.category)}</h3>
+              <p class="text-xs text-[var(--text-muted)]">${escapeHtml(group.description)}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${chipsHtml}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+// --- 2.8 Contact Section ---
+function renderContact(contact, personal) {
+  const container = document.getElementById("contact-content");
+  if (!container) return;
+
+  const socialLinksHtml = personal.socialLinks
+    .map((item) => `
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer" 
+         class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all text-xs font-mono"
+         aria-label="${item.ariaLabel}">
+        ${getIconSvg(item.icon, "w-4 h-4")}
+        <span>${escapeHtml(item.platform)}</span>
+      </a>
+    `)
+    .join("");
+
+  container.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Left Info Box -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="card-static p-6 sm:p-8 space-y-6">
+          <h3 class="text-xl font-bold font-heading text-[var(--text-primary)]">
+            Communication Channels
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            ${escapeHtml(contact.message)}
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <!-- Email Item with Copy Helper -->
+            <div class="flex items-start gap-3">
+              <div class="p-2.5 rounded-lg bg-[var(--accent-subtle)] text-[var(--accent-primary)] mt-1">
+                ${getIconSvg("mail", "w-5 h-5")}
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-xs font-mono uppercase text-[var(--text-muted)]">Direct Email</span>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <a href="mailto:${contact.email}" class="text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary)] truncate">
+                    ${escapeHtml(contact.email)}
+                  </a>
+                  <button type="button" onclick="copyEmailToClipboard('${contact.email}')" 
+                          id="copy-email-btn"
+                          class="text-xs px-2 py-1 rounded bg-[var(--bg-elevated)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent-primary)] text-[var(--text-secondary)] border border-[var(--border-color)] transition-colors"
+                          title="Copy email to clipboard">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location Item -->
+            <div class="flex items-start gap-3">
+              <div class="p-2.5 rounded-lg bg-[var(--accent-subtle)] text-[var(--accent-primary)] mt-1">
+                ${getIconSvg("map-pin", "w-5 h-5")}
+              </div>
+              <div>
+                <span class="text-xs font-mono uppercase text-[var(--text-muted)]">Location</span>
+                <p class="text-sm font-medium text-[var(--text-primary)] mt-0.5">
+                  ${escapeHtml(contact.location)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Availability Note -->
+            <div class="p-3.5 rounded-lg bg-[var(--accent-subtle)] border border-[var(--border-highlight)] text-xs text-[var(--accent-primary)] font-medium">
+              ${escapeHtml(contact.availability)}
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="pt-4 border-t border-[var(--border-color)]">
+            <span class="text-xs font-mono uppercase text-[var(--text-muted)] block mb-3">Professional Profiles</span>
+            <div class="flex flex-wrap gap-2">
+              ${socialLinksHtml}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Contact Form -->
+      <div class="lg:col-span-7">
+        <div class="card-glass p-6 sm:p-8">
+          <h3 class="text-xl font-bold font-heading text-[var(--text-primary)] mb-2">
+            Send a Direct Message
+          </h3>
+          <p class="text-xs font-mono text-[var(--text-muted)] mb-6">All inquiries receive a response within 24–48 hours.</p>
+
+          <form id="portfolio-contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Your Name *</label>
+                <input type="text" id="contact-name" name="name" required placeholder="Dr. Jane Doe / Eng. John"
+                       class="w-full px-4 py-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)]" />
+              </div>
+              <div>
+                <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Email Address *</label>
+                <input type="email" id="contact-email" name="email" required placeholder="name@institution.edu"
+                       class="w-full px-4 py-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-subject" class="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Subject / Topic *</label>
+              <input type="text" id="contact-subject" name="subject" required placeholder="Undergraduate Internship / Research Collaboration"
+                     class="w-full px-4 py-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)]" />
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Message Body *</label>
+              <textarea id="contact-message" name="message" rows="5" required placeholder="Brief summary of your inquiry, opportunity, or technical question..."
+                        class="w-full px-4 py-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] resize-y"></textarea>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between">
+              <span id="form-feedback" class="text-xs font-mono"></span>
+              <button type="submit" id="form-submit-btn" 
+                      class="px-6 py-3 rounded-lg font-heading font-semibold text-sm bg-[var(--accent-primary)] text-slate-950 hover:bg-[var(--accent-hover)] transition-all shadow-md shadow-teal-500/10 inline-flex items-center gap-2">
+                <span>Transmit Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// --- 2.9 Footer Section ---
+function renderFooter(personal) {
+  const container = document.getElementById("footer-content");
+  if (!container) return;
+
+  const currentYear = new Date().getFullYear();
+
+  container.innerHTML = `
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-muted)]">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)]"></span>
+        <span>&copy; ${currentYear} ${escapeHtml(personal.name)}. All Engineering Rights Reserved.</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span>Designed for GitHub Pages &bull; Minimal Static Architecture</span>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-[var(--accent-primary)] hover:underline flex items-center gap-1">
+          <span>Back to top</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+/* ==============================================================================
+   3. PROJECT MODAL & GALLERY HANDLERS
+   ============================================================================== */
+let lastActiveElement = null;
+
+function openProjectModal(projectId) {
+  const project = portfolioData.projects.find((p) => p.id === projectId);
+  if (!project) return;
+
+  lastActiveElement = document.activeElement;
+
+  const modal = document.getElementById("project-modal");
+  const modalBody = document.getElementById("project-modal-body");
+  if (!modal || !modalBody) return;
+
+  const fullDetails = project.fullDetails || {};
+  const keyFeaturesList = (fullDetails.keyFeatures || [])
+    .map((feat) => `<li class="flex items-start gap-2"><span class="text-[var(--accent-primary)] font-bold">&bull;</span><span>${escapeHtml(feat)}</span></li>`)
+    .join("");
+
+  const allTags = project.tags
+    .map((tag) => `<span class="skill-chip">${escapeHtml(tag)}</span>`)
+    .join("");
+
+  modalBody.innerHTML = `
+    <!-- Header -->
+    <div class="space-y-2 border-b border-[var(--border-color)] pb-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)]">
+          ${escapeHtml(project.category)}
+        </span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold font-heading text-[var(--text-primary)]">
+        ${escapeHtml(project.title)}
+      </h2>
+    </div>
+
+    <!-- Media Image Banner -->
+    <div class="w-full aspect-video rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-900 my-4">
+      <img src="${project.image}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover" />
+    </div>
+
+    <!-- Technical Architecture / Problem / Solution Breakdown -->
+    <div class="space-y-5 text-sm sm:text-base text-[var(--text-secondary)]">
+      ${fullDetails.problemStatement ? `
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Problem Statement</h4>
+          <p class="leading-relaxed">${escapeHtml(fullDetails.problemStatement)}</p>
+        </div>
+      ` : ''}
+
+      ${fullDetails.architecture ? `
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Engineering Architecture</h4>
+          <p class="leading-relaxed">${escapeHtml(fullDetails.architecture)}</p>
+        </div>
+      ` : ''}
+
+      ${keyFeaturesList ? `
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-2">Key Specifications &amp; Features</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            ${keyFeaturesList}
+          </ul>
+        </div>
+      ` : ''}
+
+      ${fullDetails.outcomes ? `
+        <div class="p-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)]">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] font-bold mb-1">Validation &amp; Results</h4>
+          <p class="text-xs sm:text-sm">${escapeHtml(fullDetails.outcomes)}</p>
+        </div>
+      ` : ''}
+
+      <!-- Technology Stack -->
+      <div>
+        <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">Technologies &amp; Tools Used</h4>
+        <div class="flex flex-wrap gap-2">
+          ${allTags}
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Links Footer -->
+    <div class="flex flex-wrap items-center justify-end gap-3 pt-6 border-t border-[var(--border-color)] mt-6">
+      ${project.githubUrl ? `
+        <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" 
+           class="px-4 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-xs font-mono font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] inline-flex items-center gap-2">
+          ${getIconSvg("github", "w-4 h-4")}
+          <span>Source Repository</span>
+        </a>` : ''}
+      ${project.demoUrl ? `
+        <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" 
+           class="px-4 py-2 rounded-lg bg-[var(--accent-primary)] text-slate-950 text-xs font-mono font-bold hover:bg-[var(--accent-hover)] inline-flex items-center gap-2">
+          ${getIconSvg("external-link", "w-4 h-4")}
+          <span>Live Demo</span>
+        </a>` : ''}
+    </div>
+  `;
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.style.overflow = "hidden";
+
+  // Focus close button inside modal
+  const closeBtn = document.getElementById("project-modal-close");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeProjectModal() {
+  const modal = document.getElementById("project-modal");
+  if (!modal) return;
+
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  document.body.style.overflow = "";
+
+  if (lastActiveElement) {
+    lastActiveElement.focus();
+  }
+}
+
+function openGalleryModal(volId, photoIndex) {
+  const item = portfolioData.volunteering.find((v) => v.id === volId);
+  if (!item || !item.gallery || !item.gallery[photoIndex]) return;
+
+  const photo = item.gallery[photoIndex];
+  const modal = document.getElementById("gallery-modal");
+  const modalImg = document.getElementById("gallery-modal-img");
+  const modalCaption = document.getElementById("gallery-modal-caption");
+  if (!modal || !modalImg || !modalCaption) return;
+
+  modalImg.src = photo.image;
+  modalCaption.textContent = `${item.title} — ${photo.caption || photo.title}`;
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.style.overflow = "hidden";
+}
+
+function closeGalleryModal() {
+  const modal = document.getElementById("gallery-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  document.body.style.overflow = "";
+}
+
+function initModalListeners() {
+  // ESC key listener to dismiss open modals
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeProjectModal();
+      closeGalleryModal();
+    }
+  });
+
+  // Background backdrop clicks
+  const projectModal = document.getElementById("project-modal");
+  if (projectModal) {
+    projectModal.addEventListener("click", (e) => {
+      if (e.target === projectModal) {
+        closeProjectModal();
+      }
+    });
+  }
+
+  const galleryModal = document.getElementById("gallery-modal");
+  if (galleryModal) {
+    galleryModal.addEventListener("click", (e) => {
+      if (e.target === galleryModal) {
+        closeGalleryModal();
+      }
+    });
+  }
+}
+
+/* ==============================================================================
+   4. NAVBAR & SCROLLSPY
+   ============================================================================== */
+function initNavbarAndScrollSpy() {
+  const navbar = document.getElementById("main-navbar");
+  const mobileToggle = document.getElementById("mobile-menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+  const sections = document.querySelectorAll("section[id]");
+
+  // Sticky Navbar blur on scroll
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 30) {
+      navbar.classList.add("shadow-md", "bg-[var(--navbar-bg)]", "backdrop-blur-md");
+      navbar.classList.remove("bg-transparent");
+    } else {
+      navbar.classList.remove("shadow-md");
+    }
+  });
+
+  // Mobile Menu Toggle
+  if (mobileToggle && mobileMenu) {
+    mobileToggle.addEventListener("click", () => {
+      const isExpanded = mobileMenu.classList.toggle("hidden");
+      mobileToggle.setAttribute("aria-expanded", !isExpanded);
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Active Section ScrollSpy using IntersectionObserver
+  const observerOptions = {
+    root: null,
+    rootMargin: "-20% 0px -70% 0px",
+    threshold: 0
+  };
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const activeId = entry.target.getAttribute("id");
+        updateActiveNavLinks(activeId);
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach((sec) => spyObserver.observe(sec));
+
+  function updateActiveNavLinks(id) {
+    navLinks.forEach((link) => {
+      if (link.getAttribute("href") === `#${id}`) {
+        link.classList.add("text-[var(--accent-primary)]", "font-semibold");
+        link.classList.remove("text-[var(--text-secondary)]");
+      } else {
+        link.classList.remove("text-[var(--accent-primary)]", "font-semibold");
+        link.classList.add("text-[var(--text-secondary)]");
+      }
+    });
+
+    mobileNavLinks.forEach((link) => {
+      if (link.getAttribute("href") === `#${id}`) {
+        link.classList.add("text-[var(--accent-primary)]", "bg-[var(--accent-subtle)]");
+        link.classList.remove("text-[var(--text-secondary)]");
+      } else {
+        link.classList.remove("text-[var(--accent-primary)]", "bg-[var(--accent-subtle)]");
+        link.classList.add("text-[var(--text-secondary)]");
+      }
+    });
+  }
+}
+
+/* ==============================================================================
+   5. SCROLL-REVEAL ANIMATION OBSERVER
+   ============================================================================== */
+function initScrollReveal() {
+  const elements = document.querySelectorAll(".reveal-on-scroll");
+  if (!elements.length) return;
+
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  elements.forEach((el) => revealObserver.observe(el));
+}
+
+/* ==============================================================================
+   6. CONTACT FORM & CLIPBOARD HELPERS
+   ============================================================================== */
+function initContactForm() {
+  const form = document.getElementById("portfolio-contact-form");
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById("form-submit-btn");
+    const feedback = document.getElementById("form-feedback");
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Transmitting...</span>`;
+    }
+
+    // Simulate sending packet
+    setTimeout(() => {
+      if (feedback) {
+        feedback.innerHTML = `<span class="text-teal-400">&bull; Message successfully queued. Thank you!</span>`;
+      }
+      form.reset();
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>Transmit Message</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+      }
+      setTimeout(() => {
+        if (feedback) feedback.innerHTML = "";
+      }, 6000);
+    }, 800);
+  });
+}
+
+function copyEmailToClipboard(email) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(() => {
+      const btn = document.getElementById("copy-email-btn");
+      if (btn) {
+        const originalText = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.classList.add("text-[var(--accent-primary)]", "border-[var(--accent-primary)]");
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove("text-[var(--accent-primary)]", "border-[var(--accent-primary)]");
+        }, 2000);
+      }
+    });
+  }
+}
+
+/* ==============================================================================
+   7. UTILITIES & ICONS
+   ============================================================================== */
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function getIconSvg(name, classes = "w-5 h-5") {
+  const icons = {
+    github: `<svg class="${classes}" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
+    linkedin: `<svg class="${classes}" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+    mail: `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+    "book-open": `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`,
+    cpu: `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m-2 6h2m16-6h2m-2 6h2M7 7h10v10H7z"/></svg>`,
+    zap: `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+    layers: `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11l-7 4-7-4 7-4 7 4zm0 6l-7 4-7-4 7-4 7 4zM5 7l7-4 7 4-7 4-7-4z"/></svg>`,
+    terminal: `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`,
+    "map-pin": `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+    "external-link": `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>`
+  };
+  return icons[name] || `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>`;
+}

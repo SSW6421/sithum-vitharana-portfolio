@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="robGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#192022"/>
+      <stop offset="100%" stop-color="#141718"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#robGrad)"/>
+  
+  <!-- Coordinate Grid Lines -->
+  <line x1="100" y1="350" x2="700" y2="350" stroke="#94a3b8" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="400" y1="50" x2="400" y2="350" stroke="#94a3b8" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Robotic Arm Joints & Links -->
+  <circle cx="250" cy="350" r="16" fill="#242c2f" stroke="#2dd4bf" stroke-width="3"/>
+  <line x1="250" y1="350" x2="400" y2="200" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="400" cy="200" r="14" fill="#242c2f" stroke="#2dd4bf" stroke-width="3"/>
+  <line x1="400" y1="200" x2="560" y2="120" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="560" cy="120" r="10" fill="#2dd4bf"/>
+
+  <!-- Angle arc indicator -->
+  <path d="M 320 350 A 70 70 0 0 0 295 305" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="330" y="325" fill="#2dd4bf" font-family="'Space Grotesk', sans-serif" font-size="12">θ₁ = 45.0°</text>
+
+  <!-- Kinematics Tag -->
+  <rect x="600" y="40" width="160" height="32" rx="16" fill="#2dd4bf" fill-opacity="0.15" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="680" y="61" fill="#2dd4bf" font-family="'Inter', sans-serif" font-size="12" font-weight="600" text-anchor="middle">FPGA CORDIC ENGINE</text>
+
+  <!-- Title Bottom -->
+  <text x="50" y="400" fill="#f1f5f9" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">DUAL-AXIS ROBOTIC ARM</text>
+  <text x="50" y="425" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="13">Hardware Accelerated Kinematics &amp; Closed-Loop Servo</text>
+</svg>

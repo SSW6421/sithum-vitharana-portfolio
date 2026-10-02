@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sithum Vitharana | Electrical &amp; Electronic Engineering Portfolio</title>
+  
+  <!-- Meta Information & SEO -->
+  <meta name="description" content="Portfolio of Sithum Vitharana - Electrical &amp; Electronic Engineering Undergraduate specializing in embedded systems, power electronics, and intelligent control." />
+  <meta name="author" content="Sithum Vitharana" />
+  <meta name="keywords" content="Electrical Engineering, Electronic Engineering, Embedded Systems, STM32, Power Electronics, PCB Design, Robotics, Portfolio, University of Moratuwa" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sithum Vitharana | Electrical &amp; Electronic Engineering Portfolio" />
+  <meta property="og:description" content="Explore hardware architecture, power electronics, embedded firmware, and robotics engineering projects." />
+  <meta property="og:image" content="assets/images/favicon.svg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            tealAccent: {
+              DEFAULT: '#2dd4bf',
+              hover: '#14b8a6',
+              subtle: 'rgba(45, 212, 191, 0.12)',
+            },
+            charcoal: {
+              950: '#131516',
+              900: '#181b1c',
+              850: '#202426',
+              800: '#272c2e',
+              700: '#343a3d',
+            }
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS Design System -->
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+
+<body class="bg-[var(--bg-main)] text-[var(--text-primary)] antialiased selection:bg-teal-500 selection:text-slate-950 font-body">
+
+  <!-- =========================================================================
+       1. STICKY MINIMAL NAVIGATION
+       ========================================================================= -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-200 border-b border-[var(--border-color)] bg-[var(--navbar-bg)] backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Monogram -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg p-1">
+        <div class="w-8 h-8 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-highlight)] flex items-center justify-center font-mono font-bold text-xs text-[var(--accent-primary)] group-hover:scale-105 transition-transform">
+          SV
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-sm sm:text-base tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+            SITHUM VITHARANA
+          </span>
+          <span class="text-[10px] font-mono text-[var(--text-muted)] -mt-1 hidden sm:inline">
+            EE UNDERGRADUATE
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider uppercase" aria-label="Main Navigation">
+        <a href="#about" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">About</a>
+        <a href="#projects" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Projects</a>
+        <a href="#achievements" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Achievements</a>
+        <a href="#experience" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Experience</a>
+        <a href="#volunteering" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Volunteering</a>
+        <a href="#skills" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Skills</a>
+        <a href="#contact" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Contact</a>
+      </nav>
+
+      <!-- Right Action Controls (Theme Toggle & CTA) -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle Button -->
+        <button type="button" class="theme-toggle p-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all" aria-label="Switch to light mode">
+          <div class="theme-icon flex items-center justify-center"></div>
+        </button>
+
+        <!-- CV Direct Button (Desktop) -->
+        <a href="assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-all">
+          <span>CV.PDF</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </a>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <button type="button" id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)]" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[var(--border-color)] bg-[var(--bg-main)] px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+      <nav class="flex flex-col space-y-1 text-sm font-mono" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">About</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Projects</a>
+        <a href="#achievements" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Achievements</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Experience</a>
+        <a href="#volunteering" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Volunteering</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Skills</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Contact</a>
+        <div class="pt-2 border-t border-[var(--border-color)]">
+          <a href="assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-[var(--accent-primary)] text-slate-950 font-bold font-heading text-xs">
+            <span>Download Curriculum Vitae</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- =========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================= -->
+  <main class="relative z-10 pt-20">
+
+    <!-- =======================================================================
+         SECTION 1: HERO
+         ======================================================================= -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center py-16 sm:py-20 engineering-grid border-b border-[var(--border-color)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div id="hero-content" class="reveal-on-scroll">
+          <!-- Populated dynamically by main.js from portfolioData.personal -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: ABOUT
+         ======================================================================= -->
+    <section id="about" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="section-title-wrap">
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">01 // Academic &amp; Profile</span>
+          <h2 class="section-title text-[var(--text-primary)]">About &amp; Education</h2>
+        </div>
+        <div id="about-content" class="reveal-on-scroll">
+          <!-- Populated dynamically from portfolioData.about -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: PROJECTS
+         ======================================================================= -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-[var(--border-color)] bg-[var(--bg-main)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="section-title-wrap mb-0">
+            <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">02 // Technical Portfolio</span>
+            <h2 class="section-title text-[var(--text-primary)]">Featured Engineering Projects</h2>
+          </div>
+          <p class="text-xs font-mono text-[var(--text-muted)] max-w-md">
+            Click any project card to inspect circuit architecture, firmware pipelines, and validation metrics.
+          </p>
+        </div>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 reveal-on-scroll">
+          <!-- Populated dynamically from portfolioData.projects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: ACHIEVEMENTS
+         ======================================================================= -->
+    <section id="achievements" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="section-title-wrap">
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">03 // Honors &amp; Awards</span>
+          <h2 class="section-title text-[var(--text-primary)]">Academic &amp; Competition Milestones</h2>
+        </div>
+        <div class="timeline-stem relative mt-10">
+          <div id="achievements-timeline" class="reveal-on-scroll">
+            <!-- Populated dynamically from portfolioData.achievements -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5: EXPERIENCE & LEADERSHIP
+         ======================================================================= -->
+    <section id="experience" class="py-20 sm:py-24 border-b border-[var(--border-color)] bg-[var(--bg-main)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="section-title-wrap">
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">04 // Career Trajectory</span>
+          <h2 class="section-title text-[var(--text-primary)]">Experience &amp; Leadership</h2>
+        </div>
+        <div id="experience-list" class="space-y-6 reveal-on-scroll">
+          <!-- Populated dynamically from portfolioData.experience -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 6: VOLUNTEERING & SOCIAL ACTIVITIES
+         ======================================================================= -->
+    <section id="volunteering" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="section-title-wrap">
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">05 // Community &amp; Outreach</span>
+          <h2 class="section-title text-[var(--text-primary)]">Volunteering &amp; Social Initiatives</h2>
+        </div>
+        <div id="volunteering-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll">
+          <!-- Populated dynamically from portfolioData.volunteering -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 7: SKILLS
+         ======================================================================= -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-[var(--border-color)] bg-[var(--bg-main)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="section-title-wrap">
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">06 // Technical Arsenal</span>
+          <h2 class="section-title text-[var(--text-primary)]">Engineering Competencies &amp; Toolchain</h2>
+        </div>
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
+          <!-- Populated dynamically from portfolioData.skills -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 8: CONTACT
+         ======================================================================= -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="section-title-wrap">
+          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">07 // Initiation</span>
+          <h2 class="section-title text-[var(--text-primary)]">Get In Touch</h2>
+        </div>
+        <div id="contact-content" class="reveal-on-scroll">
+          <!-- Populated dynamically from portfolioData.contact -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="py-8 border-t border-[var(--border-color)] bg-[var(--bg-card)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="footer-content">
+      <!-- Populated dynamically from main.js -->
+    </div>
+  </footer>
+
+
+  <!-- =========================================================================
+       MODAL 1: PROJECT ENGINEERING DETAILS
+       ========================================================================= -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="card-static bg-[var(--bg-card)] border border-[var(--border-highlight)] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl modal-content-box">
+      <!-- Close Button -->
+      <button type="button" id="project-modal-close" onclick="closeProjectModal()" 
+              class="absolute top-5 right-5 p-2 rounded-lg bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-[var(--border-color)] hover:border-[var(--accent-primary)] transition-all" 
+              aria-label="Close project modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Content Container -->
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       MODAL 2: VOLUNTEERING PHOTO GALLERY LIGHTBOX
+       ========================================================================= -->
+  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="card-static bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl max-w-2xl w-full p-4 relative shadow-2xl modal-content-box">
+      <button type="button" onclick="closeGalleryModal()" 
+              class="absolute top-4 right-4 z-10 p-2 rounded-lg bg-black/60 text-white hover:text-teal-400 transition-colors" 
+              aria-label="Close photo preview">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="aspect-video w-full rounded-lg overflow-hidden bg-black mb-3">
+        <img id="gallery-modal-img" src="" alt="Volunteering Gallery Preview" class="w-full h-full object-contain" />
+      </div>
+      <p id="gallery-modal-caption" class="text-xs font-mono text-[var(--text-secondary)] text-center"></p>
+    </div>
+  </div>
+
+
+  <!-- Scripts (Load Data first, then Main Interactions) -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
