@@ -32,8 +32,8 @@ const portfolioData = {
       text: "Open for Research Internships & Engineering Collaborations",
     },
     
-    // Portrait image for the hero section (Transparent Cutout, No Boxed Background)
-    avatar: "assets/images/sithum-hero-side.png",
+    // Portrait image for the hero section (Front-Facing in Suit)
+    avatar: "assets/images/sithum-portrait.png",
     cvPath: "assets/cv/Sithum_Vitharana_CV.pdf",
     
     // Social / Professional profile links
@@ -81,7 +81,7 @@ const portfolioData = {
   about: {
     title: "About Me",
     subtitle: "ACADEMIC BACKGROUND & ENGINEERING PHILOSOPHY",
-    avatar: "assets/images/sithum-portrait.png",
+    avatar: "assets/images/sithum-hero-side.png",
     paragraphs: [
       "I am an Electrical and Electronic Engineering undergraduate dedicated to understanding physical systems at their fundamental level and translating theoretical principles into reliable hardware and firmware.",
       "My core academic and practical interests lie at the intersection of embedded microcontrollers, power electronics, digital signal processing, and robotics. I enjoy working through the entire design lifecycle—from schematic capture and PCB layout to low-level C/C++ firmware development and testing.",
