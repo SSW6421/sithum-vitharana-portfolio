@@ -163,7 +163,7 @@ body {
   box-shadow: 0 0 12px var(--accent-glow);
 }
 
-/* Hero Portrait Cutout Frame */
+/* Hero Portrait Cutout (Pure Frameless Cutout, Zero Box Background) */
 .hero-portrait-frame {
   position: relative;
   display: flex;
@@ -173,20 +173,22 @@ body {
   max-width: 440px;
   margin: 0 auto;
   z-index: 5;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   will-change: transform, opacity;
-  transition: filter 0.3s ease;
 }
 
 .hero-portrait-glow {
   position: absolute;
-  top: 15%;
+  top: 25%;
   left: 50%;
-  transform: translateX(-50%);
-  width: 280px;
-  height: 280px;
+  transform: translate(-50%, -25%);
+  width: 320px;
+  height: 320px;
   border-radius: 9999px;
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-  filter: blur(24px);
+  background: radial-gradient(circle, var(--accent-glow) 0%, rgba(45, 212, 191, 0.05) 50%, transparent 75%);
+  filter: blur(28px);
   pointer-events: none;
   z-index: -1;
 }
@@ -194,11 +196,18 @@ body {
 .hero-portrait-img {
   width: 100%;
   height: auto;
-  max-height: 540px;
+  max-height: 520px;
   object-fit: contain;
-  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.5));
+  background: transparent;
+  filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.55));
   will-change: transform, opacity;
   transform-origin: bottom center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.hero-portrait-frame:hover .hero-portrait-img {
+  transform: scale(1.03) translateY(-4px);
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px var(--accent-glow));
 }
 
 /* About Section Frameless Seamless Portrait */
