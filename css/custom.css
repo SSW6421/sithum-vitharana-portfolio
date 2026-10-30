@@ -458,7 +458,7 @@ textarea:focus-visible {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  nav, footer, .modal-backdrop, #theme-toggle-btn, .no-print, #tech-mesh-canvas {
+  nav, footer, .modal-backdrop, #experience-lightbox, #theme-toggle-btn, .no-print, #tech-mesh-canvas {
     display: none !important;
   }
   .card-glass {

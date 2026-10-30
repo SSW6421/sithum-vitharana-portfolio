@@ -254,6 +254,7 @@ function renderAllSections(data) {
   renderHero(data);
   renderAbout(data.about, data.personal);
   renderProjects(data.projects);
+  if (data.experiences) renderExperiences(data.experiences);
   renderAchievements(data.achievements);
   renderExperience(data.experience);
   renderVolunteering(data.volunteering);
@@ -539,6 +540,89 @@ function renderProjects(projects) {
                     </a>` : ''}
                 </div>
               </div>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+// --- 3.35 Beyond the Projects (Gallery of Moments & Experiences) ---
+function renderExperiences(experiences) {
+  const container = document.getElementById("experiences-grid");
+  if (!container || !Array.isArray(experiences)) return;
+
+  container.innerHTML = experiences
+    .map((event) => {
+      // Determine cover image (explicit coverImage, or first photo, or fallback)
+      const coverSrc = event.coverImage || (event.photos && event.photos[0] ? event.photos[0].src : "assets/images/project-robotics.svg");
+      const photoCount = event.photos && event.photos.length ? event.photos.length : 0;
+
+      return `
+        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400" 
+                 data-experience-id="${escapeHtml(event.id)}"
+                 tabindex="0"
+                 role="button"
+                 aria-haspopup="dialog"
+                 aria-label="View experience: ${escapeHtml(event.title)}"
+                 onclick="openExperienceModal('${event.id}')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openExperienceModal('${event.id}');}">
+          
+          <!-- Event Cover Image Container -->
+          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 border-b border-[var(--border-color)]">
+            <img src="${coverSrc}" 
+                 alt="${escapeHtml(event.title)}" 
+                 loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                 onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';" />
+            
+            <!-- Badges Overlay -->
+            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
+              ${event.year ? `
+                <span class="px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--accent-primary)] font-semibold shadow-sm">
+                  ${escapeHtml(event.year)}
+                </span>` : ''}
+              ${event.location ? `
+                <span class="px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-muted)] shadow-sm">
+                  ${escapeHtml(event.location)}
+                </span>` : ''}
+            </div>
+
+            ${photoCount > 0 ? `
+              <div class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1">
+                <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>${photoCount} photo${photoCount > 1 ? 's' : ''}</span>
+              </div>` : ''}
+          </div>
+
+          <!-- Card Content -->
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left">
+            <div>
+              ${event.subtitle ? `
+                <span class="text-xs font-mono text-[var(--accent-primary)] block mb-1 font-medium">
+                  ${escapeHtml(event.subtitle)}
+                </span>` : ''}
+              
+              <h3 class="text-lg font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
+                ${escapeHtml(event.title)}
+              </h3>
+
+              ${event.summary ? `
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed line-clamp-2">
+                  ${escapeHtml(event.summary)}
+                </p>` : ''}
+            </div>
+
+            <!-- Card Bottom Bar -->
+            <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono">
+              <span class="text-[var(--text-muted)] font-medium">
+                ${event.location ? escapeHtml(event.location) : (event.year ? escapeHtml(event.year) : 'Moments')}
+              </span>
+              <span class="text-[var(--accent-primary)] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <span>View Details</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
             </div>
           </div>
         </article>
@@ -1085,10 +1169,238 @@ function closeGalleryModal() {
   document.body.style.overflow = "";
 }
 
+/* --- Beyond the Projects Event Modal & Lightbox Logic --- */
+let lastActiveExperienceElement = null;
+let currentLightboxEvent = null;
+let currentLightboxPhotoIndex = 0;
+
+function openExperienceModal(eventId) {
+  if (!portfolioData || !portfolioData.experiences) return;
+  const event = portfolioData.experiences.find((e) => e.id === eventId);
+  if (!event) return;
+
+  lastActiveExperienceElement = document.activeElement;
+
+  const modal = document.getElementById("experience-modal");
+  const modalBody = document.getElementById("experience-modal-body");
+  if (!modal || !modalBody) return;
+
+  // Build Photo Gallery HTML (if available)
+  let photosHtml = "";
+  if (Array.isArray(event.photos) && event.photos.length > 0) {
+    const photosGrid = event.photos
+      .map((p, idx) => `
+        <div class="relative group/photo cursor-pointer overflow-hidden rounded-xl border border-[var(--border-color)] aspect-[16/10] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-400"
+             tabindex="0"
+             role="button"
+             aria-label="Enlarge photograph: ${escapeHtml(p.caption || p.alt || 'Event photo ' + (idx + 1))}"
+             onclick="openExperienceLightbox('${event.id}', ${idx})"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openExperienceLightbox('${event.id}', ${idx});}">
+          <img src="${p.src}" alt="${escapeHtml(p.alt || event.title)}" loading="lazy" 
+               class="w-full h-full object-cover group-hover/photo:scale-105 transition-transform duration-300" 
+               onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover/photo:opacity-100 transition-opacity flex flex-col justify-end p-3 text-left">
+            <div class="flex items-center justify-between text-white text-xs font-mono">
+              <span class="truncate pr-2 text-teal-300">${escapeHtml(p.caption || p.alt || 'Click to enlarge')}</span>
+              <svg class="w-4 h-4 shrink-0 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+            </div>
+          </div>
+        </div>
+      `)
+      .join("");
+
+    photosHtml = `
+      <div class="my-6">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-3 flex items-center justify-between">
+          <span>Event Photographs (${event.photos.length})</span>
+          <span class="text-[11px] text-[var(--text-muted)] font-normal">Click any photo to view full-size</span>
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${photosGrid}
+        </div>
+      </div>
+    `;
+  }
+
+  // Highlights HTML (optional)
+  let highlightsHtml = "";
+  if (Array.isArray(event.highlights) && event.highlights.length > 0) {
+    highlightsHtml = `
+      <div class="p-4 sm:p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)] space-y-2">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold">Key Highlights &amp; Outcomes</h4>
+        <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+          ${event.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-[var(--accent-primary)] font-bold">&bull;</span><span>${escapeHtml(h)}</span></li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // Links HTML (optional)
+  let linksHtml = "";
+  if (Array.isArray(event.links) && event.links.length > 0) {
+    linksHtml = `
+      <div class="pt-4 border-t border-[var(--border-color)] flex flex-wrap items-center gap-3">
+        <span class="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider">Relevant Links:</span>
+        ${event.links.map(l => `
+          <a href="${l.url}" target="_blank" rel="noopener noreferrer" 
+             class="px-3.5 py-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-xs font-mono font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] inline-flex items-center gap-1.5 transition-all">
+            ${getIconSvg("external-link", "w-3.5 h-3.5")}
+            <span>${escapeHtml(l.label)}</span>
+          </a>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  modalBody.innerHTML = `
+    <!-- Header -->
+    <div class="space-y-2 border-b border-[var(--border-color)] pb-4 text-left">
+      <div class="flex flex-wrap items-center gap-2">
+        ${event.subtitle ? `
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)]">
+            ${escapeHtml(event.subtitle)}
+          </span>` : ''}
+        ${event.year ? `<span class="text-xs font-mono text-[var(--text-muted)]">${escapeHtml(event.year)}</span>` : ''}
+        ${event.location ? `<span class="text-xs font-mono text-[var(--text-muted)]">&bull; ${escapeHtml(event.location)}</span>` : ''}
+      </div>
+
+      <h2 id="experience-modal-title" class="text-2xl sm:text-3xl font-bold font-heading text-[var(--text-primary)] mt-1">
+        ${escapeHtml(event.title)}
+      </h2>
+    </div>
+
+    <!-- Event Photos Gallery -->
+    ${photosHtml}
+
+    <!-- Detailed Text Blocks -->
+    <div class="space-y-5 text-sm sm:text-base text-[var(--text-secondary)] text-left">
+      ${event.description ? `
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">About the Experience</h4>
+          <p class="leading-relaxed">${escapeHtml(event.description)}</p>
+        </div>` : ''}
+
+      ${event.involvement ? `
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">My Involvement &amp; Role</h4>
+          <p class="leading-relaxed">${escapeHtml(event.involvement)}</p>
+        </div>` : ''}
+
+      ${highlightsHtml}
+      ${linksHtml}
+    </div>
+  `;
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.style.overflow = "hidden";
+
+  const closeBtn = document.getElementById("experience-modal-close");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeExperienceModal() {
+  const modal = document.getElementById("experience-modal");
+  if (!modal) return;
+
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  document.body.style.overflow = "";
+
+  if (lastActiveExperienceElement) {
+    lastActiveExperienceElement.focus();
+  }
+}
+
+function openExperienceLightbox(eventId, photoIndex) {
+  if (!portfolioData || !portfolioData.experiences) return;
+  const event = portfolioData.experiences.find((e) => e.id === eventId);
+  if (!event || !Array.isArray(event.photos) || !event.photos[photoIndex]) return;
+
+  currentLightboxEvent = event;
+  currentLightboxPhotoIndex = photoIndex;
+
+  updateExperienceLightboxUI();
+
+  const lightbox = document.getElementById("experience-lightbox");
+  if (lightbox) {
+    lightbox.classList.remove("hidden");
+    lightbox.classList.add("flex");
+    const closeBtn = document.getElementById("lightbox-close-btn");
+    if (closeBtn) closeBtn.focus();
+  }
+}
+
+function updateExperienceLightboxUI() {
+  if (!currentLightboxEvent || !Array.isArray(currentLightboxEvent.photos)) return;
+  const photos = currentLightboxEvent.photos;
+  const currentPhoto = photos[currentLightboxPhotoIndex];
+  if (!currentPhoto) return;
+
+  const img = document.getElementById("lightbox-main-img");
+  const caption = document.getElementById("lightbox-caption");
+  const counter = document.getElementById("lightbox-counter");
+
+  if (img) {
+    img.src = currentPhoto.src;
+    img.alt = currentPhoto.alt || currentLightboxEvent.title;
+  }
+  if (caption) {
+    caption.textContent = currentPhoto.caption || currentPhoto.alt || currentLightboxEvent.title;
+  }
+  if (counter) {
+    counter.textContent = `${currentLightboxPhotoIndex + 1} of ${photos.length}`;
+  }
+}
+
+function closeExperienceLightbox() {
+  const lightbox = document.getElementById("experience-lightbox");
+  if (!lightbox) return;
+
+  lightbox.classList.add("hidden");
+  lightbox.classList.remove("flex");
+
+  // Keep underlying event modal open and focus the modal close button
+  const modalClose = document.getElementById("experience-modal-close");
+  if (modalClose) modalClose.focus();
+}
+
+function navigateExperienceLightbox(direction) {
+  if (!currentLightboxEvent || !Array.isArray(currentLightboxEvent.photos)) return;
+  const photos = currentLightboxEvent.photos;
+  if (!photos.length) return;
+
+  currentLightboxPhotoIndex = (currentLightboxPhotoIndex + direction + photos.length) % photos.length;
+  updateExperienceLightboxUI();
+}
+
 function initModalListeners() {
-  // ESC key listener to dismiss open modals
+  // ESC and Arrow Keys listener
   window.addEventListener("keydown", (e) => {
+    // 1. If Lightbox is open, handle Lightbox navigation / closing first
+    const experienceLightbox = document.getElementById("experience-lightbox");
+    if (experienceLightbox && !experienceLightbox.classList.contains("hidden")) {
+      if (e.key === "Escape") {
+        closeExperienceLightbox();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        navigateExperienceLightbox(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        navigateExperienceLightbox(1);
+        return;
+      }
+    }
+
+    // 2. If Event Modal is open, Escape closes Event Modal
     if (e.key === "Escape") {
+      const experienceModal = document.getElementById("experience-modal");
+      if (experienceModal && !experienceModal.classList.contains("hidden")) {
+        closeExperienceModal();
+        return;
+      }
       closeProjectModal();
       closeGalleryModal();
     }
@@ -1109,6 +1421,24 @@ function initModalListeners() {
     galleryModal.addEventListener("click", (e) => {
       if (e.target === galleryModal) {
         closeGalleryModal();
+      }
+    });
+  }
+
+  const experienceModal = document.getElementById("experience-modal");
+  if (experienceModal) {
+    experienceModal.addEventListener("click", (e) => {
+      if (e.target === experienceModal) {
+        closeExperienceModal();
+      }
+    });
+  }
+
+  const experienceLightbox = document.getElementById("experience-lightbox");
+  if (experienceLightbox) {
+    experienceLightbox.addEventListener("click", (e) => {
+      if (e.target === experienceLightbox) {
+        closeExperienceLightbox();
       }
     });
   }

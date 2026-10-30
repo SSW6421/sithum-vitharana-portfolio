@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgGrad_upaa_usa_2026_0" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2326"/>
+      <stop offset="100%" stop-color="#141718"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.3"/>
+    </linearGradient>
+    <pattern id="grid_upaa_usa_2026_0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#2dd4bf" stroke-width="0.5" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bgGrad_upaa_usa_2026_0)"/>
+  <rect width="800" height="500" fill="url(#grid_upaa_usa_2026_0)"/>
+
+  <!-- Ambient Focal Circle -->
+  <circle cx="400" cy="220" r="160" fill="#2dd4bf" fill-opacity="0.04" filter="blur(30px)"/>
+
+  <!-- Technical Framing -->
+  <rect x="25" y="25" width="750" height="450" rx="16" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-opacity="0.25"/>
+  <line x1="25" y1="55" x2="775" y2="55" stroke="#2dd4bf" stroke-width="0.75" stroke-opacity="0.15"/>
+
+  <!-- Camera / Moments Icon -->
+  <g transform="translate(370, 140)">
+    <rect x="0" y="15" width="60" height="45" rx="8" fill="#252c2f" stroke="#2dd4bf" stroke-width="2"/>
+    <path d="M 18 15 L 24 6 L 36 6 L 42 15 Z" fill="#252c2f" stroke="#2dd4bf" stroke-width="1.5"/>
+    <circle cx="30" cy="37" r="14" fill="#1b2022" stroke="#2dd4bf" stroke-width="2"/>
+    <circle cx="30" cy="37" r="6" fill="#2dd4bf"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="400" y="255" fill="#f8fafc" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="-0.01em">UPAA USA Innovation • FloodLink</text>
+  <text x="400" y="285" fill="#2dd4bf" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="500" text-anchor="middle" letter-spacing="0.05em">Idea-to-Innovation Competition 1st Runner-Up</text>
+  <text x="400" y="320" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" text-anchor="middle" max-width="600">1st Runner-Up Award Presentation</text>
+
+  <!-- Bottom Accent Tag -->
+  <rect x="300" y="420" width="200" height="26" rx="13" fill="#2dd4bf" fill-opacity="0.1" stroke="#2dd4bf" stroke-width="1" stroke-opacity="0.3"/>
+  <text x="400" y="437" fill="#2dd4bf" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="0.1em">SITHUM VITHARANA // MEMORY</text>
+</svg>
