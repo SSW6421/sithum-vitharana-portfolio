@@ -637,37 +637,54 @@ function renderAchievements(achievements) {
   if (!container) return;
 
   container.innerHTML = achievements
-    .map((item, index) => `
-      <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-12 md:gap-8 items-start group mb-8">
-        <!-- Node Marker -->
-        <div class="absolute left-0 md:relative md:col-span-1 md:col-start-6 flex md:justify-center">
-          <div class="timeline-node">
-            <span class="text-xs font-mono font-bold">${escapeHtml(item.year.slice(-2))}</span>
-          </div>
-        </div>
+    .map((item) => {
+      const coverSrc = item.coverImage || "assets/images/project-robotics.svg";
+      const certLink = item.certificateUrl && item.certificateUrl !== "#"
+        ? `<a href="${item.certificateUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--accent-primary)] hover:underline mt-3 group-hover:gap-2.5 transition-all duration-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              View Certificate
+           </a>`
+        : "";
 
-        <!-- Left / Right alternating cards on desktop -->
-        <div class="md:col-span-5 ${index % 2 === 0 ? 'md:col-start-1 md:text-right md:order-first' : 'md:col-start-7'}">
-          <div class="card-glass p-5 sm:p-6">
-            <div class="flex items-center ${index % 2 === 0 ? 'md:justify-end' : 'justify-start'} gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+      return `
+        <div class="card-glass overflow-hidden flex flex-col group cursor-default">
+          <!-- Cover Image -->
+          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 border-b border-[var(--border-color)]">
+            <img
+              src="${coverSrc}"
+              alt="${escapeHtml(item.title)}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+              onerror="this.onerror=null; this.src='assets/images/events/sauvc-2025/cover.svg';"
+            />
+            <!-- Badge + Year overlay -->
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
+              <span class="px-2.5 py-1 rounded-md bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-highlight)] text-xs font-mono text-[var(--accent-primary)] font-semibold leading-tight">
                 ${escapeHtml(item.badge)}
               </span>
-              <span class="text-xs font-mono text-[var(--text-muted)]">${escapeHtml(item.year)}</span>
+              <span class="px-2.5 py-1 rounded-md bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--text-muted)] leading-tight">
+                ${escapeHtml(item.year)}
+              </span>
             </div>
-            <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)]">
-              ${escapeHtml(item.title)}
-            </h3>
-            <p class="text-xs font-mono text-[var(--accent-primary)] mt-1 mb-2">
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 sm:p-6 flex-1 flex flex-col space-y-2">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] leading-snug">
               ${escapeHtml(item.issuer)}
             </p>
-            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+            <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] leading-snug">
+              ${escapeHtml(item.title)}
+            </h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3 flex-1">
               ${escapeHtml(item.description)}
             </p>
+            ${certLink}
           </div>
         </div>
-      </div>
-    `)
+      `;
+    })
     .join("");
 }
 

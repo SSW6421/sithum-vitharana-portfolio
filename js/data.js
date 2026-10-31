@@ -753,7 +753,7 @@ const portfolioData = {
   ],
 
   // ----------------------------------------------------------------------------
-  // 5. ACHIEVEMENTS & AWARDS (TIMELINE)
+  // 5. ACHIEVEMENTS & AWARDS (CARD GRID)
   // ----------------------------------------------------------------------------
   achievements: [
     {
@@ -762,7 +762,8 @@ const portfolioData = {
       issuer: "University of Peradeniya Alumni Association (UPAA) USA",
       description: "Awarded for 'FloodLink'—a low-cost, LoRa-based real-time flood monitoring and prediction system combining IoT sensing and ML for disaster preparedness.",
       badge: "1st Runner-Up",
-      certificateUrl: "#"
+      certificateUrl: "#",
+      coverImage: "assets/images/events/upaa-usa-2026/cover.svg"
     },
     {
       year: "2025",
@@ -770,7 +771,8 @@ const portfolioData = {
       issuer: "IEEE OES & SAUVC International Robotics Committee, Singapore",
       description: "Engineered an Autonomous Underwater Vehicle capable of computer vision navigation, embedded control, and mission planning, competing against international universities.",
       badge: "Top 5 Global Finalist",
-      certificateUrl: "#"
+      certificateUrl: "#",
+      coverImage: "assets/images/events/sauvc-2025/cover.svg"
     },
     {
       year: "2025",
@@ -778,7 +780,8 @@ const portfolioData = {
       issuer: "Faculty of Engineering, University of Peradeniya",
       description: "Selected to exhibit 'NODE 1 Smart Power Socket'—an IoT energy management and power-cut safety hardware system at the national engineering exhibition.",
       badge: "Prototype Showcase",
-      certificateUrl: "#"
+      certificateUrl: "#",
+      coverImage: "assets/images/events/engex-2025/cover.svg"
     },
     {
       year: "2022",
@@ -786,7 +789,8 @@ const portfolioData = {
       issuer: "Sri Lanka Telecom (SLT-Mobitel) & University of Moratuwa",
       description: "Awarded for developing 'Smart Solar Inverter', an IoT-enabled distributed energy management platform for interconnected renewable solar micro-grids.",
       badge: "1st Runner-Up",
-      certificateUrl: "#"
+      certificateUrl: "#",
+      coverImage: "assets/images/events/sliot-2022/cover.svg"
     },
     {
       year: "2020",
@@ -794,7 +798,8 @@ const portfolioData = {
       issuer: "International Life Saving Federation (ILS) / Sri Lanka Life Saving",
       description: "Successfully completed ILS Surf Lifeguard examination. Full member affiliated with Royal Life Saving (Commonwealth) and International Maritime Rescue Federation (IMRF - UK).",
       badge: "Bronze Medalist",
-      certificateUrl: "#"
+      certificateUrl: "#",
+      coverImage: "assets/images/events/surf-lifesaving/cover.svg"
     }
   ],
 
