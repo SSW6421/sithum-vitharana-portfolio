@@ -1,0 +1,28 @@
+# ==============================================================================
+# PROJECT 5: NODE 1 - INTELLIGENT SMART POWER SOCKET
+# ==============================================================================
+
+Title: NODE 1 – Intelligent Smart Power Socket
+Category: Embedded IoT & Consumer Hardware
+Featured: false
+Tags: Embedded Systems, IoT Modules, Power Management, Smart Home, KiCAD
+Demo URL: 
+GitHub URL: https://github.com
+
+Summary:
+IoT-enabled smart power socket for automated appliance control, smart scheduling, power-cut detection, and weather alerts. Showcased at EngEx 2025.
+
+Problem Statement:
+Domestic appliances waste standby power and are vulnerable to sudden power grid surges and lightning spikes during stormy weather.
+
+Architecture:
+Custom compact PCB housed inside a wall socket form factor featuring current/voltage sensing ICs, Wi-Fi telemetry, and solid-state relay switching.
+
+Key Features:
+- Remote appliance telemetry, scheduling, and automatic standby power cut-off.
+- Grid power-cut detection and automatic notifications.
+- Weather-based safety alerts and automated disconnection during severe thunderstorm warnings.
+- Selected for official prototype showcase at EngEx 2025 Exhibition.
+
+Outcomes:
+Fabricated functional prototypes tested with various residential loads up to 13A.

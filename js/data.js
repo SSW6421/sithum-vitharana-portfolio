@@ -130,158 +130,203 @@ const portfolioData = {
   // ----------------------------------------------------------------------------
   projects: [
     {
-      id: "project-emg-prosthetic",
-      title: "EMG-Based Prosthetic Hand Control System",
-      category: "Biomedical Signal Processing & Robotics",
-      featured: true,
-      summary: "Biomedical signal processing pipeline utilizing surface EMG (sEMG) for intuitive prosthetic hand manipulation with ML-based gesture classification.",
-      image: "assets/images/project-robotics.svg",
-      tags: ["sEMG", "Biomedical DSP", "Machine Learning", "Embedded Systems", "Gesture Recognition", "Assistive Robotics"],
-      demoUrl: "https://sites.google.com/view/sithumvitharana-fyp/",
-      githubUrl: "https://github.com",
-      fullDetails: {
-        problemStatement: "Conventional prosthetic limbs lack fluid, multi-degree-of-freedom intuitive actuation due to noisy biological signal acquisition and high computational classification latency.",
-        architecture: "Developed an integrated pipeline comprising multi-channel differential sEMG analog front-end conditioning, bandpass filtering, time-domain feature extraction, and ML gesture classification deployed on an embedded controller.",
-        keyFeatures: [
-          "Low-noise analog signal conditioning circuitry with high common-mode rejection ratio (CMRR).",
-          "Machine learning-based classification of intricate hand opening, closing, and fine-pinch gestures.",
-          "End-to-end integration from biosignal electrode acquisition to embedded motor servo actuation.",
-          "Ongoing research focus on assistive robotics and intelligent human-machine interfaces."
+        "id": "project-emg-prosthetic-hand",
+        "title": "EMG-Based Prosthetic Hand Control System",
+        "category": "Biomedical Signal Processing & Robotics",
+        "featured": true,
+        "summary": "Biomedical signal processing pipeline utilizing surface EMG (sEMG) for intuitive prosthetic hand manipulation with ML-based gesture classification.",
+        "image": "assets/images/projects/1_EMG Prosthetic Hand/1.svg",
+        "tags": [
+            "sEMG",
+            "Biomedical DSP",
+            "Machine Learning",
+            "Embedded Systems",
+            "Gesture Recognition",
+            "Assistive Robotics"
         ],
-        outcomes: "Demonstrated high gesture recognition accuracy and low-latency motor response for real-time assistive manipulation."
-      }
+        "demoUrl": "https://sites.google.com/view/sithumvitharana-fyp/",
+        "githubUrl": "https://github.com",
+        "fullDetails": {
+            "problemStatement": "Conventional prosthetic limbs lack fluid, multi-degree-of-freedom intuitive actuation due to noisy biological signal acquisition and high computational classification latency.",
+            "architecture": "Developed an integrated pipeline comprising multi-channel differential sEMG analog front-end conditioning, bandpass filtering, time-domain feature extraction, and ML gesture classification deployed on an embedded controller.",
+            "keyFeatures": [
+                "Low-noise analog signal conditioning circuitry with high common-mode rejection ratio (CMRR).",
+                "Machine learning-based classification of intricate hand opening, closing, and fine-pinch gestures.",
+                "End-to-end integration from biosignal electrode acquisition to embedded motor servo actuation.",
+                "Ongoing research focus on assistive robotics and intelligent human-machine interfaces."
+            ],
+            "outcomes": "Demonstrated high gesture recognition accuracy and low-latency motor response for real-time assistive manipulation."
+        }
     },
     {
-      id: "project-sauvc-auv",
-      title: "Autonomous Underwater Vehicle (AUV) – SAUVC 2025",
-      category: "Autonomous Robotics & Marine Systems",
-      featured: true,
-      summary: "End-to-end autonomous underwater robotic system featuring vision-based navigation, embedded control, and mission planning, achieving Top 5 Global Finalist at SAUVC 2025.",
-      image: "assets/images/project-iot.svg",
-      tags: ["Autonomous Robotics", "Computer Vision", "Embedded C++", "Control Systems", "SAUVC", "Hydrodynamics"],
-      demoUrl: "https://sites.google.com/view/sithumvitharana-fyp/",
-      githubUrl: "https://github.com",
-      fullDetails: {
-        problemStatement: "Autonomous underwater tasks demand robust localization, vision-based target alignment, and multi-thruster hydrodynamic control without GPS or human intervention.",
-        architecture: "Integrated embedded microcontrollers, IMU/pressure telemetry sensors, onboard computer vision processing, and PID depth/heading controllers inside a custom sealed hull.",
-        keyFeatures: [
-          "Computer vision pipeline for underwater acoustic pinger tracking, gate navigation, and object manipulation.",
-          "Closed-loop PID multi-thruster vector control for 6-DOF stable orientation.",
-          "Custom waterproof electronics bay, power distribution board, and emergency fail-safe protocols.",
-          "Represented Sri Lanka internationally at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC 2025)."
+        "id": "project-auv-sauvc-2025",
+        "title": "Autonomous Underwater Vehicle (AUV) – SAUVC 2025",
+        "category": "Autonomous Robotics & Marine Systems",
+        "featured": true,
+        "summary": "End-to-end autonomous underwater robotic system featuring vision-based navigation, embedded control, and mission planning, achieving Top 5 Global Finalist at SAUVC 2025.",
+        "image": "assets/images/projects/2_AUV SAUVC 2025/1.svg",
+        "tags": [
+            "Autonomous Robotics",
+            "Computer Vision",
+            "Embedded C++",
+            "Control Systems",
+            "SAUVC",
+            "Hydrodynamics"
         ],
-        outcomes: "Achieved Top 5 Finalist globally at SAUVC 2025 in Singapore among international university robotics teams."
-      }
+        "demoUrl": "https://sites.google.com/view/sithumvitharana-fyp/",
+        "githubUrl": "https://github.com",
+        "fullDetails": {
+            "problemStatement": "Autonomous underwater tasks demand robust localization, vision-based target alignment, and multi-thruster hydrodynamic control without GPS or human intervention.",
+            "architecture": "Integrated embedded microcontrollers, IMU/pressure telemetry sensors, onboard computer vision processing, and PID depth/heading controllers inside a custom sealed hull.",
+            "keyFeatures": [
+                "Computer vision pipeline for underwater acoustic pinger tracking, gate navigation, and object manipulation.",
+                "Closed-loop PID multi-thruster vector control for 6-DOF stable orientation.",
+                "Custom waterproof electronics bay, power distribution board, and emergency fail-safe protocols.",
+                "Represented Sri Lanka internationally at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC 2025)."
+            ],
+            "outcomes": "Achieved Top 5 Finalist globally at SAUVC 2025 in Singapore among international university robotics teams."
+        }
     },
     {
-      id: "project-floodlink",
-      title: "FloodLink – IoT Disaster Early Warning System",
-      category: "IoT & Environmental Sensing",
-      featured: true,
-      summary: "Low-cost, LoRa-based real-time flood monitoring and prediction system combining distributed IoT sensing and ML forecasting. 1st Runner-Up at UPAA USA 2026.",
-      image: "assets/images/project-inverter.svg",
-      tags: ["LoRaWAN", "IoT Sensing", "Machine Learning", "Disaster Prevention", "ESP32", "Early Warning"],
-      demoUrl: "",
-      githubUrl: "https://github.com",
-      fullDetails: {
-        problemStatement: "Flood-prone rural and riverine communities suffer severe damages due to the lack of affordable, real-time localized water level telemetry and predictive warning.",
-        architecture: "Solar-backed wireless sensor nodes deployed along riverbanks transmitting water level, rainfall, and flow metrics over LoRa to a centralized ML prediction gateway.",
-        keyFeatures: [
-          "Long-range, low-power LoRa wireless telemetry capable of transmitting over several kilometers without cellular connectivity.",
-          "Machine learning model for time-to-peak flood forecasting and localized risk assessment.",
-          "Real-time alerts dispatched to emergency response teams and community dashboards.",
-          "Awarded 1st Runner-Up at the UPAA USA Innovation (Idea to Innovation) Competition 2026."
+        "id": "project-floodlink-early-warning",
+        "title": "FloodLink – IoT Disaster Early Warning System",
+        "category": "IoT & Environmental Sensing",
+        "featured": true,
+        "summary": "Low-cost, LoRa-based real-time flood monitoring and prediction system combining distributed IoT sensing and ML forecasting. 1st Runner-Up at UPAA USA 2026.",
+        "image": "assets/images/projects/3_FloodLink Early Warning/1.svg",
+        "tags": [
+            "LoRaWAN",
+            "IoT Sensing",
+            "Machine Learning",
+            "Disaster Prevention",
+            "ESP32",
+            "Early Warning"
         ],
-        outcomes: "Validated on simulated reservoir and river testbeds with dependable real-time telemetry and sub-minute alert dispatch."
-      }
+        "demoUrl": "",
+        "githubUrl": "https://github.com",
+        "fullDetails": {
+            "problemStatement": "Flood-prone rural and riverine communities suffer severe damages due to the lack of affordable, real-time localized water level telemetry and predictive warning.",
+            "architecture": "Solar-backed wireless sensor nodes deployed along riverbanks transmitting water level, rainfall, and flow metrics over LoRa to a centralized ML prediction gateway.",
+            "keyFeatures": [
+                "Long-range, low-power LoRa wireless telemetry capable of transmitting over several kilometers without cellular connectivity.",
+                "Machine learning model for time-to-peak flood forecasting and localized risk assessment.",
+                "Real-time alerts dispatched to emergency response teams and community dashboards.",
+                "Awarded 1st Runner-Up at the UPAA USA Innovation (Idea to Innovation) Competition 2026."
+            ],
+            "outcomes": "Validated on simulated reservoir and river testbeds with dependable real-time telemetry and sub-minute alert dispatch."
+        }
     },
     {
-      id: "project-smart-inverter",
-      title: "Smart Solar Inverter – Distributed Energy Management",
-      category: "Power Electronics & Smart Grid",
-      featured: false,
-      summary: "IoT-enabled energy management system enabling intelligent power sharing and distributed power balancing between interconnected solar inverters. 1st Runner-Up at SLIoT 2022.",
-      image: "assets/images/project-inverter.svg",
-      tags: ["Power Electronics", "Smart Grid", "IoT", "Solar Energy", "Energy Management"],
-      demoUrl: "",
-      githubUrl: "https://github.com",
-      fullDetails: {
-        problemStatement: "Distributed residential solar micro-installations experience power curtailment during local grid overvoltages and cannot easily share surplus energy among neighbors.",
-        architecture: "Integrated IoT communication controllers with solar inverters to establish peer-to-peer telemetry and dynamic load sharing algorithms.",
-        keyFeatures: [
-          "Distributed power balancing and intelligent energy sharing between adjacent solar inverters.",
-          "Real-time grid parameter tracking, fault detection, and cloud-based performance monitoring.",
-          "Awarded 1st Runner-Up at the national Sri Lanka IoT (SLIoT) Challenge 2022 (Open Category)."
+        "id": "project-smart-solar-inverter",
+        "title": "Smart Solar Inverter – Distributed Energy Management",
+        "category": "Power Electronics & Smart Grid",
+        "featured": false,
+        "summary": "IoT-enabled energy management system enabling intelligent power sharing and distributed power balancing between interconnected solar inverters. 1st Runner-Up at SLIoT 2022.",
+        "image": "assets/images/projects/4_Smart Solar Inverter/1.svg",
+        "tags": [
+            "Power Electronics",
+            "Smart Grid",
+            "IoT",
+            "Solar Energy",
+            "Energy Management"
         ],
-        outcomes: "Demonstrated efficient power balancing and peak grid shaving across networked solar units."
-      }
+        "demoUrl": "",
+        "githubUrl": "https://github.com",
+        "fullDetails": {
+            "problemStatement": "Distributed residential solar micro-installations experience power curtailment during local grid overvoltages and cannot easily share surplus energy among neighbors.",
+            "architecture": "Integrated IoT communication controllers with solar inverters to establish peer-to-peer telemetry and dynamic load sharing algorithms.",
+            "keyFeatures": [
+                "Distributed power balancing and intelligent energy sharing between adjacent solar inverters.",
+                "Real-time grid parameter tracking, fault detection, and cloud-based performance monitoring.",
+                "Awarded 1st Runner-Up at the national Sri Lanka IoT (SLIoT) Challenge 2022 (Open Category)."
+            ],
+            "outcomes": "Demonstrated efficient power balancing and peak grid shaving across networked solar units."
+        }
     },
     {
-      id: "project-node1-socket",
-      title: "NODE 1 – Intelligent Smart Power Socket",
-      category: "Embedded IoT & Consumer Hardware",
-      featured: false,
-      summary: "IoT-enabled smart power socket for automated appliance control, smart scheduling, power-cut detection, and weather alerts. Showcased at EngEx 2025.",
-      image: "assets/images/project-iot.svg",
-      tags: ["Embedded Systems", "IoT Modules", "Power Management", "Smart Home", "KiCAD"],
-      demoUrl: "",
-      githubUrl: "https://github.com",
-      fullDetails: {
-        problemStatement: "Domestic appliances waste standby power and are vulnerable to sudden power grid surges and lightning spikes during stormy weather.",
-        architecture: "Custom compact PCB housed inside a wall socket form factor featuring current/voltage sensing ICs, Wi-Fi telemetry, and solid-state relay switching.",
-        keyFeatures: [
-          "Remote appliance telemetry, scheduling, and automatic standby power cut-off.",
-          "Grid power-cut detection and automatic notifications.",
-          "Weather-based safety alerts and automated disconnection during severe thunderstorm warnings.",
-          "Selected for official prototype showcase at EngEx 2025 Exhibition."
+        "id": "project-node-1-smart-socket",
+        "title": "NODE 1 – Intelligent Smart Power Socket",
+        "category": "Embedded IoT & Consumer Hardware",
+        "featured": false,
+        "summary": "IoT-enabled smart power socket for automated appliance control, smart scheduling, power-cut detection, and weather alerts. Showcased at EngEx 2025.",
+        "image": "assets/images/projects/5_NODE 1 Smart Socket/1.svg",
+        "tags": [
+            "Embedded Systems",
+            "IoT Modules",
+            "Power Management",
+            "Smart Home",
+            "KiCAD"
         ],
-        outcomes: "Fabricated functional prototypes tested with various residential loads up to 13A."
-      }
+        "demoUrl": "",
+        "githubUrl": "https://github.com",
+        "fullDetails": {
+            "problemStatement": "Domestic appliances waste standby power and are vulnerable to sudden power grid surges and lightning spikes during stormy weather.",
+            "architecture": "Custom compact PCB housed inside a wall socket form factor featuring current/voltage sensing ICs, Wi-Fi telemetry, and solid-state relay switching.",
+            "keyFeatures": [
+                "Remote appliance telemetry, scheduling, and automatic standby power cut-off.",
+                "Grid power-cut detection and automatic notifications.",
+                "Weather-based safety alerts and automated disconnection during severe thunderstorm warnings.",
+                "Selected for official prototype showcase at EngEx 2025 Exhibition."
+            ],
+            "outcomes": "Fabricated functional prototypes tested with various residential loads up to 13A."
+        }
     },
     {
-      id: "project-rpm-sensor",
-      title: "Non-Contact Electromagnetic RPM Induction Sensor",
-      category: "Instrumentation & Sensor Design",
-      featured: false,
-      summary: "Non-contact electromagnetic induction sensor delivering precision rotational speed measurement across 10–3500 RPM range with hardware calibration.",
-      image: "assets/images/project-robotics.svg",
-      tags: ["Electromagnetics", "Sensor Design", "Signal Conditioning", "Instrumentation", "Hardware Calibration"],
-      demoUrl: "",
-      githubUrl: "https://github.com",
-      fullDetails: {
-        problemStatement: "Industrial rotating machinery often requires non-invasive, optically uninhibited speed monitoring that can operate reliably in dusty or harsh environments.",
-        architecture: "Custom inductive pickup coil combined with active high-pass filtering, variable-gain amplification, Schmitt trigger thresholding, and MCU frequency counting.",
-        keyFeatures: [
-          "Wide measurement range from 10 to 3500 RPM with sub-1% measurement linearity.",
-          "Non-contact electromagnetic induction requiring zero optical line-of-sight.",
-          "Calibrated against precision optical tachometers with hardware-level noise suppression."
+        "id": "project-induction-rpm-sensor",
+        "title": "Non-Contact Electromagnetic RPM Induction Sensor",
+        "category": "Instrumentation & Sensor Design",
+        "featured": false,
+        "summary": "Non-contact electromagnetic induction sensor delivering precision rotational speed measurement across 10–3500 RPM range with hardware calibration.",
+        "image": "assets/images/projects/6_Induction RPM Sensor/1.svg",
+        "tags": [
+            "Electromagnetics",
+            "Sensor Design",
+            "Signal Conditioning",
+            "Instrumentation",
+            "Hardware Calibration"
         ],
-        outcomes: "Accurately verified on motor test-benches across dynamic acceleration and deceleration cycles."
-      }
+        "demoUrl": "",
+        "githubUrl": "https://github.com",
+        "fullDetails": {
+            "problemStatement": "Industrial rotating machinery often requires non-invasive, optically uninhibited speed monitoring that can operate reliably in dusty or harsh environments.",
+            "architecture": "Custom inductive pickup coil combined with active high-pass filtering, variable-gain amplification, Schmitt trigger thresholding, and MCU frequency counting.",
+            "keyFeatures": [
+                "Wide measurement range from 10 to 3500 RPM with sub-1% measurement linearity.",
+                "Non-contact electromagnetic induction requiring zero optical line-of-sight.",
+                "Calibrated against precision optical tachometers with hardware-level noise suppression."
+            ],
+            "outcomes": "Accurately verified on motor test-benches across dynamic acceleration and deceleration cycles."
+        }
     },
     {
-      id: "project-voice-attendance",
-      title: "Multilingual Voice-Biometric Attendance System",
-      category: "Speech AI & Digital Signal Processing",
-      featured: false,
-      summary: "Speaker identification system utilizing MFCC feature extraction and Gaussian Mixture Models (GMM) supporting English, Sinhala, and Tamil voice recognition.",
-      image: "assets/images/project-iot.svg",
-      tags: ["DSP", "MFCC", "GMM", "Python", "Multilingual Speech", "Voice Biometrics"],
-      demoUrl: "",
-      githubUrl: "https://github.com",
-      fullDetails: {
-        problemStatement: "Contact-based biometric attendance methods create bottlenecks and lack accessibility for multilingual regional environments.",
-        architecture: "Python acoustic processing engine computing 13-dimensional Mel-Frequency Cepstral Coefficients (MFCCs) paired with GMM statistical speaker models.",
-        keyFeatures: [
-          "Speaker recognition supporting English, Sinhala, and Tamil voice identification.",
-          "Automated attendance logging with timestamp verification and noise-robust acoustic filtering."
+        "id": "project-voice-attendance-system",
+        "title": "Multilingual Voice-Biometric Attendance System",
+        "category": "Speech AI & Digital Signal Processing",
+        "featured": false,
+        "summary": "Speaker identification system utilizing MFCC feature extraction and Gaussian Mixture Models (GMM) supporting English, Sinhala, and Tamil voice recognition.",
+        "image": "assets/images/projects/7_Voice Attendance System/1.svg",
+        "tags": [
+            "DSP",
+            "MFCC",
+            "GMM",
+            "Python",
+            "Multilingual Speech",
+            "Voice Biometrics"
         ],
-        outcomes: "Achieved over 92% accurate speaker identification in classroom acoustic environments."
-      }
+        "demoUrl": "",
+        "githubUrl": "https://github.com",
+        "fullDetails": {
+            "problemStatement": "Contact-based biometric attendance methods create bottlenecks and lack accessibility for multilingual regional environments.",
+            "architecture": "Python acoustic processing engine computing 13-dimensional Mel-Frequency Cepstral Coefficients (MFCCs) paired with GMM statistical speaker models.",
+            "keyFeatures": [
+                "Speaker recognition supporting English, Sinhala, and Tamil voice identification.",
+                "Automated attendance logging with timestamp verification and noise-robust acoustic filtering."
+            ],
+            "outcomes": "Achieved over 92% accurate speaker identification in classroom acoustic environments."
+        }
     }
-  ],
+],
 
-  // ----------------------------------------------------------------------------
   // ----------------------------------------------------------------------------
   // 4. EVENTS & ENGAGEMENTS (EVENTS · PEOPLE · PROFESSIONAL GROWTH)
   // ----------------------------------------------------------------------------

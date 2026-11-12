@@ -1,0 +1,28 @@
+# ==============================================================================
+# PROJECT 1: EMG-BASED PROSTHETIC HAND CONTROL SYSTEM
+# ==============================================================================
+
+Title: EMG-Based Prosthetic Hand Control System
+Category: Biomedical Signal Processing & Robotics
+Featured: true
+Tags: sEMG, Biomedical DSP, Machine Learning, Embedded Systems, Gesture Recognition, Assistive Robotics
+Demo URL: https://sites.google.com/view/sithumvitharana-fyp/
+GitHub URL: https://github.com
+
+Summary:
+Biomedical signal processing pipeline utilizing surface EMG (sEMG) for intuitive prosthetic hand manipulation with ML-based gesture classification.
+
+Problem Statement:
+Conventional prosthetic limbs lack fluid, multi-degree-of-freedom intuitive actuation due to noisy biological signal acquisition and high computational classification latency.
+
+Architecture:
+Developed an integrated pipeline comprising multi-channel differential sEMG analog front-end conditioning, bandpass filtering, time-domain feature extraction, and ML gesture classification deployed on an embedded controller.
+
+Key Features:
+- Low-noise analog signal conditioning circuitry with high common-mode rejection ratio (CMRR).
+- Machine learning-based classification of intricate hand opening, closing, and fine-pinch gestures.
+- End-to-end integration from biosignal electrode acquisition to embedded motor servo actuation.
+- Ongoing research focus on assistive robotics and intelligent human-machine interfaces.
+
+Outcomes:
+Demonstrated high gesture recognition accuracy and low-latency motor response for real-time assistive manipulation.
