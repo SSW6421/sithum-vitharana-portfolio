@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgGrad_rtc_p1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141a1d"/>
+      <stop offset="100%" stop-color="#0b0e10"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgGrad_rtc_p1)"/>
+  <rect x="30" y="30" width="740" height="440" rx="12" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.2"/>
+  <text x="400" y="240" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="700" fill="#f8fafc" text-anchor="middle">RTC '26 · Energy Transition Panel</text>
+  <text x="400" y="275" font-family="'JetBrains Mono', monospace" font-size="13" fill="#94a3b8" text-anchor="middle">Clean energy policy and smart grid integration keynote</text>
+</svg>

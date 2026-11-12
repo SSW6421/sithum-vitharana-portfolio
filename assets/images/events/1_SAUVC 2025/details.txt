@@ -1,0 +1,35 @@
+# ==============================================================================
+# EVENT 1: SINGAPORE AUV CHALLENGE (SAUVC 2025)
+# ==============================================================================
+# This is an edited, live example of how to fill out details.txt
+# ==============================================================================
+
+Title: Singapore AUV Challenge (SAUVC 2025)
+Subtitle: International Autonomous Marine Robotics Competition
+Year: 2025
+Location: Singapore
+Role: Participant
+
+Summary:
+Representing Sri Lanka on the global stage, competing with an Autonomous Underwater Vehicle against international universities.
+
+About:
+The Singapore Autonomous Underwater Vehicle Challenge (SAUVC) tests student engineering teams worldwide in designing and executing an AUV capable of navigating complex subsea obstacle courses, acoustic localization, underwater docking, and object manipulation with zero human intervention or tether.
+
+Involvement:
+Led the subsea computer vision pipeline, microcontroller communication architecture, and mission telemetry testing during the trial and competition rounds in Singapore.
+
+What I Gained:
+- Autonomous systems validation in high-pressure competition environments
+- Cross-border technical exchange with international robotics teams
+- Subsea embedded vision and acoustic localization experience
+- High-stakes team coordination across rapid mission turnaround cycles
+
+Highlights:
+- Achieved Top 5 Global Finalist among international university robotics teams
+- Successfully executed autonomous acoustic pinger tracking and vision-guided gate navigation
+- Validated custom waterproof electronics hull with zero leakage across all pressurized pool runs
+
+Links:
+- SAUVC Official Portal: https://sauvc.org
+- Project Technical Overview: https://sites.google.com/view/sithumvitharana-fyp/

@@ -108,7 +108,8 @@ function parseTextFile(filePath) {
 
 function sync() {
   const entries = fs.readdirSync(eventsDir, { withFileTypes: true });
-  const folders = entries.filter(e => e.isDirectory());
+  // Ignore archive folders and the master Template_Folder
+  const folders = entries.filter(e => e.isDirectory() && !e.name.startsWith('_') && !e.name.toLowerCase().includes('template'));
 
   // Sort folders: folders starting with numbers (e.g. "1_...", "2_...") sorted numerically
   folders.sort((a, b) => {
@@ -186,16 +187,12 @@ if (require.main === module) {
   if (process.argv.includes('--write') && events.length > 0) {
     let dataContent = fs.readFileSync(dataJsPath, 'utf8');
     const startPattern = '// 4. EVENTS & ENGAGEMENTS (EVENTS · PEOPLE · PROFESSIONAL GROWTH)';
-    const endPattern = '// ----------------------------------------------------------------------------\n  // 5. ACHIEVEMENTS & AWARDS';
+    const endPattern = '// 5. ACHIEVEMENTS & AWARDS (CARD GRID)';
     
     const startIdx = dataContent.indexOf(startPattern);
     const endIdx = dataContent.indexOf(endPattern);
     
     if (startIdx !== -1 && endIdx !== -1) {
-      const formatted = JSON.stringify(events, null, 4)
-        .replace(/^{/, '')
-        .replace(/}$/, '');
-      
       const newBlock = `// 4. EVENTS & ENGAGEMENTS (EVENTS · PEOPLE · PROFESSIONAL GROWTH)
   // ----------------------------------------------------------------------------
   engagements: ${JSON.stringify(events, null, 4)},\n\n  `;
@@ -203,6 +200,8 @@ if (require.main === module) {
       dataContent = dataContent.substring(0, startIdx) + newBlock + dataContent.substring(endIdx);
       fs.writeFileSync(dataJsPath, dataContent, 'utf8');
       console.log("Successfully synchronized and written to js/data.js!");
+    } else {
+      console.error("Could not find insertion points in js/data.js", { startIdx, endIdx });
     }
   } else {
     console.log("Sync preview complete. Run with --write to save directly into js/data.js");
