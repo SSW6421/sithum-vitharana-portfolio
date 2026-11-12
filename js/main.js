@@ -254,11 +254,12 @@ function renderAllSections(data) {
   renderHero(data);
   renderAbout(data.about, data.personal);
   renderProjects(data.projects);
-  if (data.experiences) renderExperiences(data.experiences);
   renderAchievements(data.achievements);
   renderExperience(data.experience);
   renderVolunteering(data.volunteering);
   renderSkills(data.skills);
+  if (data.engagements) renderEngagements(data.engagements);
+  else if (data.experiences) renderEngagements(data.experiences);
   renderContact(data.contact, data.personal);
   renderFooter(data.personal);
 }
@@ -548,47 +549,66 @@ function renderProjects(projects) {
     .join("");
 }
 
-// --- 3.35 Beyond the Projects (Gallery of Moments & Experiences) ---
-function renderExperiences(experiences) {
-  const container = document.getElementById("experiences-grid");
-  if (!container || !Array.isArray(experiences)) return;
+// --- 3.3b Engagements Section (Events & Engagements Gallery) ---
+function renderEngagements(engagements) {
+  const container = document.getElementById("engagements-grid");
+  if (!container || !Array.isArray(engagements)) return;
 
-  container.innerHTML = experiences
+  // Role label → style mapping
+  const roleStyles = {
+    "Organizing Committee": "text-amber-300 border-amber-400/40 bg-amber-400/10",
+    "Volunteer":            "text-emerald-300 border-emerald-400/40 bg-emerald-400/10",
+    "Participant":          "text-teal-300 border-teal-400/40 bg-teal-400/10",
+    "Attendee":             "text-sky-300 border-sky-400/40 bg-sky-400/10",
+    "Presenter":            "text-violet-300 border-violet-400/40 bg-violet-400/10",
+    "Representative":       "text-rose-300 border-rose-400/40 bg-rose-400/10",
+  };
+  const defaultRoleStyle = "text-[var(--accent-primary)] border-[var(--border-highlight)] bg-[var(--accent-subtle)]";
+
+  container.innerHTML = engagements
     .map((event) => {
-      // Determine cover image (explicit coverImage, or first photo, or fallback)
       const coverSrc = event.coverImage || (event.photos && event.photos[0] ? event.photos[0].src : "assets/images/project-robotics.svg");
       const photoCount = event.photos && event.photos.length ? event.photos.length : 0;
+      const roleBadgeClass = event.role ? (roleStyles[event.role] || defaultRoleStyle) : defaultRoleStyle;
+      const roleYearText = event.role 
+        ? `${escapeHtml(event.role)}${event.year ? ' · ' + escapeHtml(event.year) : ''}`
+        : (event.year ? escapeHtml(event.year) : 'Engagement');
 
       return `
-        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400" 
-                 data-experience-id="${escapeHtml(event.id)}"
+        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                 data-engagement-id="${escapeHtml(event.id)}"
                  tabindex="0"
                  role="button"
                  aria-haspopup="dialog"
-                 aria-label="View experience: ${escapeHtml(event.title)}"
-                 onclick="openExperienceModal('${event.id}')"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openExperienceModal('${event.id}');}">
-          
-          <!-- Event Cover Image Container -->
+                 aria-label="View engagement: ${escapeHtml(event.title)}"
+                 onclick="openEngagementModal('${event.id}')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openEngagementModal('${event.id}');}">
+
+          <!-- Cover Image Container -->
           <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 border-b border-[var(--border-color)]">
-            <img src="${coverSrc}" 
-                 alt="${escapeHtml(event.title)}" 
+            <img src="${coverSrc}"
+                 alt="${escapeHtml(event.title)}"
                  loading="lazy"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                  onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';" />
-            
-            <!-- Badges Overlay -->
-            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
-              ${event.year ? `
-                <span class="px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--accent-primary)] font-semibold shadow-sm">
-                  ${escapeHtml(event.year)}
-                </span>` : ''}
-              ${event.location ? `
-                <span class="px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-muted)] shadow-sm">
-                  ${escapeHtml(event.location)}
-                </span>` : ''}
+
+            <!-- Role · Year Pill top-left -->
+            <div class="absolute top-3 left-3 z-10">
+              <span class="px-2.5 py-1 rounded border text-xs font-mono font-semibold backdrop-blur-md shadow-sm ${roleBadgeClass}">
+                ${roleYearText}
+              </span>
             </div>
 
+            <!-- Location Pill top-right (if available) -->
+            ${event.location ? `
+              <div class="absolute top-3 right-3 z-10">
+                <span class="px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-muted)] shadow-sm">
+                  ${escapeHtml(event.location)}
+                </span>
+              </div>
+            ` : ''}
+
+            <!-- Photo count badge bottom-right -->
             ${photoCount > 0 ? `
               <div class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1">
                 <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -600,7 +620,7 @@ function renderExperiences(experiences) {
           <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left">
             <div>
               ${event.subtitle ? `
-                <span class="text-xs font-mono text-[var(--accent-primary)] block mb-1 font-medium">
+                <span class="text-xs font-mono text-[var(--accent-primary)] block mb-1 font-semibold tracking-wide">
                   ${escapeHtml(event.subtitle)}
                 </span>` : ''}
               
@@ -609,7 +629,7 @@ function renderExperiences(experiences) {
               </h3>
 
               ${event.summary ? `
-                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed line-clamp-2">
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-2 font-body">
                   ${escapeHtml(event.summary)}
                 </p>` : ''}
             </div>
@@ -617,7 +637,7 @@ function renderExperiences(experiences) {
             <!-- Card Bottom Bar -->
             <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono">
               <span class="text-[var(--text-muted)] font-medium">
-                ${event.location ? escapeHtml(event.location) : (event.year ? escapeHtml(event.year) : 'Moments')}
+                ${event.location ? escapeHtml(event.location) : (event.year ? escapeHtml(event.year) : 'Engagement')}
               </span>
               <span class="text-[var(--accent-primary)] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                 <span>View Details</span>
@@ -629,6 +649,11 @@ function renderExperiences(experiences) {
       `;
     })
     .join("");
+}
+
+// Backward compatibility alias
+function renderExperiences(experiences) {
+  renderEngagements(experiences);
 }
 
 // --- 3.4 Achievements Section (Vertical Timeline) ---
@@ -1192,8 +1217,8 @@ let currentLightboxEvent = null;
 let currentLightboxPhotoIndex = 0;
 
 function openExperienceModal(eventId) {
-  if (!portfolioData || !portfolioData.experiences) return;
-  const event = portfolioData.experiences.find((e) => e.id === eventId);
+  const list = (portfolioData && (portfolioData.engagements || portfolioData.experiences)) || [];
+  const event = list.find((e) => e.id === eventId);
   if (!event) return;
 
   lastActiveExperienceElement = document.activeElement;
@@ -1201,6 +1226,17 @@ function openExperienceModal(eventId) {
   const modal = document.getElementById("experience-modal");
   const modalBody = document.getElementById("experience-modal-body");
   if (!modal || !modalBody) return;
+
+  // Role label styles
+  const roleStyles = {
+    "Organizing Committee": "text-amber-300 border-amber-400/40 bg-amber-400/10",
+    "Volunteer":            "text-emerald-300 border-emerald-400/40 bg-emerald-400/10",
+    "Participant":          "text-teal-300 border-teal-400/40 bg-teal-400/10",
+    "Attendee":             "text-sky-300 border-sky-400/40 bg-sky-400/10",
+    "Presenter":            "text-violet-300 border-violet-400/40 bg-violet-400/10",
+    "Representative":       "text-rose-300 border-rose-400/40 bg-rose-400/10",
+  };
+  const roleStyle = event.role ? (roleStyles[event.role] || "text-[var(--accent-primary)] border-[var(--border-highlight)] bg-[var(--accent-subtle)]") : "";
 
   // Build Photo Gallery HTML (if available)
   let photosHtml = "";
@@ -1252,6 +1288,22 @@ function openExperienceModal(eventId) {
     `;
   }
 
+  // What I Gained HTML (optional)
+  let whatIGainedHtml = "";
+  if (Array.isArray(event.whatIGained) && event.whatIGained.length > 0) {
+    whatIGainedHtml = `
+      <div class="p-4 sm:p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)] space-y-2.5">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold flex items-center gap-2">
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>What I Gained &amp; Value</span>
+        </h4>
+        <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+          ${event.whatIGained.map(item => `<li class="flex items-start gap-2"><span class="text-[var(--accent-primary)] font-bold text-base leading-none">&bull;</span><span>${escapeHtml(item)}</span></li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
   // Links HTML (optional)
   let linksHtml = "";
   if (Array.isArray(event.links) && event.links.length > 0) {
@@ -1273,6 +1325,10 @@ function openExperienceModal(eventId) {
     <!-- Header -->
     <div class="space-y-2 border-b border-[var(--border-color)] pb-4 text-left">
       <div class="flex flex-wrap items-center gap-2">
+        ${event.role ? `
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold border ${roleStyle}">
+            ${escapeHtml(event.role)}
+          </span>` : ''}
         ${event.subtitle ? `
           <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)]">
             ${escapeHtml(event.subtitle)}
@@ -1293,16 +1349,20 @@ function openExperienceModal(eventId) {
     <div class="space-y-5 text-sm sm:text-base text-[var(--text-secondary)] text-left">
       ${event.description ? `
         <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">About the Experience</h4>
-          <p class="leading-relaxed">${escapeHtml(event.description)}</p>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1 font-semibold">About the Experience</h4>
+          <p class="leading-relaxed font-body">${escapeHtml(event.description)}</p>
         </div>` : ''}
 
       ${event.involvement ? `
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">My Involvement &amp; Role</h4>
-          <p class="leading-relaxed">${escapeHtml(event.involvement)}</p>
+        <div class="p-4 sm:p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)] space-y-2">
+          <div class="flex items-center gap-2">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold">My Involvement</h4>
+            ${event.role ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold border ${roleStyle}">Role: ${escapeHtml(event.role)}</span>` : ''}
+          </div>
+          <p class="leading-relaxed text-xs sm:text-sm text-[var(--text-secondary)] font-body">${escapeHtml(event.involvement)}</p>
         </div>` : ''}
 
+      ${whatIGainedHtml}
       ${highlightsHtml}
       ${linksHtml}
     </div>
@@ -1314,6 +1374,10 @@ function openExperienceModal(eventId) {
 
   const closeBtn = document.getElementById("experience-modal-close");
   if (closeBtn) closeBtn.focus();
+}
+
+function openEngagementModal(eventId) {
+  openExperienceModal(eventId);
 }
 
 function closeExperienceModal() {
@@ -1331,7 +1395,8 @@ function closeExperienceModal() {
 
 function openExperienceLightbox(eventId, photoIndex) {
   if (!portfolioData || !portfolioData.experiences) return;
-  const event = portfolioData.experiences.find((e) => e.id === eventId);
+  const list = (portfolioData && (portfolioData.engagements || portfolioData.experiences)) || [];
+  const event = list.find((e) => e.id === eventId);
   if (!event || !Array.isArray(event.photos) || !event.photos[photoIndex]) return;
 
   currentLightboxEvent = event;
@@ -1702,3 +1767,5 @@ function getIconSvg(name, classes = "w-5 h-5") {
   };
   return icons[name] || `<svg class="${classes}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>`;
 }
+
+function openEngagementLightbox(eventId, idx) { openExperienceLightbox(eventId, idx); }

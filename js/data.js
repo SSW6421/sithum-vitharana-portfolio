@@ -282,35 +282,21 @@ const portfolioData = {
   ],
 
   // ----------------------------------------------------------------------------
-  // 4.5 BEYOND THE PROJECTS (MEMORABLE EXPERIENCES & MILESTONES)
+  // ----------------------------------------------------------------------------
+  // 4. EVENTS & ENGAGEMENTS (EVENTS · PEOPLE · PROFESSIONAL GROWTH)
   // ----------------------------------------------------------------------------
   /**
    * ============================================================================
-   * HOW TO EDIT THE "BEYOND THE PROJECTS" GALLERY:
+   * EVENTS & ENGAGEMENTS DATA STORE
    * ============================================================================
-   * 1. DISPLAY ORDER: The sequence of events in this array STRICTLY determines the
-   *    order of cards displayed on the website. To promote an event to the top,
-   *    simply move its entire object block to the top of this array!
-   *    No automatic sorting by date, year, or title is performed.
-   *
-   * 2. ADD A NEW EVENT: Copy any existing event object, paste it into this array,
-   *    and customize its properties.
-   *
-   * 3. COVER IMAGE (`coverImage`): Manually select any image path for the card
-   *    thumbnail. It does NOT have to be the first image in the `photos` array.
-   *
-   * 4. PHOTOS (`photos`): List of full-size or gallery photos for the event modal.
-   *    Each photo has `src`, `alt`, and `caption`. Visitors can click any photo
-   *    to open the interactive full-size lightbox with arrow navigation.
-   *
-   * 5. OPTIONAL FIELDS: `subtitle`, `location`, `summary`, `description`,
-   *    `involvement`, `highlights`, and `links` are all completely optional.
-   *    If omitted, no empty headers or broken placeholders will render.
-   *
-   * 6. DELETE AN EVENT: Delete the corresponding object from this array.
+   * 1. DISPLAY ORDER: The sequence in this array strictly controls gallery display.
+   * 2. ROLE LABELS: 'Organizing Committee' | 'Volunteer' | 'Participant' | 
+   *                 'Attendee' | 'Presenter' | 'Representative'
+   * 3. WHAT I GAINED: Bullet points communicating the experience's value & growth.
+   * 4. MY INVOLVEMENT: Detail on participation, roles & contributions.
    * ============================================================================
    */
-  experiences: [
+  engagements: [
     // EVENT 01: SAUVC 2025 (Singapore)
     {
       id: "sauvc-2025",
@@ -318,11 +304,17 @@ const portfolioData = {
       year: "2025",
       location: "Singapore",
       subtitle: "International Autonomous Marine Robotics Competition",
-      // Manually selected cover image for the card thumbnail
+      role: "Participant",
       coverImage: "assets/images/events/sauvc-2025/cover.svg",
       summary: "Representing Sri Lanka on the global stage, competing with an Autonomous Underwater Vehicle against international universities.",
       description: "The Singapore Autonomous Underwater Vehicle Challenge (SAUVC) tests student engineering teams worldwide in designing and executing an AUV capable of navigating complex subsea obstacle courses, acoustic localization, underwater docking, and object manipulation with zero human intervention or tether.",
       involvement: "Led the subsea computer vision pipeline, microcontroller communication architecture, and mission telemetry testing during the trial and competition rounds in Singapore.",
+      whatIGained: [
+        "Autonomous systems validation in high-pressure competition environments",
+        "Cross-border technical exchange with global marine robotics teams",
+        "Subsea acoustic localization & real-time embedded debugging",
+        "High-stakes team coordination across rapid mission turnaround cycles"
+      ],
       highlights: [
         "Achieved Top 5 Global Finalist among international university robotics teams",
         "Successfully executed autonomous acoustic pinger tracking and vision-guided gate navigation",
@@ -368,11 +360,17 @@ const portfolioData = {
       title: "UPAA USA Innovation Award (I-to-I)",
       year: "2026",
       location: "Colombo & USA",
-      subtitle: "Idea-to-Innovation Competition 1st Runner-Up",
+      subtitle: "Idea-to-Innovation Competition",
+      role: "Presenter",
       coverImage: "assets/images/events/upaa-usa-2026/cover.svg",
       summary: "Awarded 1st Runner-Up for FloodLink, presenting our low-cost LoRa-based disaster early warning system to international engineering judges.",
       description: "Organized by the University of Peradeniya Alumni Association (UPAA) in the USA, the Idea-to-Innovation (I-to-I) competition evaluates cutting-edge technological innovations addressing severe real-world challenges with commercially viable, community-centric engineering architectures.",
       involvement: "Presented the complete hardware telemetry, LoRa transceiver integration, and predictive machine learning models to the US-based panel of judges and alumni leaders.",
+      whatIGained: [
+        "Defending novel hardware architecture to engineering executives and alumni mentors",
+        "Commercialization insights and community-scale disaster resilience frameworks",
+        "Advanced technical pitching, documentation, and product storytelling"
+      ],
       highlights: [
         "Awarded 1st Runner-Up in the competitive international innovation track",
         "Praised for low-cost, off-grid disaster resilience in vulnerable riverine regions",
@@ -415,10 +413,16 @@ const portfolioData = {
       year: "2025",
       location: "Faculty of Engineering, Peradeniya",
       subtitle: "Flagship National Engineering Exhibition",
+      role: "Organizing Committee",
       coverImage: "assets/images/events/engex-2025/cover.svg",
       summary: "Official public prototype showcase of the NODE 1 Smart Power Socket to thousands of school students, academics, and industrial delegates.",
       description: "EngEx is the premier national engineering exhibition hosted by the Faculty of Engineering, University of Peradeniya, showcasing breakthrough research and undergraduate engineering prototypes to industry partners, government leaders, and the general public.",
-      involvement: "Fabricated physical functional enclosures, organized interactive live power-cut demonstration benches, and explained embedded safety architectures to visiting delegates.",
+      involvement: "Fabricated physical functional enclosures, managed live demonstration power benches, and delivered interactive technical demonstrations to visiting delegates.",
+      whatIGained: [
+        "Large-scale event planning, booth staging, and demonstration safety management",
+        "Public technical communication tailored to audiences from school students to industry CEOs",
+        "Stress-testing hardware under continuous multi-day public demonstration cycles"
+      ],
       highlights: [
         "Selected for official departmental prototype showcase at EngEx 2025",
         "Demonstrated automated appliance telemetry and thunderstorm surge protection live to over 10,000 visitors",
@@ -454,63 +458,127 @@ const portfolioData = {
       ]
     },
 
-    // EVENT 04: SLIoT Challenge 2022
+    // EVENT 04: IEEE ESYP Congress 2024
     {
-      id: "sliot-2022",
-      title: "Sri Lanka IoT Challenge 2022",
-      year: "2022",
+      id: "ieee-esyp-2024",
+      title: "IEEE ESYP Congress 2024",
+      year: "2024",
       location: "Colombo, Sri Lanka",
-      subtitle: "National IoT Challenge (Open Category)",
-      coverImage: "assets/images/events/sliot-2022/cover.svg",
-      summary: "Secured 1st Runner-Up in the Open Category for developing the IoT-enabled Smart Solar Inverter distributed energy management platform.",
-      description: "The Sri Lanka IoT Challenge, organized jointly by Sri Lanka Telecom (SLT-Mobitel) and the Department of Electronic & Telecommunication Engineering, evaluates transformative industrial and consumer IoT solutions built on custom hardware and software stacks.",
-      involvement: "Developed hardware inverter control telemetry, MQTT broker communication scripts, and cloud energy dashboard integration.",
+      subtitle: "Student & Young Professionals Congress",
+      role: "Participant",
+      coverImage: "assets/images/events/ieee-esyp-2024/cover.svg",
+      summary: "Participated in the IEEE Education Engineering Student & Young Professionals Congress 2024, connecting with regional engineering leaders.",
+      description: "The IEEE ESYP Congress brings together student branch delegates, emerging engineers, and senior IEEE fellows across Sri Lanka to explore sustainable technologies, professional leadership, and industry trends.",
+      involvement: "Participated in technical plenary tracks, IEEE Power & Energy Society (PES) student roundtables, and collaborative leadership sessions with fellow university delegates.",
+      whatIGained: [
+        "Professional networking with IEEE regional leaders and industry mentors",
+        "Leadership perspectives on driving university student branch activities",
+        "Exposure to clean energy transitions and professional engineering ethical standards"
+      ],
       highlights: [
-        "Won 1st Runner-Up in the competitive Open Category",
-        "Successfully proved dynamic peer-to-peer load balancing between micro-inverters",
-        "Awarded cash prize and technology incubator support by SLT-Mobitel"
+        "Engaged in technical symposium tracks on emerging power electronics and clean energy",
+        "Collaborated with inter-university IEEE student branches across Sri Lanka",
+        "Expanded professional network across senior IEEE members and industry engineers"
       ],
       photos: [
         {
-          src: "assets/images/events/sliot-2022/cover.svg",
-          alt: "SLIoT Challenge 2022 Award",
-          caption: "Receiving the 1st Runner-Up trophy at SLIoT Challenge 2022 (Open Category)"
+          src: "assets/images/events/ieee-esyp-2024/cover.svg",
+          alt: "IEEE ESYP Congress 2024",
+          caption: "IEEE Education Engineering Student & Young Professionals Congress 2024"
         },
         {
-          src: "assets/images/events/sliot-2022/photo-01.svg",
-          alt: "Smart Solar Inverter Demonstration Rig",
-          caption: "Testing distributed energy management and grid synchronization on the competition bench"
+          src: "assets/images/events/ieee-esyp-2024/photo-01.svg",
+          alt: "IEEE ESYP Technical Plenary",
+          caption: "Participating in sustainable technology plenary discussions and technical panels"
         },
         {
-          src: "assets/images/events/sliot-2022/photo-02.svg",
-          alt: "Final Stage Pitch Session",
-          caption: "Pitching renewable micro-grid scalability to the telecom and technology judging panel"
+          src: "assets/images/events/ieee-esyp-2024/photo-02.svg",
+          alt: "Student Branch Networking",
+          caption: "Cross-university networking session with IEEE student branch leaders"
         },
         {
-          src: "assets/images/events/sliot-2022/photo-03.svg",
-          alt: "Celebration with Officials",
-          caption: "Podium celebration with SLT-Mobitel executive officials and university mentors"
+          src: "assets/images/events/ieee-esyp-2024/photo-03.svg",
+          alt: "Young Professionals Roundtable",
+          caption: "Deliberating career pathways and industrial mentorship at the Young Professionals forum"
         }
       ],
       links: [
         {
-          label: "SLT-Mobitel IoT Portal",
-          url: "https://www.sltmobitel.lk"
+          label: "IEEE Sri Lanka Section",
+          url: "https://ieee.lk"
         }
       ]
     },
 
-    // EVENT 05: EEES University of Peradeniya Leadership & Symposium
+    // EVENT 05: Round Table Conference 2026 (RTC '26)
+    {
+      id: "rtc-2026",
+      title: "Round Table Conference 2026 (RTC '26)",
+      year: "2026",
+      location: "University of Moratuwa",
+      subtitle: "Driving Change - Clean Energy Transition",
+      role: "Attendee",
+      coverImage: "assets/images/events/rtc-2026/cover.svg",
+      summary: "Attended high-level discussions on powering Sri Lanka's clean energy transition, grid modernization, and distributed renewable integration.",
+      description: "RTC '26 brought together policymakers, utility leaders from CEB, academic researchers, and energy sector innovators to address challenges and opportunities in accelerating Sri Lanka's renewable energy targets.",
+      involvement: "Engaged in policy panel discussions, explored grid-scale battery storage deployments, and interacted with industry power systems engineers.",
+      whatIGained: [
+        "Exposure to national clean energy policy, renewable grid integration, and power systems challenges",
+        "Technical insights into micro-grid stability and renewable tariff frameworks",
+        "Industry connections across utility providers and green energy developers"
+      ],
+      highlights: [
+        "Gained deep insights into national grid stability challenges under high renewable penetration",
+        "Interacted with distinguished energy sector speakers and utility engineers",
+        "Explored integration architectures for IoT-based smart metering and demand response"
+      ],
+      photos: [
+        {
+          src: "assets/images/events/rtc-2026/cover.svg",
+          alt: "RTC '26 Conference Showcase",
+          caption: "Round Table Conference 2026 • Driving Change - Powering Sri Lanka's Clean Energy Transition"
+        },
+        {
+          src: "assets/images/events/rtc-2026/photo-01.svg",
+          alt: "Energy Transition Panel",
+          caption: "Attending high-level panel on distributed renewable generation and CEB grid integration"
+        },
+        {
+          src: "assets/images/events/rtc-2026/photo-02.svg",
+          alt: "Smart Grid Policy Deliberations",
+          caption: "Discussion on battery energy storage systems (BESS) and national tariff models"
+        },
+        {
+          src: "assets/images/events/rtc-2026/photo-03.svg",
+          alt: "Industry Networking at RTC",
+          caption: "Networking with power sector professionals and academic researchers"
+        }
+      ],
+      links: [
+        {
+          label: "University of Moratuwa RTC Details",
+          url: "https://uom.lk"
+        }
+      ]
+    },
+
+    // EVENT 06: EEES University of Peradeniya Leadership & Symposium
     {
       id: "eees-uop",
-      title: "EEES Leadership & Department Symposium",
+      title: "EEES Annual Technical Symposium & Industry Day",
       year: "2025 – 2026",
       location: "University of Peradeniya",
-      subtitle: "Executive Leadership as Secretary",
+      subtitle: "Department of EEE Technical Forum",
+      role: "Organizing Committee",
       coverImage: "assets/images/events/eees-uop/cover.svg",
       summary: "Serving as Secretary of the Electrical & Electronic Engineering Society (EEES), organizing academic conferences, symposiums, and industrial bootcamps.",
       description: "The Electrical and Electronic Engineering Society (EEES) at the University of Peradeniya coordinates all student activities, industry collaborations, academic symposiums, and skill-building bootcamps for the department.",
-      involvement: "Managing administrative operations, financial records, student welfare committees, and external guest speaker coordination as Society Secretary.",
+      involvement: "Directing administrative operations, symposium schedule management, guest keynote speaker hospitality, and inter-batch coordination.",
+      whatIGained: [
+        "Event planning and management for high-profile departmental symposiums",
+        "Executive leadership, committee delegation, and official documentation",
+        "Exposure to industry professionals and building corporate-academic partnerships"
+      ],
       highlights: [
         "Elected Secretary for the 2025–2026 executive tenure",
         "Coordinated hands-on hardware workshops and guest industrial seminars for 200+ undergraduates",
@@ -546,17 +614,23 @@ const portfolioData = {
       ]
     },
 
-    // EVENT 06: Old Anandian Engineers' Guild – 'Engineering Beyond'
+    // EVENT 07: Old Anandian Engineers' Guild – 'Engineering Beyond'
     {
       id: "engineering-beyond",
       title: "Engineering Beyond Flagship Initiative",
       year: "2023 – 2024",
       location: "Colombo, Sri Lanka",
       subtitle: "National Mentorship & Career Guidance",
+      role: "Organizing Committee",
       coverImage: "assets/images/events/engineering-beyond/cover.svg",
       summary: "Serving as Project Chairperson for 'Engineering Beyond', mentoring high school students and junior undergraduates on engineering career paths.",
       description: "Organized by the Old Anandian Engineers' Guild (OAEG) Student Chapter, 'Engineering Beyond' is a flagship national program providing school students and early undergraduates with practical roadmaps across civil, electrical, mechanical, and electronic disciplines.",
       involvement: "Project Chairperson (May 2023 – June 2023). Managed program design, speaker line-ups, online platforms, and volunteer coordination.",
+      whatIGained: [
+        "Team coordination and chairperson-level program management",
+        "Public speaking, panel moderation, and student community empowerment",
+        "Multi-stakeholder communication across alumni engineers and high school students"
+      ],
       highlights: [
         "Spearheaded program delivery impacting over 500 aspiring physical science and engineering students",
         "Curated expert panels featuring distinguished academic researchers and engineering executives",
@@ -587,17 +661,75 @@ const portfolioData = {
       links: []
     },
 
-    // EVENT 07: Sasnaka Sansada Foundation Educational Outreach
+    // EVENT 08: SLIoT Challenge 2022
+    {
+      id: "sliot-2022",
+      title: "Sri Lanka IoT Challenge 2022",
+      year: "2022",
+      location: "Colombo, Sri Lanka",
+      subtitle: "National IoT Challenge (Open Category)",
+      role: "Presenter",
+      coverImage: "assets/images/events/sliot-2022/cover.svg",
+      summary: "Secured 1st Runner-Up in the Open Category for developing the IoT-enabled Smart Solar Inverter distributed energy management platform.",
+      description: "The Sri Lanka IoT Challenge, organized jointly by Sri Lanka Telecom (SLT-Mobitel) and the Department of Electronic & Telecommunication Engineering, evaluates transformative industrial and consumer IoT solutions built on custom hardware and software stacks.",
+      involvement: "Developed hardware inverter control telemetry, MQTT broker communication scripts, and delivered live functional demos to judges.",
+      whatIGained: [
+        "Technical knowledge in real-time IoT micro-grid synchronization",
+        "Competitive presentation and handling unexpected hardware challenges live",
+        "Valuable exposure to industrial telecom executives and technology incubators"
+      ],
+      highlights: [
+        "Won 1st Runner-Up in the competitive Open Category",
+        "Successfully proved dynamic peer-to-peer load balancing between micro-inverters",
+        "Awarded cash prize and technology incubator support by SLT-Mobitel"
+      ],
+      photos: [
+        {
+          src: "assets/images/events/sliot-2022/cover.svg",
+          alt: "SLIoT Challenge 2022 Award",
+          caption: "Receiving the 1st Runner-Up trophy at SLIoT Challenge 2022 (Open Category)"
+        },
+        {
+          src: "assets/images/events/sliot-2022/photo-01.svg",
+          alt: "Smart Solar Inverter Demonstration Rig",
+          caption: "Testing distributed energy management and grid synchronization on the competition bench"
+        },
+        {
+          src: "assets/images/events/sliot-2022/photo-02.svg",
+          alt: "Final Stage Pitch Session",
+          caption: "Pitching renewable micro-grid scalability to the telecom and technology judging panel"
+        },
+        {
+          src: "assets/images/events/sliot-2022/photo-03.svg",
+          alt: "Celebration with Officials",
+          caption: "Podium celebration with SLT-Mobitel executive officials and university mentors"
+        }
+      ],
+      links: [
+        {
+          label: "SLT-Mobitel IoT Portal",
+          url: "https://www.sltmobitel.lk"
+        }
+      ]
+    },
+
+    // EVENT 09: Sasnaka Sansada Foundation Educational Outreach
     {
       id: "sasnaka-sansada",
       title: "Sasnaka Sansada National Educational Outreach",
       year: "2022 – 2024",
       location: "Rural Districts, Sri Lanka",
-      subtitle: "National Project Coordination & STEM Access",
+      subtitle: "Rural STEM Access & Teaching Initiative",
+      role: "Volunteer",
       coverImage: "assets/images/events/sasnaka-sansada/cover.svg",
       summary: "Coordinating nationwide remedial teaching programs and motivational workshops for high school students in underserved rural schools.",
       description: "Sasnaka Sansada Foundation is one of Sri Lanka's foremost youth-led community organizations dedicated to uplifting rural education through structured remedial teaching, exam prep, and leadership development.",
       involvement: "National Project Coordinator for 'Niyatha Jaya Sadaha Maga' (2023/24) and 'Remedial Teaching Programs' (2023/24), coordinating logistics and teacher teams.",
+      whatIGained: [
+        "Grassroots volunteer mobilization and community-driven empathy",
+        "Adaptive communication for students with limited STEM educational resources",
+        "Logistical planning and team leadership across distributed field locations"
+      ],
       highlights: [
         "Coordinated academic workshops across multiple rural school zones throughout the country",
         "Mobilized undergraduate volunteer teachers in physics, mathematics, and science",
@@ -628,17 +760,70 @@ const portfolioData = {
       links: []
     },
 
-    // EVENT 08: Sri Lanka Life Saving (ILS) & Surf Bronze Championship
+    // EVENT 10: Department of EEE Hands-on PCB & Hardware Bootcamps
+    {
+      id: "pcb-bootcamp",
+      title: "Department of EEE PCB & Hardware Bootcamps",
+      year: "2024 – 2025",
+      location: "Faculty of Engineering, UoP",
+      subtitle: "Hands-on Technical Skills & Prototyping",
+      role: "Presenter",
+      coverImage: "assets/images/events/pcb-bootcamp/cover.svg",
+      summary: "Coordinating and participating in rigorous hands-on PCB design, surface-mount soldering, and microcontroller hardware bring-up workshops.",
+      description: "Hands-on engineering workshops organized within the Department of Electrical & Electronic Engineering, bridging theoretical analog/digital circuit concepts with rapid physical prototyping in KiCAD, reflow soldering, and logic analyzer debugging.",
+      involvement: "Conducted peer-assisted KiCAD schematic design tutorials, guided junior undergraduates in 4-layer PCB design rules, and assisted in laboratory equipment calibration.",
+      whatIGained: [
+        "Instructional communication and breaking down complex electronics concepts",
+        "Laboratory safety, SMD manufacturing standards, and bench debugging mastery",
+        "Fostering a collaborative maker mindset among engineering peers"
+      ],
+      highlights: [
+        "Trained junior undergraduates in SMD component soldering, hot-air rework, and PCB inspection",
+        "Demonstrated oscilloscope high-speed signal integrity and bus probing techniques",
+        "Strengthened departmental Maker culture and hands-on laboratory readiness"
+      ],
+      photos: [
+        {
+          src: "assets/images/events/pcb-bootcamp/cover.svg",
+          alt: "Hardware Lab & PCB Prototyping",
+          caption: "Department of EEE Electronics Prototyping & PCB Design Lab"
+        },
+        {
+          src: "assets/images/events/pcb-bootcamp/photo-01.svg",
+          alt: "Schematic Capture in KiCAD",
+          caption: "Collaborative schematic capture and 4-layer PCB trace layout in the computer lab"
+        },
+        {
+          src: "assets/images/events/pcb-bootcamp/photo-02.svg",
+          alt: "Surface-Mount SMD Soldering",
+          caption: "Hands-on microscope soldering of 0603 passive components and QFP microcontrollers"
+        },
+        {
+          src: "assets/images/events/pcb-bootcamp/photo-03.svg",
+          alt: "Oscilloscope Hardware Debugging",
+          caption: "Testing SPI/UART bus waveforms and signal ripple on digital storage oscilloscopes"
+        }
+      ],
+      links: []
+    },
+
+    // EVENT 11: Sri Lanka Life Saving (ILS) & Surf Bronze Championship
     {
       id: "surf-lifesaving",
       title: "International Surf Lifeguarding & Bronze Medal",
       year: "2018 – 2022",
       location: "Coastal Bases, Sri Lanka",
-      subtitle: "Aquatic Safety & Surf Bronze Medalist",
+      subtitle: "Aquatic Safety & Voluntary Beach Patrol",
+      role: "Volunteer",
       coverImage: "assets/images/events/surf-lifesaving/cover.svg",
       summary: "Dedicated 4+ years to coastal surf patrol, aquatic rescue operations, and earning the prestigious ILS Surf Bronze Medal.",
       description: "Affiliated with the International Life Saving Federation (ILS), Royal Life Saving (Commonwealth), and IMRF (UK), surf lifeguards undergo rigorous open-water physical conditioning, tube/board rescue drills, spinal management, and resuscitation examinations.",
       involvement: "Qualified ILS Surf Lifeguard and active coastal patrol crew member, conducting ocean rescues and public safety education along exposed beaches.",
+      whatIGained: [
+        "High-stress decision making, situational alertness, and physical resilience",
+        "Team coordination during critical emergency rescue scenarios",
+        "Lifelong commitment to humanitarian service and community safety"
+      ],
       highlights: [
         "Awarded Surf Bronze Medalist (2019-2020) upon passing international standards",
         "Completed 4+ years of active voluntary weekend surf beach patrols",
@@ -669,17 +854,23 @@ const portfolioData = {
       links: []
     },
 
-    // EVENT 09: Ananda College Science Union & Astronomy Camps
+    // EVENT 12: Ananda College Science Union & Astronomy Camps
     {
       id: "science-union",
       title: "Ananda College Science Union Leadership",
       year: "2020 – 2022",
       location: "Colombo 10",
-      subtitle: "Science Day & Physical Science Leadership",
+      subtitle: "National Science Day & Astronomy Camps",
+      role: "Representative",
       coverImage: "assets/images/events/science-union/cover.svg",
       summary: "Vice President of the Science Union, spearheading annual national science exhibitions, night astronomy camps, and student physics coaching.",
       description: "The Science Union of Ananda College is one of the island's most storied student scientific societies, fostering excellence in physical sciences, research, and astronomy through annual competitions and hands-on laboratory expos.",
       involvement: "Vice President (2020–2021) and Physics Subject Coordinator (2022–2023). Organized the college Science Day, public lectures, and telescope observation nights.",
+      whatIGained: [
+        "Leadership and representation across prestigious school scientific bodies",
+        "Organizing large-scale student conferences and overnight educational camps",
+        "Public engagement and inspiring young learners in physical sciences"
+      ],
       highlights: [
         "Elected Vice President of the Ananda College Science Union",
         "Organized practical physics demonstration stalls for thousands of visiting school delegations",
@@ -708,51 +899,9 @@ const portfolioData = {
         }
       ],
       links: []
-    },
-
-    // EVENT 10: Department of EEE Hands-on PCB & Hardware Bootcamps
-    {
-      id: "pcb-bootcamp",
-      title: "Department of EEE PCB & Hardware Bootcamps",
-      year: "2024 – 2025",
-      location: "Faculty of Engineering, UoP",
-      subtitle: "Hands-on Technical Skills & Prototyping",
-      coverImage: "assets/images/events/pcb-bootcamp/cover.svg",
-      summary: "Coordinating and participating in rigorous hands-on PCB design, surface-mount soldering, and microcontroller hardware bring-up workshops.",
-      description: "Hands-on engineering workshops organized within the Department of Electrical & Electronic Engineering, bridging theoretical analog/digital circuit concepts with rapid physical prototyping in KiCAD, reflow soldering, and logic analyzer debugging.",
-      involvement: "Conducted peer-assisted KiCAD schematic design tutorials, guided junior undergraduates in 4-layer PCB design rules, and assisted in laboratory equipment calibration.",
-      highlights: [
-        "Trained junior undergraduates in SMD component soldering, hot-air rework, and PCB inspection",
-        "Demonstrated oscilloscope high-speed signal integrity and bus probing techniques",
-        "Strengthened departmental Maker culture and hands-on laboratory readiness"
-      ],
-      photos: [
-        {
-          src: "assets/images/events/pcb-bootcamp/cover.svg",
-          alt: "Hardware Lab & PCB Prototyping",
-          caption: "Department of EEE Electronics Prototyping & PCB Design Lab"
-        },
-        {
-          src: "assets/images/events/pcb-bootcamp/photo-01.svg",
-          alt: "Schematic Capture in KiCAD",
-          caption: "Collaborative schematic capture and 4-layer PCB trace layout in the computer lab"
-        },
-        {
-          src: "assets/images/events/pcb-bootcamp/photo-02.svg",
-          alt: "Surface-Mount SMD Soldering",
-          caption: "Hands-on microscope soldering of 0603 passive components and QFP microcontrollers"
-        },
-        {
-          src: "assets/images/events/pcb-bootcamp/photo-03.svg",
-          alt: "Oscilloscope Hardware Debugging",
-          caption: "Testing SPI/UART bus waveforms and signal ripple on digital storage oscilloscopes"
-        }
-      ],
-      links: []
     }
   ],
 
-  // ----------------------------------------------------------------------------
   // 5. ACHIEVEMENTS & AWARDS (CARD GRID)
   // ----------------------------------------------------------------------------
   achievements: [
@@ -1022,4 +1171,9 @@ const portfolioData = {
 // Export to window object for browser access
 if (typeof window !== "undefined") {
   window.portfolioData = portfolioData;
+}
+
+// Backward-compatibility alias
+if (typeof portfolioData !== 'undefined') {
+  portfolioData.experiences = portfolioData.engagements;
 }
