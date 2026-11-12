@@ -1,0 +1,43 @@
+# ==============================================================================
+# EVENT DETAILS TEMPLATE (Save this as details.txt inside each event folder)
+# ==============================================================================
+# Example Folder: assets/images/events/1_Pera Bots 2025/details.txt
+#
+# Inside that folder, simply put your photos:
+#   1.jpg (or .png / .jpeg)  <-- THIS WILL BE THE CARD COVER PHOTO
+#   2.jpg
+#   3.jpg
+#   4.jpg
+#   ...
+# ==============================================================================
+
+Title: Pera Bots 2025
+Subtitle: National Robotics Competition
+Year: 2025
+Location: University of Peradeniya
+Role: Participant
+
+# Available Role Options:
+# Organizing Committee | Volunteer | Participant | Attendee | Presenter | Representative
+
+Summary:
+A concise 1 to 2 sentence summary describing the event that appears directly on the preview card.
+
+About:
+A detailed description of the event, what it is about, why it took place, and its significance to the engineering community.
+
+Involvement:
+Detailed description of your personal role, duties, technical contributions, or activities carried out during the event.
+
+What I Gained:
+- Team coordination and high-pressure problem solving
+- Technical knowledge in autonomous navigation and motor drive circuits
+- Professional networking with industry mentors and university teams
+
+Highlights:
+- 1st Place Champions out of 35 participating teams
+- Successfully completed all obstacle course stages with zero fouls
+
+Links:
+- Official Event Portal: https://example.com
+- Technical Project: https://github.com/example
