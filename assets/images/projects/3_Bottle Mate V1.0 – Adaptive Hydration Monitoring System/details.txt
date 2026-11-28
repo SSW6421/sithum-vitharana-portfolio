@@ -1,0 +1,39 @@
+Title: Bottle Mate V1.0 – Adaptive Hydration Monitoring System
+Category: Embedded Systems & Smart Consumer Electronics
+Project Type: Embedded Hardware Product Development
+Status: V1.0 – Completed Prototype
+Team: S.L. Adams | H.A.O.I.A. Hettiarachchi | S.S. Vitharana
+Featured: true
+
+Summary:
+A smart water bottle base that monitors actual water consumption and delivers adaptive hydration reminders based on drinking behaviour and environmental conditions.
+
+Overview:
+Bottle Mate V1.0 is the first iteration of an intelligent hydration monitoring device. Unlike conventional timer-based reminders, it tracks actual water consumption and dynamically adjusts reminder intervals based on drinking habits and ambient temperature.
+
+Designed as a compact desktop device, Bottle Mate brings together embedded intelligence, energy efficiency, and practical product design.
+
+Technical Approach:
+Built around an ATmega328P microcontroller, the system uses an HX711-based load cell interface to measure water consumption. The entire firmware is developed in AVR Assembly, enabling direct hardware control, efficient sensor processing, and low-power operation.
+
+The system combines an adaptive reminder algorithm with interrupt-driven execution and deep-sleep power management.
+
+Key Features:
+- Real-time water consumption monitoring.
+- Adaptive hydration reminders.
+- Temperature-aware reminder scheduling.
+- Bare-metal firmware written entirely in AVR Assembly.
+- Deep-sleep and interrupt-driven operation.
+- Noise-filtered sensor processing.
+- Integrated LCD interface.
+
+Design & Manufacturing:
+The development journey began with hand-drawn sketches, followed by 3D modelling in Fusion 360 and custom electronics design.
+
+A custom-shaped, two-layer PCB was designed and fabricated in-house to maximise the available internal space. The curved enclosure was manufactured using laser-cut and heat-formed acrylic, resulting in a compact and fully integrated physical prototype.
+
+Technologies:
+ATmega328P, AVR Assembly, HX711, Embedded Systems, Signal Processing, PCB Design, Fusion 360, Low-Power Design, Laser Cutting, Acrylic Fabrication
+
+Tags:
+AVR Assembly, Embedded Systems, PCB Design, Low-Power Design, Product Development

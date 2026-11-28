@@ -191,52 +191,131 @@ const portfolioData = {
         }
     },
     {
-        "id": "project-auv-sauvc-2025",
-        "title": "Autonomous Underwater Vehicle (AUV) – SAUVC 2025",
-        "category": "Autonomous Robotics & Marine Systems",
-        "projectType": "",
+        "id": "project-node-1-smart-intelligent-power-socket",
+        "title": "NODE 1 – Smart & Intelligent Power Socket",
+        "category": "IoT & Smart Consumer Electronics",
+        "projectType": "Hardware Product Development",
         "status": "",
         "duration": "",
         "featured": true,
-        "summary": "End-to-end autonomous underwater robotic system featuring vision-based navigation, embedded control, and mission planning, achieving Top 5 Global Finalist at SAUVC 2025.",
-        "image": "assets/images/projects/2_AUV SAUVC 2025/1.svg",
+        "summary": "A smart, connected power socket that brings remote control, intelligent automation, and power management to everyday electrical appliances.",
+        "image": "assets/images/projects/2_NODE 1 – Smart & Intelligent Power Socket/1.jpg",
         "images": [
-            "assets/images/projects/2_AUV SAUVC 2025/1.svg"
+            "assets/images/projects/2_NODE 1 – Smart & Intelligent Power Socket/1.jpg",
+            "assets/images/projects/2_NODE 1 – Smart & Intelligent Power Socket/2.jpg",
+            "assets/images/projects/2_NODE 1 – Smart & Intelligent Power Socket/3.jpg",
+            "assets/images/projects/2_NODE 1 – Smart & Intelligent Power Socket/4.jpg",
+            "assets/images/projects/2_NODE 1 – Smart & Intelligent Power Socket/5.jpg"
         ],
         "tags": [
-            "Autonomous Robotics",
-            "Computer Vision",
-            "Embedded C++",
-            "Control Systems",
-            "SAUVC",
-            "Hydrodynamics"
+            "ESP32",
+            "IoT",
+            "PCB Design",
+            "Smart Home",
+            "Automation"
         ],
-        "technologies": [],
+        "technologies": [
+            "ESP32",
+            "Embedded Systems",
+            "IoT Connectivity",
+            "PCB Design",
+            "Web Application Integration",
+            "Hardware Prototyping",
+            "Smart Energy Management"
+        ],
         "projectUrl": "",
-        "githubUrl": "https://github.com",
-        "demoUrl": "https://sites.google.com/view/sithumvitharana-fyp/",
+        "githubUrl": "",
+        "demoUrl": "",
         "documentationUrl": "",
         "linkedinUrl": "",
         "fullDetails": {
-            "overview": "",
-            "technicalApproach": "",
+            "overview": "NODE 1 is designed to make ordinary electrical appliances smarter, safer, and more accessible. It allows users to remotely control their devices, automate daily routines, and stay informed about power interruptions and changing weather conditions.\n\nWith its compact, plug-and-play design, NODE 1 brings smart home functionality to everyday appliances without requiring complex installation.",
+            "technicalApproach": "Built around an ESP32-based embedded system, NODE 1 integrates wireless connectivity, intelligent power management, and a web-based control interface within a compact device.\n\nThe development process combines custom PCB design, embedded firmware development, web application integration, enclosure design, and hardware prototyping.",
             "keyFocusAreas": [],
             "keyFeatures": [
-                "Computer vision pipeline for underwater acoustic pinger tracking, gate navigation, and object manipulation.",
-                "Closed-loop PID multi-thruster vector control for 6-DOF stable orientation.",
-                "Custom waterproof electronics bay, power distribution board, and emergency fail-safe protocols.",
-                "Represented Sri Lanka internationally at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC 2025)."
+                "Remote appliance control from anywhere.",
+                "Smart scheduling for automated power management.",
+                "Power cut detection and notifications.",
+                "Weather-based alerts for environmental awareness.",
+                "Web-based control and monitoring interface.",
+                "Compact, plug-and-play product design."
             ],
             "myContributions": "",
-            "designAndDevelopment": "",
+            "designAndDevelopment": "NODE 1 was developed from an initial concept into a physical smart socket prototype, combining custom-designed electronics, PCB fabrication, hardware assembly, and enclosure development. The design focuses on integrating functionality and usability into a compact, modern consumer product.",
             "designAndManufacturing": "",
             "challengesAndSolutions": "",
-            "resultsAndOutcomes": "Achieved Top 5 Finalist globally at SAUVC 2025 in Singapore among international university robotics teams.",
+            "resultsAndOutcomes": "",
             "achievements": "",
             "currentProgress": "",
             "futureDevelopment": "",
-            "problemStatement": "Autonomous underwater tasks demand robust localization, vision-based target alignment, and multi-thruster hydrodynamic control without GPS or human intervention.",
-            "architecture": "Integrated embedded microcontrollers, IMU/pressure telemetry sensors, onboard computer vision processing, and PID depth/heading controllers inside a custom sealed hull."
+            "problemStatement": "",
+            "architecture": ""
+        }
+    },
+    {
+        "id": "project-bottle-mate-v1-0-adaptive-hydration-monitoring-system",
+        "title": "Bottle Mate V1.0 – Adaptive Hydration Monitoring System",
+        "category": "Embedded Systems & Smart Consumer Electronics",
+        "projectType": "Embedded Hardware Product Development",
+        "status": "V1.0 – Completed Prototype",
+        "duration": "",
+        "featured": true,
+        "summary": "A smart water bottle base that monitors actual water consumption and delivers adaptive hydration reminders based on drinking behaviour and environmental conditions.",
+        "image": "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpg",
+        "images": [
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/2.jpg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/3.jpg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/4.jpg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/5.jpg"
+        ],
+        "tags": [
+            "AVR Assembly",
+            "Embedded Systems",
+            "PCB Design",
+            "Low-Power Design",
+            "Product Development"
+        ],
+        "technologies": [
+            "ATmega328P",
+            "AVR Assembly",
+            "HX711",
+            "Embedded Systems",
+            "Signal Processing",
+            "PCB Design",
+            "Fusion 360",
+            "Low-Power Design",
+            "Laser Cutting",
+            "Acrylic Fabrication"
+        ],
+        "projectUrl": "",
+        "githubUrl": "",
+        "demoUrl": "",
+        "documentationUrl": "",
+        "linkedinUrl": "",
+        "fullDetails": {
+            "overview": "Bottle Mate V1.0 is the first iteration of an intelligent hydration monitoring device. Unlike conventional timer-based reminders, it tracks actual water consumption and dynamically adjusts reminder intervals based on drinking habits and ambient temperature.\n\nDesigned as a compact desktop device, Bottle Mate brings together embedded intelligence, energy efficiency, and practical product design.",
+            "technicalApproach": "Built around an ATmega328P microcontroller, the system uses an HX711-based load cell interface to measure water consumption. The entire firmware is developed in AVR Assembly, enabling direct hardware control, efficient sensor processing, and low-power operation.\n\nThe system combines an adaptive reminder algorithm with interrupt-driven execution and deep-sleep power management.",
+            "keyFocusAreas": [],
+            "keyFeatures": [
+                "Real-time water consumption monitoring.",
+                "Adaptive hydration reminders.",
+                "Temperature-aware reminder scheduling.",
+                "Bare-metal firmware written entirely in AVR Assembly.",
+                "Deep-sleep and interrupt-driven operation.",
+                "Noise-filtered sensor processing.",
+                "Integrated LCD interface."
+            ],
+            "myContributions": "",
+            "designAndDevelopment": "",
+            "designAndManufacturing": "The development journey began with hand-drawn sketches, followed by 3D modelling in Fusion 360 and custom electronics design.\n\nA custom-shaped, two-layer PCB was designed and fabricated in-house to maximise the available internal space. The curved enclosure was manufactured using laser-cut and heat-formed acrylic, resulting in a compact and fully integrated physical prototype.",
+            "challengesAndSolutions": "",
+            "resultsAndOutcomes": "",
+            "achievements": "",
+            "currentProgress": "",
+            "futureDevelopment": "",
+            "problemStatement": "",
+            "architecture": ""
         }
     }
 ],

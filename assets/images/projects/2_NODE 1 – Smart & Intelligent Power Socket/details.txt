@@ -1,0 +1,35 @@
+Title: NODE 1 – Smart & Intelligent Power Socket
+Category: IoT & Smart Consumer Electronics
+Project Type: Hardware Product Development
+Team: Nodamic Engineering Team
+Featured: true
+
+Summary:
+A smart, connected power socket that brings remote control, intelligent automation, and power management to everyday electrical appliances.
+
+Overview:
+NODE 1 is designed to make ordinary electrical appliances smarter, safer, and more accessible. It allows users to remotely control their devices, automate daily routines, and stay informed about power interruptions and changing weather conditions.
+
+With its compact, plug-and-play design, NODE 1 brings smart home functionality to everyday appliances without requiring complex installation.
+
+Technical Approach:
+Built around an ESP32-based embedded system, NODE 1 integrates wireless connectivity, intelligent power management, and a web-based control interface within a compact device.
+
+The development process combines custom PCB design, embedded firmware development, web application integration, enclosure design, and hardware prototyping.
+
+Key Features:
+- Remote appliance control from anywhere.
+- Smart scheduling for automated power management.
+- Power cut detection and notifications.
+- Weather-based alerts for environmental awareness.
+- Web-based control and monitoring interface.
+- Compact, plug-and-play product design.
+
+Design & Development:
+NODE 1 was developed from an initial concept into a physical smart socket prototype, combining custom-designed electronics, PCB fabrication, hardware assembly, and enclosure development. The design focuses on integrating functionality and usability into a compact, modern consumer product.
+
+Technologies:
+ESP32, Embedded Systems, IoT Connectivity, PCB Design, Web Application Integration, Hardware Prototyping, Smart Energy Management
+
+Tags:
+ESP32, IoT, PCB Design, Smart Home, Automation
