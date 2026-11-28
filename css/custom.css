@@ -129,15 +129,14 @@ body {
   width: 80px;
 }
 
-/* --- Canvas Mesh Tech Animated Background --- */
+/* --- Full-Site Canvas Mesh Tech Animated Background --- */
 #tech-mesh-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 /* Hero Section Base */
@@ -148,18 +147,6 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-.hero-wrapper::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 100px;
-  background: linear-gradient(to top, var(--bg-main), transparent);
-  pointer-events: none;
-  z-index: 2;
 }
 
 /* Accent bar under Hero Name */

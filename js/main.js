@@ -97,34 +97,42 @@ function initTechMeshCanvas() {
   }
 
   const ctx = canvas.getContext("2d");
-  let width, height;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
   let particles = [];
-  let mouse = { x: null, y: null, radius: 150 };
+  let mouse = { x: null, y: null, radius: 170 };
+  let lastScrollY = window.scrollY;
+  let scrollVelocity = 0;
   let animationFrameId;
-  let isCanvasActive = true;
+  let isCanvasActive = !document.hidden;
 
   function resizeCanvas() {
-    const parent = canvas.parentElement;
-    width = canvas.width = parent.offsetWidth;
-    height = canvas.height = parent.offsetHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     initParticles();
   }
 
   function initParticles() {
     particles = [];
-    // Number of particles responsive to screen area
-    const particleCount = Math.floor((width * height) / 14000);
-    const count = Math.min(Math.max(particleCount, 25), 65);
+    // Balanced density across full viewport
+    const particleCount = Math.floor((width * height) / 17000);
+    const count = Math.min(Math.max(particleCount, 30), 75);
 
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        radius: Math.random() * 1.8 + 1.2,
-        pulseSpeed: Math.random() * 0.02 + 0.01,
-        pulsePhase: Math.random() * Math.PI * 2
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 1.8 + 1.0,
+        pulseSpeed: Math.random() * 0.02 + 0.008,
+        pulsePhase: Math.random() * Math.PI * 2,
+        depth: Math.random() * 0.5 + 0.5
       });
     }
   }
@@ -134,41 +142,47 @@ function initTechMeshCanvas() {
 
     ctx.clearRect(0, 0, width, height);
 
+    // Smoothly decay scroll velocity for gentle parallax drift
+    scrollVelocity *= 0.88;
+
     const isDark = document.documentElement.classList.contains("dark");
-    const nodeColor = isDark ? "rgba(45, 212, 191, 0.7)" : "rgba(13, 148, 136, 0.65)";
-    const lineColor = isDark ? "rgba(45, 212, 191," : "rgba(15, 23, 42,";
-    const maxDistance = 130;
+    const nodeBase = isDark ? "rgba(98, 216, 201," : "rgba(0, 107, 99,";
+    const lineBase = isDark ? "rgba(98, 216, 201," : "rgba(0, 107, 99,";
+    const maxDistance = 145;
 
     // Update & draw particles
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
 
       p.x += p.vx;
-      p.y += p.vy;
+      p.y += p.vy - scrollVelocity * 0.18 * p.depth;
 
-      // Bounce off walls
+      // Wrap vertically when scrolling, bounce horizontally
       if (p.x < 0 || p.x > width) p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
+      if (p.y < -10) p.y = height + 10;
+      else if (p.y > height + 10) p.y = -10;
 
-      // Mouse interactivity
+      // Smooth mouse repulsion/parallax
       if (mouse.x !== null && mouse.y !== null) {
         const dx = mouse.x - p.x;
         const dy = mouse.y - p.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
+        if (dist > 0 && dist < mouse.radius) {
           const force = (mouse.radius - dist) / mouse.radius;
-          p.x -= (dx / dist) * force * 1.5;
-          p.y -= (dy / dist) * force * 1.5;
+          p.x -= (dx / dist) * force * 1.15;
+          p.y -= (dy / dist) * force * 1.15;
         }
       }
 
-      // Draw particle node
+      // Draw particle node with subtle pulse
       p.pulsePhase += p.pulseSpeed;
-      const currentRadius = p.radius + Math.sin(p.pulsePhase) * 0.5;
+      const pulse = Math.sin(p.pulsePhase);
+      const currentRadius = Math.max(p.radius + pulse * 0.45, 0.75);
+      const nodeAlpha = (isDark ? 0.52 : 0.42) + pulse * 0.12;
 
       ctx.beginPath();
-      ctx.arc(p.x, p.y, Math.max(currentRadius, 0.8), 0, Math.PI * 2);
-      ctx.fillStyle = nodeColor;
+      ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
+      ctx.fillStyle = `${nodeBase} ${nodeAlpha})`;
       ctx.fill();
 
       // Connect particle to neighboring nodes
@@ -179,12 +193,12 @@ function initTechMeshCanvas() {
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         if (dist < maxDistance) {
-          const alpha = (1 - dist / maxDistance) * (isDark ? 0.22 : 0.12);
+          const alpha = (1 - dist / maxDistance) * (isDark ? 0.19 : 0.13);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `${lineColor} ${alpha})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `${lineBase} ${alpha})`;
+          ctx.lineWidth = 0.9;
           ctx.stroke();
         }
       }
@@ -195,12 +209,12 @@ function initTechMeshCanvas() {
         const dy = p.y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < mouse.radius) {
-          const alpha = (1 - dist / mouse.radius) * (isDark ? 0.35 : 0.2);
+          const alpha = (1 - dist / mouse.radius) * (isDark ? 0.34 : 0.24);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
-          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = `${lineBase} ${alpha})`;
+          ctx.lineWidth = 1.15;
           ctx.stroke();
         }
       }
@@ -209,43 +223,43 @@ function initTechMeshCanvas() {
     animationFrameId = requestAnimationFrame(renderMesh);
   }
 
-  // Mouse move listener on hero section
-  const heroSection = document.getElementById("hero");
-  if (heroSection) {
-    heroSection.addEventListener("mousemove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    });
+  // Global mouse interactivity across all sections
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  }, { passive: true });
 
-    heroSection.addEventListener("mouseleave", () => {
-      mouse.x = null;
-      mouse.y = null;
-    });
-  }
+  document.addEventListener("mouseleave", () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
 
-  // Throttle animation when hero is scrolled out of viewport
-  const heroObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        isCanvasActive = true;
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = requestAnimationFrame(renderMesh);
-      } else {
-        isCanvasActive = false;
-        cancelAnimationFrame(animationFrameId);
-      }
-    });
-  }, { threshold: 0.05 });
+  window.addEventListener("scroll", () => {
+    const curY = window.scrollY;
+    scrollVelocity = Math.max(Math.min(curY - lastScrollY, 35), -35);
+    lastScrollY = curY;
+  }, { passive: true });
 
-  if (heroSection) heroObserver.observe(heroSection);
+  // Pause animation only when browser tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      isCanvasActive = false;
+      cancelAnimationFrame(animationFrameId);
+    } else {
+      isCanvasActive = true;
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = requestAnimationFrame(renderMesh);
+    }
+  });
 
   window.addEventListener("resize", () => {
     resizeCanvas();
   });
 
   resizeCanvas();
-  animationFrameId = requestAnimationFrame(renderMesh);
+  if (isCanvasActive) {
+    animationFrameId = requestAnimationFrame(renderMesh);
+  }
 }
 
 /* ==============================================================================
