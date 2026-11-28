@@ -35,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 5. Initialize UI Behaviors & Observers
   initNavbarAndScrollSpy();
   initScrollReveal();
+  initSignalLines();
   initModalListeners();
   initContactForm();
 });
@@ -492,9 +493,19 @@ function renderProjects(projects) {
         .map((tag) => `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(tag)}</span>`)
         .join("");
 
+      const hasSignalLine = /emg|semg|biomedical|electronics|signal|socket|sensor/i.test(`${project.title} ${project.category}`);
+      const signalLineHtml = hasSignalLine
+        ? `<svg class="signal-line-svg" viewBox="0 0 220 14" aria-hidden="true">
+             <path class="signal-line-path" d="M0 9 L66 9 L72 9 L76 4 L81 12 L86 2 L91 11 L95 7 L99 9 L220 9" />
+           </svg>`
+        : "";
+
       return `
-        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer" data-project-id="${project.id}"
-                 onclick="if(!event.target.closest('a,button')) openProjectModal('${project.id}')">
+        <article class="project-card-interactive overflow-hidden flex flex-col group cursor-pointer" data-project-id="${project.id}"
+                 tabindex="0"
+                 aria-label="View project details: ${escapeHtml(project.title)}"
+                 onclick="if(!event.target.closest('a,button')) openProjectModal('${project.id}')"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){if(!event.target.closest('a,button')){event.preventDefault(); openProjectModal('${project.id}');}}">
           <!-- Project Preview Image Container (object-contain + ambient blur fill) -->
           <div class="relative w-full aspect-video overflow-hidden border-b border-[var(--border-color)] bg-slate-950 flex items-center justify-center">
             <img src="${project.image}" alt="" aria-hidden="true"
@@ -512,7 +523,8 @@ function renderProjects(projects) {
               <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
                 ${escapeHtml(project.title)}
               </h3>
-              <p class="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed line-clamp-3">
+              ${signalLineHtml}
+              <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-3">
                 ${escapeHtml(project.summary)}
               </p>
             </div>
@@ -728,29 +740,29 @@ function renderExperience(experience) {
         .join("");
 
       return `
-        <div class="card-glass p-6 sm:p-7 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-color)] pb-3">
-            <div>
+        <div class="card-static p-6 sm:p-7 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border-color)] pb-4">
+            <div class="space-y-1">
               <span class="inline-block px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)] mb-1">
                 ${escapeHtml(exp.type)}
               </span>
-              <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)]">
+              <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)] leading-snug">
                 ${escapeHtml(exp.role)}
               </h3>
-              <p class="text-sm font-medium text-[var(--accent-primary)]">
-                ${escapeHtml(exp.organization)} &bull; <span class="text-[var(--text-muted)] font-normal">${escapeHtml(exp.location)}</span>
+              <p class="text-sm font-semibold text-[var(--accent-primary)]">
+                ${escapeHtml(exp.organization)} <span class="text-[var(--text-muted)] font-normal">&bull; ${escapeHtml(exp.location)}</span>
               </p>
             </div>
-            <span class="text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded bg-[var(--bg-elevated)] border border-[var(--border-color)] w-fit self-start sm:self-center">
+            <span class="text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded bg-[var(--bg-elevated)] border border-[var(--border-color)] w-fit shrink-0">
               ${escapeHtml(exp.period)}
             </span>
           </div>
 
-          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          <p class="text-sm sm:text-[15px] font-normal text-[var(--text-secondary)] max-w-[70ch] leading-relaxed">
             ${escapeHtml(exp.description)}
           </p>
 
-          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm font-normal text-[var(--text-secondary)] max-w-[70ch] leading-relaxed">
             ${exp.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
           </ul>
 
@@ -2029,6 +2041,30 @@ function initScrollReveal() {
   );
 
   elements.forEach((el) => revealObserver.observe(el));
+}
+
+function initSignalLines() {
+  const paths = document.querySelectorAll(".signal-line-path");
+  if (!paths.length) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    paths.forEach((p) => p.classList.add("is-drawn"));
+    return;
+  }
+
+  const signalObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-drawn");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  paths.forEach((p) => signalObserver.observe(p));
 }
 
 /* ==============================================================================
