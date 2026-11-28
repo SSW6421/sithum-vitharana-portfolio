@@ -18,6 +18,44 @@ if (!fs.existsSync(projectsDir)) {
 
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.svg', '.JPG', '.JPEG', '.PNG', '.WEBP']);
 
+const SINGLE_LINE_KEYS = {
+  title: 'title',
+  category: 'category',
+  projecttype: 'projectType',
+  status: 'status',
+  duration: 'duration',
+  featured: 'featured',
+  projecturl: 'projectUrl',
+  githuburl: 'githubUrl',
+  github: 'githubUrl',
+  demourl: 'demoUrl',
+  demo: 'demoUrl',
+  documentationurl: 'documentationUrl',
+  docsurl: 'documentationUrl',
+  linkedinurl: 'linkedinUrl',
+  linkedin: 'linkedinUrl'
+};
+
+const SECTION_HEADERS = [
+  { regex: /^Summary:\s*$/i, key: 'summary', type: 'text' },
+  { regex: /^Overview:\s*$/i, key: 'overview', type: 'text' },
+  { regex: /^Technical\s*Approach:\s*$/i, key: 'technicalApproach', type: 'text' },
+  { regex: /^Key\s*Focus\s*Areas:\s*$/i, key: 'keyFocusAreas', type: 'list' },
+  { regex: /^(Key\s*Features|Features|Specifications):\s*$/i, key: 'keyFeatures', type: 'list' },
+  { regex: /^My\s*Contributions?:\s*$/i, key: 'myContributions', type: 'text' },
+  { regex: /^Design\s*(?:&|and)\s*Development:\s*$/i, key: 'designAndDevelopment', type: 'text' },
+  { regex: /^Design\s*(?:&|and)\s*Manufacturing:\s*$/i, key: 'designAndManufacturing', type: 'text' },
+  { regex: /^Challenges?\s*(?:&|and)\s*Solutions?:\s*$/i, key: 'challengesAndSolutions', type: 'text' },
+  { regex: /^(Results?\s*(?:&|and)\s*Outcomes?|Outcomes?|Results?|Validation):\s*$/i, key: 'resultsAndOutcomes', type: 'text' },
+  { regex: /^Achievements?:\s*$/i, key: 'achievements', type: 'text' },
+  { regex: /^Current\s*Progress:\s*$/i, key: 'currentProgress', type: 'text' },
+  { regex: /^Future\s*Development:\s*$/i, key: 'futureDevelopment', type: 'text' },
+  { regex: /^Problem\s*Statement:\s*$/i, key: 'problemStatement', type: 'text' },
+  { regex: /^Architecture:\s*$/i, key: 'architecture', type: 'text' },
+  { regex: /^Technologies:\s*$/i, key: 'technologies', type: 'csv' },
+  { regex: /^Tags:\s*$/i, key: 'tags', type: 'csv' }
+];
+
 function parseTextFile(filePath) {
   const text = fs.readFileSync(filePath, 'utf8');
   const lines = text.split(/\r?\n/);
@@ -27,120 +65,125 @@ function parseTextFile(filePath) {
     category: '',
     projectType: '',
     status: '',
+    duration: '',
     featured: false,
     summary: '',
     overview: '',
     technicalApproach: '',
     keyFocusAreas: [],
+    keyFeatures: [],
+    myContributions: '',
+    designAndDevelopment: '',
+    designAndManufacturing: '',
+    challengesAndSolutions: '',
+    resultsAndOutcomes: '',
+    achievements: '',
+    currentProgress: '',
+    futureDevelopment: '',
+    problemStatement: '',
+    architecture: '',
     technologies: [],
     tags: [],
     projectUrl: '',
-    demoUrl: '',
     githubUrl: '',
-    problemStatement: '',
-    architecture: '',
-    keyFeatures: [],
-    outcomes: ''
+    demoUrl: '',
+    documentationUrl: '',
+    linkedinUrl: ''
   };
 
   let currentSection = null;
-  const sectionBuffers = {
-    summary: [],
-    overview: [],
-    technicalApproach: [],
-    technologies: [],
-    tags: [],
-    problemStatement: [],
-    architecture: [],
-    outcomes: []
-  };
+  let currentType = null;
+  const buffers = {};
 
-  for (let rawLine of lines) {
-    const line = rawLine.trim();
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (trimmed.startsWith('#')) continue;
 
-    // Ignore comment lines
-    if (line.startsWith('#')) continue;
+    // Check inline "Key: value" metadata
+    const inlineMatch = trimmed.match(/^([A-Za-z0-9 &/]+?):\s*(.+)$/);
+    if (inlineMatch) {
+      const normKey = inlineMatch[1].toLowerCase().replace(/\s+/g, '');
+      const val = inlineMatch[2].trim();
 
-    // Detect single-line metadata (also handles inline Tags: ... or Technologies: ...)
-    const metaMatch = line.match(/^(Title|Category|Project\s*Type|Status|Featured|Project\s*URL|Demo\s*URL|GitHub\s*URL|Demo|GitHub|Tags|Technologies):\s*(.+)$/i);
-    if (metaMatch) {
-      const key = metaMatch[1].toLowerCase().replace(/\s+/g, '');
-      const val = metaMatch[2].trim();
-
-      if (key === 'title') data.title = val;
-      else if (key === 'category') data.category = val;
-      else if (key === 'projecttype') data.projectType = val;
-      else if (key === 'status') data.status = val;
-      else if (key === 'featured') data.featured = val.toLowerCase() === 'true';
-      else if (key === 'projecturl') data.projectUrl = val;
-      else if (key === 'demourl' || key === 'demo') data.demoUrl = val;
-      else if (key === 'githuburl' || key === 'github') data.githubUrl = val;
-      else if (key === 'tags') {
-        data.tags = val.split(',').map(t => t.trim()).filter(Boolean);
-      } else if (key === 'technologies') {
-        data.technologies = val.split(',').map(t => t.trim()).filter(Boolean);
+      if (SINGLE_LINE_KEYS[normKey]) {
+        const target = SINGLE_LINE_KEYS[normKey];
+        data[target] = target === 'featured' ? val.toLowerCase() === 'true' : val;
+        currentSection = null;
+        currentType = null;
+        continue;
       }
+      if (normKey === 'tags') {
+        data.tags = val.split(',').map(t => t.trim()).filter(Boolean);
+        currentSection = null;
+        currentType = null;
+        continue;
+      }
+      if (normKey === 'technologies') {
+        data.technologies = val.split(',').map(t => t.trim()).filter(Boolean);
+        currentSection = null;
+        currentType = null;
+        continue;
+      }
+      // Support inline single-line section values too (e.g. "Summary: Short text...")
+      const headerMatch = SECTION_HEADERS.find(h => h.regex.test(`${inlineMatch[1]}:`));
+      if (headerMatch) {
+        currentSection = headerMatch.key;
+        currentType = headerMatch.type;
+        buffers[currentSection] = [val];
+        continue;
+      }
+    }
 
-      currentSection = null;
+    // Check empty single-line key like "Demo URL:"
+    const emptyKeyMatch = trimmed.match(/^([A-Za-z0-9 &/]+?):\s*$/);
+    if (emptyKeyMatch) {
+      const normKey = emptyKeyMatch[1].toLowerCase().replace(/\s+/g, '');
+      if (SINGLE_LINE_KEYS[normKey]) {
+        currentSection = null;
+        currentType = null;
+        continue;
+      }
+    }
+
+    // Check section header "Section Name:"
+    const sectionHeader = SECTION_HEADERS.find(h => h.regex.test(trimmed));
+    if (sectionHeader) {
+      currentSection = sectionHeader.key;
+      currentType = sectionHeader.type;
+      if (!buffers[currentSection]) buffers[currentSection] = [];
       continue;
     }
 
-    // Detect section headers
-    if (/^Summary:\s*$/i.test(line)) { currentSection = 'summary'; continue; }
-    if (/^Overview:\s*$/i.test(line)) { currentSection = 'overview'; continue; }
-    if (/^Technical\s*Approach:\s*$/i.test(line)) { currentSection = 'technicalApproach'; continue; }
-    if (/^Key\s*Focus\s*Areas:\s*$/i.test(line)) { currentSection = 'keyFocusAreas'; continue; }
-    if (/^Technologies:\s*$/i.test(line)) { currentSection = 'technologies'; continue; }
-    if (/^Tags:\s*$/i.test(line)) { currentSection = 'tags'; continue; }
-    if (/^Problem\s*Statement:\s*$/i.test(line)) { currentSection = 'problemStatement'; continue; }
-    if (/^Architecture:\s*$/i.test(line)) { currentSection = 'architecture'; continue; }
-    if (/^(Key\s*Features|Features|Specifications):\s*$/i.test(line)) { currentSection = 'keyFeatures'; continue; }
-    if (/^(Outcomes|Results|Validation):\s*$/i.test(line)) { currentSection = 'outcomes'; continue; }
-    // Handle empty URL lines like "Demo URL:"
-    if (/^(Project\s*URL|Demo\s*URL|GitHub\s*URL):\s*$/i.test(line)) { currentSection = null; continue; }
+    if (!currentSection) continue;
 
-    // Collect into current section
-    if (sectionBuffers[currentSection] !== undefined) {
-      if (rawLine.trim().length > 0 || sectionBuffers[currentSection].length > 0) {
-        sectionBuffers[currentSection].push(rawLine.trim());
+    if (currentType === 'list') {
+      if (trimmed.startsWith('-') || trimmed.startsWith('*')) {
+        const item = trimmed.replace(/^[-*]\s*/, '').trim();
+        if (item) data[currentSection].push(item);
+      } else if (trimmed.length > 0) {
+        data[currentSection].push(trimmed);
       }
-    } else if (currentSection === 'keyFocusAreas') {
-      if (line.startsWith('-') || line.startsWith('*')) {
-        const item = line.replace(/^[-*]\s*/, '').trim();
-        if (item) data.keyFocusAreas.push(item);
-      } else if (line.length > 0) {
-        data.keyFocusAreas.push(line);
+    } else if (currentType === 'csv') {
+      if (trimmed.length > 0) {
+        buffers[currentSection].push(trimmed);
       }
-    } else if (currentSection === 'keyFeatures') {
-      if (line.startsWith('-') || line.startsWith('*')) {
-        const item = line.replace(/^[-*]\s*/, '').trim();
-        if (item) data.keyFeatures.push(item);
-      } else if (line.length > 0) {
-        data.keyFeatures.push(line);
+    } else {
+      if (trimmed.length > 0 || buffers[currentSection].length > 0) {
+        buffers[currentSection].push(trimmed);
       }
     }
   }
 
-  data.summary = sectionBuffers.summary.join('\n').trim();
-  data.overview = sectionBuffers.overview.join('\n').trim();
-  data.technicalApproach = sectionBuffers.technicalApproach.join('\n').trim();
-  data.problemStatement = sectionBuffers.problemStatement.join('\n').trim();
-  data.architecture = sectionBuffers.architecture.join('\n').trim();
-  data.outcomes = sectionBuffers.outcomes.join('\n').trim();
-
-  if (sectionBuffers.technologies.length > 0) {
-    data.technologies = sectionBuffers.technologies
-      .join(', ')
-      .split(',')
-      .map(t => t.trim())
-      .filter(Boolean);
-  }
-  if (sectionBuffers.tags.length > 0) {
-    data.tags = sectionBuffers.tags
-      .join(', ')
-      .split(',')
-      .map(t => t.trim())
-      .filter(Boolean);
+  for (const h of SECTION_HEADERS) {
+    if (h.type === 'text' && buffers[h.key]) {
+      data[h.key] = buffers[h.key].join('\n').trim();
+    } else if (h.type === 'csv' && buffers[h.key] && buffers[h.key].length > 0) {
+      data[h.key] = buffers[h.key]
+        .join(', ')
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean);
+    }
   }
 
   return data;
@@ -148,10 +191,10 @@ function parseTextFile(filePath) {
 
 function sync() {
   const entries = fs.readdirSync(projectsDir, { withFileTypes: true });
-  // Ignore archive folders and the master Template_Folder
-  const folders = entries.filter(e => e.isDirectory() && !e.name.startsWith('_') && !e.name.toLowerCase().includes('template'));
+  const folders = entries.filter(
+    e => e.isDirectory() && !e.name.startsWith('_') && !e.name.toLowerCase().includes('template')
+  );
 
-  // Sort folders: folders starting with numbers (e.g. "1_...", "2_...") sorted numerically
   folders.sort((a, b) => {
     const numA = parseInt(a.name.match(/^(\d+)/)?.[1] || '9999', 10);
     const numB = parseInt(b.name.match(/^(\d+)/)?.[1] || '9999', 10);
@@ -165,14 +208,12 @@ function sync() {
     const folderPath = path.join(projectsDir, folder.name);
     const files = fs.readdirSync(folderPath);
 
-    // Look for text file
     const txtName = files.find(f => /^(details|project|content|info)\.txt$/i.test(f)) || files.find(f => f.endsWith('.txt'));
     let projectInfo = {};
     if (txtName) {
       projectInfo = parseTextFile(path.join(folderPath, txtName));
     }
 
-    // Collect and sort all images numerically (1.jpeg, 2.jpeg, ...)
     const images = files.filter(f => imageExtensions.has(path.extname(f)));
     images.sort((a, b) => {
       const numA = parseInt(a.match(/^(\d+)/)?.[1] || '9999', 10);
@@ -195,9 +236,10 @@ function sync() {
     parsedProjects.push({
       id: cleanId,
       title: title,
-      category: projectInfo.category || 'Engineering Project',
+      category: projectInfo.category || '',
       projectType: projectInfo.projectType || '',
       status: projectInfo.status || '',
+      duration: projectInfo.duration || '',
       featured: typeof projectInfo.featured === 'boolean' ? projectInfo.featured : true,
       summary: projectInfo.summary || '',
       image: coverFile,
@@ -205,16 +247,25 @@ function sync() {
       tags: tags,
       technologies: projectInfo.technologies || [],
       projectUrl: projectInfo.projectUrl || '',
-      demoUrl: projectInfo.demoUrl || projectInfo.projectUrl || '',
       githubUrl: projectInfo.githubUrl || '',
+      demoUrl: projectInfo.demoUrl || '',
+      documentationUrl: projectInfo.documentationUrl || '',
+      linkedinUrl: projectInfo.linkedinUrl || '',
       fullDetails: {
         overview: projectInfo.overview || '',
         technicalApproach: projectInfo.technicalApproach || '',
         keyFocusAreas: projectInfo.keyFocusAreas || [],
-        problemStatement: projectInfo.problemStatement || '',
-        architecture: projectInfo.architecture || '',
         keyFeatures: projectInfo.keyFeatures || [],
-        outcomes: projectInfo.outcomes || ''
+        myContributions: projectInfo.myContributions || '',
+        designAndDevelopment: projectInfo.designAndDevelopment || '',
+        designAndManufacturing: projectInfo.designAndManufacturing || '',
+        challengesAndSolutions: projectInfo.challengesAndSolutions || '',
+        resultsAndOutcomes: projectInfo.resultsAndOutcomes || '',
+        achievements: projectInfo.achievements || '',
+        currentProgress: projectInfo.currentProgress || '',
+        futureDevelopment: projectInfo.futureDevelopment || '',
+        problemStatement: projectInfo.problemStatement || '',
+        architecture: projectInfo.architecture || ''
       }
     });
   }
@@ -223,18 +274,17 @@ function sync() {
   return parsedProjects;
 }
 
-// Export for usage or execute directly
 if (require.main === module) {
   const projects = sync();
-  
+
   if (process.argv.includes('--write') && projects.length > 0) {
     let dataContent = fs.readFileSync(dataJsPath, 'utf8');
     const startPattern = 'projects: [';
     const endPattern = '\n  // ----------------------------------------------------------------------------\n  // 4. EVENTS & ENGAGEMENTS';
-    
+
     const startIdx = dataContent.indexOf(startPattern);
     const endIdx = dataContent.indexOf(endPattern);
-    
+
     if (startIdx !== -1 && endIdx !== -1) {
       const newBlock = `projects: ${JSON.stringify(projects, null, 4)},\n`;
       dataContent = dataContent.substring(0, startIdx) + newBlock + dataContent.substring(endIdx);

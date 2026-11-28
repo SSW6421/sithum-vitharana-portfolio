@@ -1,33 +1,37 @@
 # ==============================================================================
 # PROJECT DETAILS TEMPLATE (Save as details.txt inside each project folder)
 # ==============================================================================
-# Photos inside folder:
-#   1.jpeg (or .jpg / .png) <-- Card cover photo & Figure 1
-#   2.jpeg, 3.jpeg, ...     <-- Additional figures shown in View Details
+# Only Title is mandatory. All other fields and sections are optional!
+# Photos inside folder: 1.jpeg (default), 2.jpeg, 3.jpeg, ...
 # ==============================================================================
 
 Title: Your Project Title Here
 Category: Biomedical Engineering & Robotics
 Project Type: Final Year Research Project
 Status: Ongoing – Phase 1
+Duration: Jan 2025 – Present
 Featured: true
 
 Summary:
-Short 1-2 sentence summary displayed on the project card.
+Short 1-2 sentence summary displayed on the project card and popup header.
 
 Overview:
-First paragraph introducing the project and its main objective.
+First paragraph introducing the project, its purpose, and context for both technical and non-technical visitors.
 
-Second paragraph explaining what the project explores and achieves.
+Second paragraph explaining what the project explores and aims to achieve.
 
 Technical Approach:
-Describe the hardware, circuit design, signal processing, software, or embedded control pipeline used in this project.
+Describe how the project works — hardware, circuits, signal processing, software, algorithms, and system architecture.
 
 Key Focus Areas:
-- Key focus area 1
-- Key focus area 2
-- Key focus area 3
-- Key focus area 4
+- Focus area 1
+- Focus area 2
+- Focus area 3
+- Focus area 4
+
+# Optional sections: Key Features, My Contributions, Design & Development,
+# Design & Manufacturing, Challenges & Solutions, Results & Outcomes,
+# Achievements, Current Progress, Future Development
 
 Technologies:
 Technology 1, Technology 2, Technology 3, Technology 4
@@ -36,3 +40,7 @@ Tags:
 Tag 1, Tag 2, Tag 3, Tag 4
 
 Project URL: https://sites.google.com/view/sithumvitharana-fyp/
+# GitHub URL: https://github.com/your-username/repo
+# Demo URL: https://youtube.com/...
+# Documentation URL: https://...
+# LinkedIn URL: https://www.linkedin.com/posts/...

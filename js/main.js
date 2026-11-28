@@ -493,7 +493,8 @@ function renderProjects(projects) {
         .join("");
 
       return `
-        <article class="card-glass overflow-hidden flex flex-col group" data-project-id="${project.id}">
+        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer" data-project-id="${project.id}"
+                 onclick="if(!event.target.closest('a,button')) openProjectModal('${project.id}')">
           <!-- Project Preview Image Container -->
           <div class="relative w-full aspect-video overflow-hidden border-b border-[var(--border-color)] bg-slate-900">
             <img src="${project.image}" alt="${escapeHtml(project.title)}" 
@@ -1068,216 +1069,401 @@ function renderFooter(personal) {
    ============================================================================== */
 let lastActiveElement = null;
 
+let currentProjectModalId = null;
+let currentProjectGalleryIndex = 0;
+let currentProjectGalleryImages = [];
+let projectModalCloseTimer = null;
+
+function formatProjectRichText(text) {
+  if (!text) return "";
+  return text
+    .split(/\n\s*\n/)
+    .map((block) => {
+      const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const isBulletBlock = lines.length > 0 && lines.every((l) => /^[-*•]\s+/.test(l));
+      if (isBulletBlock) {
+        const items = lines
+          .map((l) => l.replace(/^[-*•]\s+/, "").trim())
+          .map((item) => `<li class="flex items-start gap-2.5"><span class="text-[var(--accent-primary)] font-bold mt-0.5">&bull;</span><span>${escapeHtml(item)}</span></li>`)
+          .join("");
+        return `<ul class="space-y-2 text-sm sm:text-base leading-relaxed">${items}</ul>`;
+      }
+      return `<p class="leading-[1.75]">${escapeHtml(lines.join(" "))}</p>`;
+    })
+    .join("");
+}
+
+function setProjectGalleryIndex(index) {
+  if (!currentProjectGalleryImages.length) return;
+  const total = currentProjectGalleryImages.length;
+  currentProjectGalleryIndex = ((index % total) + total) % total;
+
+  const mainImg = document.getElementById("project-gallery-main-img");
+  const counter = document.getElementById("project-gallery-counter");
+  if (mainImg) {
+    mainImg.style.opacity = "0.4";
+    mainImg.src = currentProjectGalleryImages[currentProjectGalleryIndex];
+    mainImg.alt = `${document.getElementById("project-modal-title")?.textContent || "Project"} — Image ${currentProjectGalleryIndex + 1}`;
+    requestAnimationFrame(() => {
+      mainImg.style.opacity = "1";
+    });
+  }
+  if (counter) {
+    const curStr = String(currentProjectGalleryIndex + 1).padStart(2, "0");
+    const totStr = String(total).padStart(2, "0");
+    counter.textContent = `${curStr} / ${totStr}`;
+  }
+
+  document.querySelectorAll("[data-project-thumb-idx]").forEach((btn) => {
+    const idx = parseInt(btn.getAttribute("data-project-thumb-idx"), 10);
+    if (idx === currentProjectGalleryIndex) {
+      btn.classList.add("border-[var(--accent-primary)]", "ring-2", "ring-[var(--accent-primary)]/40", "opacity-100");
+      btn.classList.remove("border-[var(--border-color)]", "opacity-65");
+      btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    } else {
+      btn.classList.remove("border-[var(--accent-primary)]", "ring-2", "ring-[var(--accent-primary)]/40", "opacity-100");
+      btn.classList.add("border-[var(--border-color)]", "opacity-65");
+    }
+  });
+}
+
+function navigateProjectGallery(direction) {
+  setProjectGalleryIndex(currentProjectGalleryIndex + direction);
+}
+
+function bindProjectGallerySwipe() {
+  const stage = document.getElementById("project-gallery-stage");
+  if (!stage || currentProjectGalleryImages.length <= 1) return;
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  stage.addEventListener("touchstart", (e) => {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", (e) => {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      navigateProjectGallery(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+}
+
 function openProjectModal(projectId) {
   const project = portfolioData.projects.find((p) => p.id === projectId);
   if (!project) return;
 
+  if (projectModalCloseTimer) {
+    clearTimeout(projectModalCloseTimer);
+    projectModalCloseTimer = null;
+  }
+
   lastActiveElement = document.activeElement;
+  currentProjectModalId = project.id;
 
   const modal = document.getElementById("project-modal");
   const modalBody = document.getElementById("project-modal-body");
   if (!modal || !modalBody) return;
 
   const fullDetails = project.fullDetails || {};
-  const formatParagraphs = (text) =>
-    text
-      .split(/\n\s*\n/)
-      .map((para) => `<p class="leading-relaxed">${escapeHtml(para.trim())}</p>`)
-      .join("");
 
-  const keyFocusList = (fullDetails.keyFocusAreas || [])
-    .map((item) => `<li class="flex items-start gap-2"><span class="text-[var(--accent-primary)] font-bold">&bull;</span><span>${escapeHtml(item)}</span></li>`)
-    .join("");
+  // 1. Gallery setup (hidden completely if no images are available)
+  const rawImages = Array.isArray(project.images) ? project.images.filter(Boolean) : [];
+  currentProjectGalleryImages = rawImages.length > 0
+    ? rawImages
+    : (project.image && !project.image.endsWith("project-robotics.svg") && !project.image.endsWith("project-iot.svg") && !project.image.endsWith("project-inverter.svg") ? [project.image] : []);
+  currentProjectGalleryIndex = 0;
 
-  const keyFeaturesList = (fullDetails.keyFeatures || [])
-    .map((feat) => `<li class="flex items-start gap-2"><span class="text-[var(--accent-primary)] font-bold">&bull;</span><span>${escapeHtml(feat)}</span></li>`)
-    .join("");
+  let galleryHtml = "";
+  if (currentProjectGalleryImages.length > 0) {
+    const hasMultiple = currentProjectGalleryImages.length > 1;
+    const totStr = String(currentProjectGalleryImages.length).padStart(2, "0");
 
-  const techList = Array.isArray(project.technologies) && project.technologies.length > 0
-    ? project.technologies
-    : (project.tags || []);
-
-  const allTechChips = techList
-    .map((tech) => `<span class="skill-chip">${escapeHtml(tech)}</span>`)
-    .join("");
-
-  const allTagChips = (Array.isArray(project.technologies) && project.technologies.length > 0 && Array.isArray(project.tags) && project.tags.length > 0)
-    ? project.tags.map((tag) => `<span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(tag)}</span>`).join("")
-    : "";
-
-  const projectImages = Array.isArray(project.images) && project.images.length > 0
-    ? project.images
-    : [project.image].filter(Boolean);
-
-  const galleryThumbsHtml = projectImages.length > 1
-    ? `
-      <div class="mb-5">
-        <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] mb-2">
-          <span class="uppercase tracking-wider text-[var(--accent-primary)]">Project Figures &amp; Photos (${projectImages.length})</span>
-          <span class="text-[11px]">Click any figure to enlarge</span>
+    const thumbsHtml = hasMultiple
+      ? `
+        <div class="project-thumbs-strip flex items-center gap-2.5 overflow-x-auto py-1 mt-3">
+          ${currentProjectGalleryImages.map((src, idx) => `
+            <button type="button"
+                    data-project-thumb-idx="${idx}"
+                    onclick="setProjectGalleryIndex(${idx})"
+                    aria-label="View image ${idx + 1} of ${currentProjectGalleryImages.length}"
+                    class="shrink-0 w-20 sm:w-24 aspect-[16/10] rounded-lg overflow-hidden bg-slate-900 border transition-all duration-200 hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${idx === 0 ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40 opacity-100' : 'border-[var(--border-color)] opacity-65'}">
+              <img src="${src}" alt="${escapeHtml(project.title)} thumbnail ${idx + 1}" loading="lazy" class="w-full h-full object-cover" />
+            </button>
+          `).join("")}
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          ${projectImages.map((imgSrc, idx) => `
-            <div class="relative group/fig cursor-pointer overflow-hidden rounded-lg border border-[var(--border-color)] aspect-[16/10] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-400"
-                 tabindex="0"
-                 role="button"
-                 aria-label="Enlarge figure ${idx + 1}: ${escapeHtml(project.title)}"
-                 onclick="openProjectLightbox('${project.id}', ${idx})"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openProjectLightbox('${project.id}', ${idx});}">
-              <img src="${imgSrc}" alt="${escapeHtml(project.title)} Figure ${idx + 1}" loading="lazy"
-                   class="w-full h-full object-cover group-hover/fig:scale-105 transition-transform duration-300" />
-              <div class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-mono text-white/90">
-                Fig ${idx + 1}
-              </div>
+      `
+      : "";
+
+    galleryHtml = `
+      <div class="my-6 sm:my-7">
+        <div id="project-gallery-stage" class="relative w-full rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-950/90 flex items-center justify-center min-h-[220px] max-h-[480px] group/stage">
+          <img id="project-gallery-main-img"
+               src="${currentProjectGalleryImages[0]}"
+               alt="${escapeHtml(project.title)} — Image 1"
+               onclick="openProjectLightbox('${project.id}', currentProjectGalleryIndex)"
+               class="project-gallery-img w-full max-h-[480px] object-contain cursor-zoom-in select-none" />
+
+          <!-- Fullscreen button -->
+          <button type="button"
+                  onclick="openProjectLightbox('${project.id}', currentProjectGalleryIndex)"
+                  aria-label="View image fullscreen"
+                  title="Fullscreen view"
+                  class="absolute top-3 right-3 z-10 p-2 rounded-lg bg-black/60 backdrop-blur-md text-white/90 hover:text-teal-300 border border-white/10 hover:border-teal-400/50 transition-all opacity-80 group-hover/stage:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          </button>
+
+          ${hasMultiple ? `
+            <!-- Image counter -->
+            <div id="project-gallery-counter" class="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-xs font-mono text-white/95">
+              01 / ${totStr}
+            </div>
+
+            <!-- Prev Arrow -->
+            <button type="button"
+                    onclick="navigateProjectGallery(-1)"
+                    aria-label="Previous project image"
+                    class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full bg-black/60 backdrop-blur-md text-white hover:text-teal-300 border border-white/10 hover:border-teal-400/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+
+            <!-- Next Arrow -->
+            <button type="button"
+                    onclick="navigateProjectGallery(1)"
+                    aria-label="Next project image"
+                    class="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full bg-black/60 backdrop-blur-md text-white hover:text-teal-300 border border-white/10 hover:border-teal-400/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          ` : ''}
+        </div>
+        ${thumbsHtml}
+      </div>
+    `;
+  }
+
+  // 2. Key Features / Focus Areas (2-col on desktop, 1-col on mobile)
+  const focusItems = [
+    ...(Array.isArray(fullDetails.keyFocusAreas) ? fullDetails.keyFocusAreas : []),
+    ...(Array.isArray(fullDetails.keyFeatures) ? fullDetails.keyFeatures : [])
+  ].filter(Boolean);
+
+  const keyFocusTitle = (fullDetails.keyFocusAreas && fullDetails.keyFocusAreas.length > 0 && (!fullDetails.keyFeatures || fullDetails.keyFeatures.length === 0))
+    ? "Key Focus Areas"
+    : "Key Features &amp; Focus Areas";
+
+  const keyFocusHtml = focusItems.length > 0
+    ? `
+      <section class="space-y-3">
+        <h3 class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">${keyFocusTitle}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          ${focusItems.map((item) => `
+            <div class="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-[var(--bg-elevated)]/70 border border-[var(--border-color)]">
+              <svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span class="text-xs sm:text-sm text-[var(--text-secondary)] leading-snug">${escapeHtml(item)}</span>
             </div>
           `).join("")}
         </div>
+      </section>
+    `
+    : "";
+
+  // 3. Overview & Technical Approach + Optional Sections
+  const overviewText = fullDetails.overview || "";
+  const technicalText = fullDetails.technicalApproach || fullDetails.architecture || "";
+
+  const optionalSections = [
+    { title: "Problem Statement", text: fullDetails.problemStatement },
+    { title: "My Contributions", text: fullDetails.myContributions },
+    { title: "Design &amp; Development", text: fullDetails.designAndDevelopment },
+    { title: "Design &amp; Manufacturing", text: fullDetails.designAndManufacturing },
+    { title: "Challenges &amp; Solutions", text: fullDetails.challengesAndSolutions },
+    { title: "Results &amp; Outcomes", text: fullDetails.resultsAndOutcomes || fullDetails.outcomes },
+    { title: "Achievements", text: fullDetails.achievements },
+    { title: "Current Progress", text: fullDetails.currentProgress },
+    { title: "Future Development", text: fullDetails.futureDevelopment }
+  ]
+    .filter((s) => s.text && s.text.trim().length > 0)
+    .map((s) => `
+      <section class="space-y-2 pt-2 border-t border-[var(--border-color)]/60">
+        <h3 class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">${s.title}</h3>
+        <div class="max-w-3xl space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
+          ${formatProjectRichText(s.text)}
+        </div>
+      </section>
+    `)
+    .join("");
+
+  // 4. Technologies & Tools badges
+  const techList = Array.isArray(project.technologies) && project.technologies.length > 0
+    ? project.technologies
+    : (Array.isArray(project.tags) ? project.tags : []);
+
+  const techHtml = techList.length > 0
+    ? `
+      <section class="space-y-3 pt-4 border-t border-[var(--border-color)]">
+        <h3 class="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] font-semibold">Technologies &amp; Tools</h3>
+        <div class="flex flex-wrap gap-2">
+          ${techList.map((tech) => `
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">
+              ${escapeHtml(tech)}
+            </span>
+          `).join("")}
+        </div>
+      </section>
+    `
+    : "";
+
+  // 5. Optional Project Links (only valid URLs)
+  const isValidUrl = (url) => typeof url === "string" && /^https?:\/\/.+/i.test(url.trim());
+  const linkConfigs = [
+    { url: project.projectUrl, label: "Project Website", icon: "external-link", primary: true },
+    { url: project.githubUrl, label: "GitHub Repository", icon: "github", primary: false },
+    { url: project.demoUrl && project.demoUrl !== project.projectUrl ? project.demoUrl : "", label: "Watch Demonstration", icon: "play", primary: !isValidUrl(project.projectUrl) },
+    { url: project.documentationUrl, label: "View Documentation", icon: "file", primary: false },
+    { url: project.linkedinUrl, label: "LinkedIn Post", icon: "linkedin", primary: false }
+  ].filter((l) => isValidUrl(l.url));
+
+  const renderLinkIcon = (iconName) => {
+    if (iconName === "play") {
+      return `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+    }
+    if (iconName === "file") {
+      return `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`;
+    }
+    return getIconSvg(iconName, "w-4 h-4");
+  };
+
+  const linksHtml = linkConfigs.length > 0
+    ? `
+      <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-[var(--border-color)]">
+        ${linkConfigs.map((l) => `
+          <a href="${escapeHtml(l.url.trim())}" target="_blank" rel="noopener noreferrer"
+             class="${l.primary
+               ? 'px-4 py-2 rounded-lg bg-[var(--accent-primary)] text-slate-950 font-bold hover:bg-[var(--accent-hover)]'
+               : 'px-4 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]'} text-xs font-mono inline-flex items-center gap-2 transition-all">
+            ${renderLinkIcon(l.icon)}
+            <span>${l.label}</span>
+          </a>
+        `).join("")}
       </div>
     `
     : "";
 
-  const primaryUrl = project.demoUrl || project.projectUrl || "";
-
   modalBody.innerHTML = `
-    <!-- Header -->
-    <div class="space-y-2 border-b border-[var(--border-color)] pb-4">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)]">
+    <!-- 1. Clean & Spacious Project Header -->
+    <header class="pr-10 space-y-3 border-b border-[var(--border-color)] pb-5">
+      ${project.category ? `
+        <p class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
           ${escapeHtml(project.category)}
-        </span>
-        ${project.projectType ? `
-          <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">
-            ${escapeHtml(project.projectType)}
-          </span>` : ''}
-        ${project.status ? `
-          <span class="px-2.5 py-0.5 rounded text-xs font-mono text-amber-300 border border-amber-400/40 bg-amber-400/10">
-            ${escapeHtml(project.status)}
-          </span>` : ''}
-      </div>
-      <h2 class="text-2xl sm:text-3xl font-bold font-heading text-[var(--text-primary)]">
+        </p>` : ''}
+
+      <h2 id="project-modal-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-[var(--text-primary)] leading-tight">
         ${escapeHtml(project.title)}
       </h2>
-    </div>
 
-    <!-- Media Image Banner -->
-    <div class="w-full aspect-video rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-900 my-4 cursor-pointer group/banner relative"
-         onclick="openProjectLightbox('${project.id}', 0)"
-         title="Click to view full-size">
-      <img src="${project.image}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover group-hover/banner:scale-[1.02] transition-transform duration-300" />
-    </div>
+      ${(project.projectType || project.status || project.duration) ? `
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          ${project.projectType ? `
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">
+              ${escapeHtml(project.projectType)}
+            </span>` : ''}
+          ${project.status ? `
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+              ${escapeHtml(project.status)}
+            </span>` : ''}
+          ${project.duration ? `
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono text-[var(--text-muted)] border border-[var(--border-color)]">
+              ${escapeHtml(project.duration)}
+            </span>` : ''}
+        </div>` : ''}
 
-    ${galleryThumbsHtml}
+      ${project.summary ? `
+        <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed pt-1">
+          ${escapeHtml(project.summary)}
+        </p>` : ''}
+    </header>
 
-    <!-- Technical Architecture / Overview Breakdown -->
-    <div class="space-y-5 text-sm sm:text-base text-[var(--text-secondary)]">
-      ${fullDetails.overview ? `
-        <div class="space-y-2">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Overview</h4>
-          ${formatParagraphs(fullDetails.overview)}
-        </div>
-      ` : ''}
+    <!-- 2. Prominent Image Gallery -->
+    ${galleryHtml}
 
-      ${fullDetails.technicalApproach ? `
-        <div class="space-y-2">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Technical Approach</h4>
-          ${formatParagraphs(fullDetails.technicalApproach)}
-        </div>
-      ` : ''}
-
-      ${keyFocusList ? `
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-2">Key Focus Areas</h4>
-          <ul class="space-y-1.5 text-xs sm:text-sm">
-            ${keyFocusList}
-          </ul>
-        </div>
-      ` : ''}
-
-      ${fullDetails.problemStatement ? `
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Problem Statement</h4>
-          <p class="leading-relaxed">${escapeHtml(fullDetails.problemStatement)}</p>
-        </div>
-      ` : ''}
-
-      ${fullDetails.architecture ? `
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Engineering Architecture</h4>
-          <p class="leading-relaxed">${escapeHtml(fullDetails.architecture)}</p>
-        </div>
-      ` : ''}
-
-      ${keyFeaturesList ? `
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-2">Key Specifications &amp; Features</h4>
-          <ul class="space-y-1.5 text-xs sm:text-sm">
-            ${keyFeaturesList}
-          </ul>
-        </div>
-      ` : ''}
-
-      ${fullDetails.outcomes ? `
-        <div class="p-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)]">
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] font-bold mb-1">Validation &amp; Results</h4>
-          <p class="text-xs sm:text-sm">${escapeHtml(fullDetails.outcomes)}</p>
-        </div>
-      ` : ''}
-
-      <!-- Technology Stack -->
-      <div>
-        <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">Technologies &amp; Tools Used</h4>
-        <div class="flex flex-wrap gap-2">
-          ${allTechChips}
-        </div>
-      </div>
-
-      ${allTagChips ? `
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">Tags</h4>
-          <div class="flex flex-wrap gap-1.5">
-            ${allTagChips}
+    <!-- 3. Structured Content Sections -->
+    <div class="space-y-6 mt-6">
+      ${overviewText ? `
+        <section class="space-y-2">
+          <h3 class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">Project Overview</h3>
+          <div class="max-w-3xl space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
+            ${formatProjectRichText(overviewText)}
           </div>
-        </div>
+        </section>
       ` : ''}
-    </div>
 
-    <!-- Action Links Footer -->
-    <div class="flex flex-wrap items-center justify-end gap-3 pt-6 border-t border-[var(--border-color)] mt-6">
-      ${project.githubUrl ? `
-        <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" 
-           class="px-4 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-xs font-mono font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] inline-flex items-center gap-2">
-          ${getIconSvg("github", "w-4 h-4")}
-          <span>Source Repository</span>
-        </a>` : ''}
-      ${primaryUrl ? `
-        <a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" 
-           class="px-4 py-2 rounded-lg bg-[var(--accent-primary)] text-slate-950 text-xs font-mono font-bold hover:bg-[var(--accent-hover)] inline-flex items-center gap-2">
-          ${getIconSvg("external-link", "w-4 h-4")}
-          <span>${project.projectUrl ? 'View Project' : 'Live Demo'}</span>
-        </a>` : ''}
+      ${technicalText ? `
+        <section class="space-y-2 pt-2 border-t border-[var(--border-color)]/60">
+          <h3 class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">Technical Approach</h3>
+          <div class="max-w-3xl space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
+            ${formatProjectRichText(technicalText)}
+          </div>
+        </section>
+      ` : ''}
+
+      ${keyFocusHtml}
+      ${optionalSections}
+      ${techHtml}
+      ${linksHtml}
     </div>
   `;
 
-  modal.classList.remove("hidden");
+  modalBody.scrollTop = 0;
+  bindProjectGallerySwipe();
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  modal.classList.remove("hidden", "modal-closing");
   modal.classList.add("flex");
+  if (!reduceMotion) {
+    modal.classList.add("modal-entering");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        modal.classList.remove("modal-entering");
+      });
+    });
+  }
+
   document.body.style.overflow = "hidden";
 
-  // Focus close button inside modal
   const closeBtn = document.getElementById("project-modal-close");
   if (closeBtn) closeBtn.focus();
 }
 
 function closeProjectModal() {
   const modal = document.getElementById("project-modal");
-  if (!modal) return;
+  if (!modal || modal.classList.contains("hidden")) return;
 
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
-  document.body.style.overflow = "";
+  const finishClose = () => {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex", "modal-closing", "modal-entering");
+    document.body.style.overflow = "";
+    currentProjectModalId = null;
 
-  if (lastActiveElement) {
-    lastActiveElement.focus();
+    if (lastActiveElement && typeof lastActiveElement.focus === "function") {
+      lastActiveElement.focus();
+    }
+  };
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    finishClose();
+    return;
   }
+
+  modal.classList.add("modal-closing");
+  projectModalCloseTimer = setTimeout(finishClose, 200);
 }
 
 function openGalleryModal(volId, photoIndex) {
@@ -1609,7 +1795,20 @@ function initModalListeners() {
       }
     }
 
-    // 2. If Event Modal is open, Escape closes Event Modal
+    // 2. If Project Modal is open (and lightbox is closed), handle gallery arrow keys
+    const projectModalEl = document.getElementById("project-modal");
+    if (projectModalEl && !projectModalEl.classList.contains("hidden")) {
+      if (e.key === "ArrowLeft") {
+        navigateProjectGallery(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        navigateProjectGallery(1);
+        return;
+      }
+    }
+
+    // 3. Escape closes active modal
     if (e.key === "Escape") {
       const experienceModal = document.getElementById("experience-modal");
       if (experienceModal && !experienceModal.classList.contains("hidden")) {

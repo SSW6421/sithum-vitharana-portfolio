@@ -302,17 +302,17 @@
   <!-- =========================================================================
        MODAL 1: PROJECT ENGINEERING DETAILS
        ========================================================================= -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-    <div class="card-static bg-[var(--bg-card)] border border-[var(--border-highlight)] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl modal-content-box">
-      <!-- Close Button -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="card-static bg-[var(--bg-card)] border border-[var(--border-highlight)] rounded-xl sm:rounded-2xl w-[96%] sm:w-[90%] max-w-[1100px] max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden relative shadow-2xl modal-content-box">
+      <!-- Close Button (fixed top-right inside modal shell) -->
       <button type="button" id="project-modal-close" onclick="closeProjectModal()" 
-              class="absolute top-5 right-5 p-2 rounded-lg bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-[var(--border-color)] hover:border-[var(--accent-primary)] transition-all" 
+              class="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-30 p-2.5 rounded-xl bg-[var(--bg-elevated)]/95 backdrop-blur-md text-[var(--text-muted)] hover:text-[var(--accent-primary)] border border-[var(--border-color)] hover:border-[var(--accent-primary)] transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400" 
               aria-label="Close project modal">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <!-- Content Container -->
-      <div id="project-modal-body"></div>
+      <!-- Scrollable Content Container -->
+      <div id="project-modal-body" class="overflow-y-auto overscroll-contain flex-1 p-5 sm:p-8 lg:p-10"></div>
     </div>
   </div>
 

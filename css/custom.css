@@ -435,6 +435,11 @@ textarea:focus-visible {
   .hero-portrait-frame:hover .hero-portrait-img {
     transform: none !important;
   }
+  .modal-backdrop,
+  .modal-content-box,
+  .project-gallery-img {
+    transition: none !important;
+  }
   #tech-mesh-canvas {
     display: none !important;
   }
@@ -445,11 +450,40 @@ textarea:focus-visible {
   background-color: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
 }
 
 .modal-content-box {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+}
+
+.modal-backdrop.modal-entering {
+  opacity: 0;
+}
+.modal-backdrop.modal-entering .modal-content-box {
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+}
+
+.modal-backdrop.modal-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+.modal-backdrop.modal-closing .modal-content-box {
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+}
+
+.project-gallery-img {
+  transition: opacity 0.2s ease;
+}
+
+.project-thumbs-strip::-webkit-scrollbar {
+  height: 5px;
+}
+.project-thumbs-strip::-webkit-scrollbar-thumb {
+  background: var(--border-highlight);
+  border-radius: 9999px;
 }
 
 /* --- CV Print Optimization --- */
