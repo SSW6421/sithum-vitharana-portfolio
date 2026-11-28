@@ -495,11 +495,13 @@ function renderProjects(projects) {
       return `
         <article class="card-glass overflow-hidden flex flex-col group cursor-pointer" data-project-id="${project.id}"
                  onclick="if(!event.target.closest('a,button')) openProjectModal('${project.id}')">
-          <!-- Project Preview Image Container -->
-          <div class="relative w-full aspect-video overflow-hidden border-b border-[var(--border-color)] bg-slate-900">
+          <!-- Project Preview Image Container (object-contain + ambient blur fill) -->
+          <div class="relative w-full aspect-video overflow-hidden border-b border-[var(--border-color)] bg-slate-950 flex items-center justify-center">
+            <img src="${project.image}" alt="" aria-hidden="true"
+                 class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-75 brightness-75 pointer-events-none select-none" />
             <img src="${project.image}" alt="${escapeHtml(project.title)}" 
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-            <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--accent-primary)]">
+                 class="relative z-10 w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
+            <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--accent-primary)] shadow-sm">
               ${escapeHtml(project.category)}
             </div>
           </div>
@@ -1099,7 +1101,11 @@ function setProjectGalleryIndex(index) {
   currentProjectGalleryIndex = ((index % total) + total) % total;
 
   const mainImg = document.getElementById("project-gallery-main-img");
+  const bgImg = document.getElementById("project-gallery-bg-img");
   const counter = document.getElementById("project-gallery-counter");
+  if (bgImg) {
+    bgImg.src = currentProjectGalleryImages[currentProjectGalleryIndex];
+  }
   if (mainImg) {
     mainImg.style.opacity = "0.4";
     mainImg.src = currentProjectGalleryImages[currentProjectGalleryIndex];
@@ -1202,12 +1208,17 @@ function openProjectModal(projectId) {
 
     galleryHtml = `
       <div class="my-6 sm:my-7">
-        <div id="project-gallery-stage" class="relative w-full rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-950/90 flex items-center justify-center min-h-[220px] max-h-[480px] group/stage">
+        <div id="project-gallery-stage" class="relative w-full rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-950 flex items-center justify-center min-h-[220px] max-h-[480px] group/stage">
+          <img id="project-gallery-bg-img"
+               src="${currentProjectGalleryImages[0]}"
+               alt=""
+               aria-hidden="true"
+               class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-65 brightness-75 pointer-events-none select-none" />
           <img id="project-gallery-main-img"
                src="${currentProjectGalleryImages[0]}"
                alt="${escapeHtml(project.title)} — Image 1"
                onclick="openProjectLightbox('${project.id}', currentProjectGalleryIndex)"
-               class="project-gallery-img w-full max-h-[480px] object-contain cursor-zoom-in select-none" />
+               class="project-gallery-img relative z-10 w-full max-h-[480px] object-contain cursor-zoom-in select-none" />
 
           <!-- Fullscreen button -->
           <button type="button"
