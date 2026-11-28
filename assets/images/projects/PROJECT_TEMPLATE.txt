@@ -1,34 +1,38 @@
 # ==============================================================================
-# MASTER PROJECT TEMPLATE (Save as details.txt inside your project folder)
+# PROJECT DETAILS TEMPLATE (Save as details.txt inside each project folder)
 # ==============================================================================
-# Folder Example: assets/images/projects/1_EMG Prosthetic Hand/details.txt
-#
-# Inside each folder:
-#   1.jpg (or .png / .webp / .svg) <-- THIS WILL BE THE PROJECT CARD IMAGE
-#   details.txt                     <-- Text details filled out below
+# Photos inside folder:
+#   1.jpeg (or .jpg / .png) <-- Card cover photo & Figure 1
+#   2.jpeg, 3.jpeg, ...     <-- Additional figures shown in View Details
 # ==============================================================================
 
 Title: Your Project Title Here
-Category: Embedded Systems & Robotics
+Category: Biomedical Engineering & Robotics
+Project Type: Final Year Research Project
+Status: Ongoing – Phase 1
 Featured: true
-Tags: C++, ROS, Microcontrollers, PCB Design, Computer Vision
-Demo URL: https://example.com
-GitHub URL: https://github.com/your-username/your-repo
 
 Summary:
-Write a concise 2-3 sentence overview of the project here. This is the summary displayed directly on the project card.
+Short 1-2 sentence summary displayed on the project card.
 
-Problem Statement:
-Describe the engineering challenge, problem, or limitation this project was designed to solve.
+Overview:
+First paragraph introducing the project and its main objective.
 
-Architecture:
-Explain the technical architecture, hardware blocks, circuits, firmware modules, algorithms, and system communication pipelines you engineered.
+Second paragraph explaining what the project explores and achieves.
 
-Key Features:
-- Bullet point 1: Key technical specification or capability (e.g. 10-bit ADC sampling at 1kHz)
-- Bullet point 2: Key hardware or firmware feature implemented
-- Bullet point 3: Fail-safe protocols, power efficiency, or user interface feature
-- Bullet point 4: Testing, calibration, or international competition validation
+Technical Approach:
+Describe the hardware, circuit design, signal processing, software, or embedded control pipeline used in this project.
 
-Outcomes:
-Summarize the final outcomes, accuracy metrics, efficiency gains, or prototype test results achieved.
+Key Focus Areas:
+- Key focus area 1
+- Key focus area 2
+- Key focus area 3
+- Key focus area 4
+
+Technologies:
+Technology 1, Technology 2, Technology 3, Technology 4
+
+Tags:
+Tag 1, Tag 2, Tag 3, Tag 4
+
+Project URL: https://sites.google.com/view/sithumvitharana-fyp/

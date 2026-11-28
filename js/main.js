@@ -1079,21 +1079,80 @@ function openProjectModal(projectId) {
   if (!modal || !modalBody) return;
 
   const fullDetails = project.fullDetails || {};
+  const formatParagraphs = (text) =>
+    text
+      .split(/\n\s*\n/)
+      .map((para) => `<p class="leading-relaxed">${escapeHtml(para.trim())}</p>`)
+      .join("");
+
+  const keyFocusList = (fullDetails.keyFocusAreas || [])
+    .map((item) => `<li class="flex items-start gap-2"><span class="text-[var(--accent-primary)] font-bold">&bull;</span><span>${escapeHtml(item)}</span></li>`)
+    .join("");
+
   const keyFeaturesList = (fullDetails.keyFeatures || [])
     .map((feat) => `<li class="flex items-start gap-2"><span class="text-[var(--accent-primary)] font-bold">&bull;</span><span>${escapeHtml(feat)}</span></li>`)
     .join("");
 
-  const allTags = project.tags
-    .map((tag) => `<span class="skill-chip">${escapeHtml(tag)}</span>`)
+  const techList = Array.isArray(project.technologies) && project.technologies.length > 0
+    ? project.technologies
+    : (project.tags || []);
+
+  const allTechChips = techList
+    .map((tech) => `<span class="skill-chip">${escapeHtml(tech)}</span>`)
     .join("");
+
+  const allTagChips = (Array.isArray(project.technologies) && project.technologies.length > 0 && Array.isArray(project.tags) && project.tags.length > 0)
+    ? project.tags.map((tag) => `<span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(tag)}</span>`).join("")
+    : "";
+
+  const projectImages = Array.isArray(project.images) && project.images.length > 0
+    ? project.images
+    : [project.image].filter(Boolean);
+
+  const galleryThumbsHtml = projectImages.length > 1
+    ? `
+      <div class="mb-5">
+        <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] mb-2">
+          <span class="uppercase tracking-wider text-[var(--accent-primary)]">Project Figures &amp; Photos (${projectImages.length})</span>
+          <span class="text-[11px]">Click any figure to enlarge</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${projectImages.map((imgSrc, idx) => `
+            <div class="relative group/fig cursor-pointer overflow-hidden rounded-lg border border-[var(--border-color)] aspect-[16/10] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-400"
+                 tabindex="0"
+                 role="button"
+                 aria-label="Enlarge figure ${idx + 1}: ${escapeHtml(project.title)}"
+                 onclick="openProjectLightbox('${project.id}', ${idx})"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openProjectLightbox('${project.id}', ${idx});}">
+              <img src="${imgSrc}" alt="${escapeHtml(project.title)} Figure ${idx + 1}" loading="lazy"
+                   class="w-full h-full object-cover group-hover/fig:scale-105 transition-transform duration-300" />
+              <div class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-mono text-white/90">
+                Fig ${idx + 1}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `
+    : "";
+
+  const primaryUrl = project.demoUrl || project.projectUrl || "";
 
   modalBody.innerHTML = `
     <!-- Header -->
     <div class="space-y-2 border-b border-[var(--border-color)] pb-4">
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)]">
           ${escapeHtml(project.category)}
         </span>
+        ${project.projectType ? `
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">
+            ${escapeHtml(project.projectType)}
+          </span>` : ''}
+        ${project.status ? `
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono text-amber-300 border border-amber-400/40 bg-amber-400/10">
+            ${escapeHtml(project.status)}
+          </span>` : ''}
       </div>
       <h2 class="text-2xl sm:text-3xl font-bold font-heading text-[var(--text-primary)]">
         ${escapeHtml(project.title)}
@@ -1101,12 +1160,39 @@ function openProjectModal(projectId) {
     </div>
 
     <!-- Media Image Banner -->
-    <div class="w-full aspect-video rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-900 my-4">
-      <img src="${project.image}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover" />
+    <div class="w-full aspect-video rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-900 my-4 cursor-pointer group/banner relative"
+         onclick="openProjectLightbox('${project.id}', 0)"
+         title="Click to view full-size">
+      <img src="${project.image}" alt="${escapeHtml(project.title)}" class="w-full h-full object-cover group-hover/banner:scale-[1.02] transition-transform duration-300" />
     </div>
 
-    <!-- Technical Architecture / Problem / Solution Breakdown -->
+    ${galleryThumbsHtml}
+
+    <!-- Technical Architecture / Overview Breakdown -->
     <div class="space-y-5 text-sm sm:text-base text-[var(--text-secondary)]">
+      ${fullDetails.overview ? `
+        <div class="space-y-2">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Overview</h4>
+          ${formatParagraphs(fullDetails.overview)}
+        </div>
+      ` : ''}
+
+      ${fullDetails.technicalApproach ? `
+        <div class="space-y-2">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Technical Approach</h4>
+          ${formatParagraphs(fullDetails.technicalApproach)}
+        </div>
+      ` : ''}
+
+      ${keyFocusList ? `
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-2">Key Focus Areas</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            ${keyFocusList}
+          </ul>
+        </div>
+      ` : ''}
+
       ${fullDetails.problemStatement ? `
         <div>
           <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1">Problem Statement</h4>
@@ -1141,9 +1227,18 @@ function openProjectModal(projectId) {
       <div>
         <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">Technologies &amp; Tools Used</h4>
         <div class="flex flex-wrap gap-2">
-          ${allTags}
+          ${allTechChips}
         </div>
       </div>
+
+      ${allTagChips ? `
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">Tags</h4>
+          <div class="flex flex-wrap gap-1.5">
+            ${allTagChips}
+          </div>
+        </div>
+      ` : ''}
     </div>
 
     <!-- Action Links Footer -->
@@ -1154,11 +1249,11 @@ function openProjectModal(projectId) {
           ${getIconSvg("github", "w-4 h-4")}
           <span>Source Repository</span>
         </a>` : ''}
-      ${project.demoUrl ? `
-        <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" 
+      ${primaryUrl ? `
+        <a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" 
            class="px-4 py-2 rounded-lg bg-[var(--accent-primary)] text-slate-950 text-xs font-mono font-bold hover:bg-[var(--accent-hover)] inline-flex items-center gap-2">
           ${getIconSvg("external-link", "w-4 h-4")}
-          <span>Live Demo</span>
+          <span>${project.projectUrl ? 'View Project' : 'Live Demo'}</span>
         </a>` : ''}
     </div>
   `;
@@ -1435,6 +1530,37 @@ function updateExperienceLightboxUI() {
   }
 }
 
+function openProjectLightbox(projectId, photoIndex) {
+  if (!portfolioData || !portfolioData.projects) return;
+  const project = portfolioData.projects.find((p) => p.id === projectId);
+  if (!project) return;
+
+  const imgs = Array.isArray(project.images) && project.images.length > 0
+    ? project.images
+    : [project.image].filter(Boolean);
+  if (!imgs[photoIndex]) return;
+
+  currentLightboxEvent = {
+    title: project.title,
+    photos: imgs.map((src, idx) => ({
+      src,
+      alt: `${project.title} - Figure ${idx + 1}`,
+      caption: `${project.title} • Figure ${idx + 1} of ${imgs.length}`
+    }))
+  };
+  currentLightboxPhotoIndex = photoIndex;
+
+  updateExperienceLightboxUI();
+
+  const lightbox = document.getElementById("experience-lightbox");
+  if (lightbox) {
+    lightbox.classList.remove("hidden");
+    lightbox.classList.add("flex");
+    const closeBtn = document.getElementById("lightbox-close-btn");
+    if (closeBtn) closeBtn.focus();
+  }
+}
+
 function closeExperienceLightbox() {
   const lightbox = document.getElementById("experience-lightbox");
   if (!lightbox) return;
@@ -1442,7 +1568,14 @@ function closeExperienceLightbox() {
   lightbox.classList.add("hidden");
   lightbox.classList.remove("flex");
 
-  // Keep underlying event modal open and focus the modal close button
+  // Keep underlying modal open and focus its close button
+  const projectModal = document.getElementById("project-modal");
+  if (projectModal && !projectModal.classList.contains("hidden")) {
+    const projClose = document.getElementById("project-modal-close");
+    if (projClose) projClose.focus();
+    return;
+  }
+
   const modalClose = document.getElementById("experience-modal-close");
   if (modalClose) modalClose.focus();
 }
