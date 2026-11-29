@@ -1144,6 +1144,10 @@ let currentProjectGalleryIndex = 0;
 let currentProjectGalleryImages = [];
 let projectModalCloseTimer = null;
 
+function formatInlineRichText(str) {
+  return escapeHtml(str).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-[var(--text-primary)]">$1</strong>');
+}
+
 function formatProjectRichText(text) {
   if (!text) return "";
   return text
@@ -1154,11 +1158,11 @@ function formatProjectRichText(text) {
       if (isBulletBlock) {
         const items = lines
           .map((l) => l.replace(/^[-*•]\s+/, "").trim())
-          .map((item) => `<li class="flex items-start gap-2.5"><span class="text-[var(--accent-primary)] font-bold mt-0.5">&bull;</span><span>${escapeHtml(item)}</span></li>`)
+          .map((item) => `<li class="flex items-start gap-2.5"><span class="text-[var(--accent-primary)] font-bold mt-0.5">&bull;</span><span>${formatInlineRichText(item)}</span></li>`)
           .join("");
         return `<ul class="space-y-2 text-sm sm:text-base leading-relaxed">${items}</ul>`;
       }
-      return `<p class="leading-[1.75]">${escapeHtml(lines.join(" "))}</p>`;
+      return `<p class="leading-[1.7]">${formatInlineRichText(lines.join(" "))}</p>`;
     })
     .join("");
 }
@@ -1226,6 +1230,204 @@ function bindProjectGallerySwipe() {
       navigateProjectGallery(dx < 0 ? 1 : -1);
     }
   }, { passive: true });
+}
+
+function renderExpandedProjectModalHtml(project, linksHtml) {
+  const layout = project.popupLayout || {};
+  const captions = layout.captions || project.imageCaptions || {};
+  const allImgs = Array.isArray(project.images) ? project.images : [];
+  const getImgIndex = (src) => {
+    const idx = allImgs.indexOf(src);
+    return idx >= 0 ? idx : 0;
+  };
+
+  const renderClickableFigure = (src, fallbackCaption = "", aspectClass = "aspect-[4/3]") => {
+    const safeSrc = escapeHtml(src);
+    const caption = captions[src] || fallbackCaption || "";
+    const idx = getImgIndex(src);
+    return `
+      <figure class="group/fig rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-elevated)]/60 transition-all duration-300 hover:border-[var(--border-highlight)]">
+        <button type="button"
+                onclick="openProjectLightbox('${project.id}', ${idx})"
+                class="relative block w-full ${aspectClass} overflow-hidden bg-slate-950 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]">
+          <img src="${safeSrc}"
+               alt="${escapeHtml(caption || project.title)}"
+               loading="lazy"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover/fig:scale-[1.03]" />
+          <span class="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/60 backdrop-blur-md text-white/90 border border-white/10 opacity-75 group-hover/fig:opacity-100 group-hover/fig:text-teal-300 transition-all" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          </span>
+        </button>
+        ${caption ? `<figcaption class="px-3.5 py-2.5 text-xs text-[var(--text-muted)] leading-snug border-t border-[var(--border-color)]/70">${escapeHtml(caption)}</figcaption>` : ""}
+      </figure>
+    `;
+  };
+
+  const hero = layout.hero || {};
+  const highlights = Array.isArray(hero.highlights) ? hero.highlights : [];
+  const highlightsHtml = highlights.length > 0
+    ? `
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+        ${highlights.map((h) => `
+          <div class="px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)]/80 border border-[var(--border-color)]">
+            <div class="text-sm sm:text-base font-bold font-heading text-[var(--accent-primary)] leading-tight">${escapeHtml(h.value || "")}</div>
+            <div class="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5 leading-snug">${escapeHtml(h.label || "")}</div>
+          </div>
+        `).join("")}
+      </div>
+    `
+    : "";
+
+  const heroHtml = `
+    <header class="pr-8 pb-5 border-b border-[var(--border-color)] space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            ${project.category ? `<span class="text-[11px] font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">${escapeHtml(project.category)}</span>` : ""}
+            ${project.projectType ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(project.projectType)}</span>` : ""}
+          </div>
+          <h2 id="project-modal-title" class="text-xl sm:text-2xl lg:text-3xl font-bold font-heading text-[var(--text-primary)] leading-tight">
+            ${escapeHtml(project.title)}
+          </h2>
+          ${project.summary ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${escapeHtml(project.summary)}</p>` : ""}
+          ${highlightsHtml}
+        </div>
+        ${hero.image ? `
+          <div class="lg:col-span-5">
+            ${renderClickableFigure(hero.image, hero.caption || "", "aspect-[4/3]")}
+          </div>
+        ` : ""}
+      </div>
+    </header>
+  `;
+
+  const sections = Array.isArray(layout.sections) ? layout.sections : [];
+  const sectionsHtml = sections.map((sec) => {
+    const paragraphs = Array.isArray(sec.paragraphs) ? sec.paragraphs : [];
+    const textHtml = paragraphs.map((p) => `<div class="text-xs sm:text-sm text-[var(--text-secondary)]">${formatProjectRichText(p)}</div>`).join("");
+    const headerHtml = `
+      <div class="space-y-1">
+        ${sec.eyebrow ? `<p class="text-[11px] font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">${escapeHtml(sec.eyebrow)}</p>` : ""}
+        ${sec.title ? `<h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] leading-snug">${escapeHtml(sec.title)}</h3>` : ""}
+      </div>
+    `;
+
+    if (sec.layout === "split") {
+      const imgs = Array.isArray(sec.images) ? sec.images : [];
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-7 space-y-2.5">
+              ${headerHtml}
+              <div class="space-y-2.5">${textHtml}</div>
+            </div>
+            ${imgs.length > 0 ? `
+              <div class="lg:col-span-5 space-y-3">
+                ${imgs.map((src) => renderClickableFigure(src, "", "aspect-[4/3]")).join("")}
+              </div>
+            ` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    if (sec.layout === "gallery") {
+      const imgs = Array.isArray(sec.images) ? sec.images : [];
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
+          ${headerHtml}
+          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          ${imgs.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              ${imgs.map((src) => renderClickableFigure(src, "", "aspect-[4/3]")).join("")}
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    if (sec.layout === "steps") {
+      const steps = Array.isArray(sec.steps) ? sec.steps : [];
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
+          ${headerHtml}
+          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          ${steps.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              ${steps.map((st, idx) => `
+                <div class="relative p-3.5 rounded-xl bg-[var(--bg-elevated)]/75 border border-[var(--border-color)] flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-mono font-bold bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+                      ${String(idx + 1).padStart(2, "0")}
+                    </span>
+                    ${idx < steps.length - 1 ? `
+                      <span class="hidden lg:inline-flex text-[var(--accent-primary)]/70" aria-hidden="true">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                      </span>
+                    ` : ""}
+                  </div>
+                  <h4 class="text-xs sm:text-sm font-bold font-heading text-[var(--text-primary)]">${escapeHtml(st.title || "")}</h4>
+                  <p class="text-xs text-[var(--text-secondary)] leading-relaxed">${escapeHtml(st.detail || "")}</p>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    return `
+      <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-2.5">
+        ${headerHtml}
+        <div class="space-y-2 max-w-4xl">${textHtml}</div>
+      </section>
+    `;
+  }).join("");
+
+  const footerCfg = layout.footer || {};
+  const techList = Array.isArray(project.technologies) && project.technologies.length > 0
+    ? project.technologies
+    : (Array.isArray(project.tags) ? project.tags : []);
+  const teamList = Array.isArray(project.team) ? project.team.filter(Boolean) : [];
+
+  const footerParts = [];
+  if (footerCfg.showTechnologies !== false && techList.length > 0) {
+    footerParts.push(`
+      <div class="space-y-2">
+        <h3 class="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)] font-semibold">Technologies &amp; Hardware</h3>
+        <div class="flex flex-wrap gap-1.5">
+          ${techList.map((tech) => `<span class="px-2.5 py-1 rounded-full text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(tech)}</span>`).join("")}
+        </div>
+      </div>
+    `);
+  }
+  if (footerCfg.showTeam !== false && teamList.length > 0) {
+    footerParts.push(`
+      <div class="space-y-2">
+        <h3 class="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)] font-semibold">Project Team</h3>
+        <div class="flex flex-wrap gap-1.5">
+          ${teamList.map((member) => `<span class="px-2.5 py-1 rounded-full text-xs font-mono bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">${escapeHtml(member)}</span>`).join("")}
+        </div>
+      </div>
+    `);
+  }
+
+  const footerHtml = (footerParts.length > 0 || (footerCfg.showProjectLinksWhenProvided !== false && linksHtml))
+    ? `
+      <footer class="pt-5 border-t border-[var(--border-color)] space-y-4">
+        ${footerParts.length > 0 ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${footerParts.join("")}</div>` : ""}
+        ${footerCfg.showProjectLinksWhenProvided !== false ? linksHtml : ""}
+      </footer>
+    `
+    : "";
+
+  return `
+    ${heroHtml}
+    <div class="space-y-5 mt-5">
+      ${sectionsHtml}
+      ${footerHtml}
+    </div>
+  `;
 }
 
 function openProjectModal(projectId) {
@@ -1435,7 +1637,17 @@ function openProjectModal(projectId) {
     `
     : "";
 
-  modalBody.innerHTML = `
+  const isExpandedPopup = Boolean(project.popupLayout && project.popupLayout.variant === "expanded");
+  const modalBox = modal.querySelector(":scope > div");
+  if (modalBox) {
+    modalBox.classList.toggle("max-w-[1080px]", isExpandedPopup);
+    modalBox.classList.toggle("max-w-[1100px]", !isExpandedPopup);
+  }
+
+  if (isExpandedPopup) {
+    modalBody.innerHTML = renderExpandedProjectModalHtml(project, linksHtml);
+  } else {
+    modalBody.innerHTML = `
     <!-- 1. Clean & Spacious Project Header -->
     <header class="pr-10 space-y-3 border-b border-[var(--border-color)] pb-5">
       ${project.category ? `
@@ -1498,6 +1710,7 @@ function openProjectModal(projectId) {
       ${linksHtml}
     </div>
   `;
+  }
 
   modalBody.scrollTop = 0;
   bindProjectGallerySwipe();
@@ -1924,7 +2137,9 @@ function openProjectLightbox(projectId, photoIndex) {
     photos: imgs.map((src, idx) => ({
       src,
       alt: `${project.title} - Figure ${idx + 1}`,
-      caption: `${project.title} • Figure ${idx + 1} of ${imgs.length}`
+      caption: (project.imageCaptions && project.imageCaptions[src])
+        ? project.imageCaptions[src]
+        : `${project.title} • Figure ${idx + 1} of ${imgs.length}`
     }))
   };
   currentLightboxPhotoIndex = photoIndex;

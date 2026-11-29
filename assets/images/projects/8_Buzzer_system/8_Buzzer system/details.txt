@@ -1,0 +1,43 @@
+Title: Quiz Buzzer System – FinLit Expo 2026
+Category: Electronics & Hardware Systems
+Project Type: Event-based Team Project
+Featured: true
+
+Summary:
+A plug-and-play, three-team quiz buzzer system built for reliable first-press detection and fair competition at FinLit Expo 2026.
+
+Overview:
+Developed for FinLit Expo 2026, organised by the Central Bank of Sri Lanka at the University of Peradeniya, this project brought a practical hardware solution to a live quiz competition at the Arts Theatre.
+
+The system combines a compact quizmaster controller with three team buzzer pads. Designed for quick setup and straightforward operation, it requires only wired connections and power before the competition can begin.
+
+Technical Approach:
+The controller uses hardware-based first-press lockout logic. When a team presses its button, the circuit latches that team's input, activates audible and visual feedback, and prevents the remaining teams from registering a response. A dedicated reset button clears the state for the next question.
+
+Standard Ethernet patch cables and RJ45 connectors connect the team pads to the controller. The cables carry the buzzer and indicator signals directly; the system does not depend on Ethernet networking or wireless pairing.
+
+Custom laser-cut housings, accessible connections and a compact central controller make the kit easy to transport, deploy and maintain during an event.
+
+Key Features:
+- Three independent team buzzer pads.
+- Hardware-based first-press detection and lockout.
+- Audible feedback and team indication.
+- Dedicated quizmaster reset button.
+- Plug-and-play RJ45 cable connections.
+- Compact laser-cut controller and buzzer housings.
+
+Outcomes:
+The completed system was deployed during the live FinLit Expo 2026 quiz competition at the Arts Theatre, University of Peradeniya, demonstrating the practical value of designing dependable, easy-to-use electronics for a real event.
+
+Technologies:
+Digital Electronics, Hardware Logic, RJ45 Connectivity, Electronic Assembly, Laser Cutting, Hardware Prototyping, Product Design
+
+Team:
+Sithum Sathsara | Olitha Induwara
+
+Tags:
+Digital Electronics, Hardware Logic, Product Design, Laser Cutting
+
+GitHub URL:
+Project URL:
+Demo URL:

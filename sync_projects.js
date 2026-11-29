@@ -57,6 +57,7 @@ const SECTION_HEADERS = [
   { regex: /^Problem\s*Statement:\s*$/i, key: 'problemStatement', type: 'text' },
   { regex: /^Architecture:\s*$/i, key: 'architecture', type: 'text' },
   { regex: /^Technologies:\s*$/i, key: 'technologies', type: 'csv' },
+  { regex: /^Team:\s*$/i, key: 'team', type: 'csv' },
   { regex: /^Tags:\s*$/i, key: 'tags', type: 'csv' }
 ];
 
@@ -90,6 +91,7 @@ function parseTextFile(filePath) {
     problemStatement: '',
     architecture: '',
     technologies: [],
+    team: [],
     tags: [],
     projectUrl: '',
     githubUrl: '',
@@ -127,6 +129,12 @@ function parseTextFile(filePath) {
       }
       if (normKey === 'technologies') {
         data.technologies = val.split(',').map(t => t.trim()).filter(Boolean);
+        currentSection = null;
+        currentType = null;
+        continue;
+      }
+      if (normKey === 'team') {
+        data.team = val.split(/[|,]/).map(t => t.trim()).filter(Boolean);
         currentSection = null;
         currentType = null;
         continue;
@@ -194,7 +202,7 @@ function parseTextFile(filePath) {
     } else if (h.type === 'csv' && buffers[h.key] && buffers[h.key].length > 0) {
       data[h.key] = buffers[h.key]
         .join(', ')
-        .split(',')
+        .split(h.key === 'team' ? /[|,]/ : ',')
         .map(t => t.trim())
         .filter(Boolean);
     }
@@ -219,13 +227,26 @@ function sync() {
   const parsedProjects = [];
 
   for (const folder of folders) {
-    const folderPath = path.join(projectsDir, folder.name);
-    const files = fs.readdirSync(folderPath);
+    let effectiveFolderPath = path.join(projectsDir, folder.name);
+    let imgRelPrefix = `assets/images/projects/${folder.name}`;
+    let entries = fs.readdirSync(effectiveFolderPath, { withFileTypes: true });
+    let files = entries.filter(e => !e.isDirectory()).map(e => e.name);
+
+    // Support zip-extracted single nested subfolder (e.g. 8_Buzzer_system/8_Buzzer system/)
+    if (files.length === 0) {
+      const subDirs = entries.filter(e => e.isDirectory());
+      if (subDirs.length === 1) {
+        effectiveFolderPath = path.join(effectiveFolderPath, subDirs[0].name);
+        imgRelPrefix = `${imgRelPrefix}/${subDirs[0].name}`;
+        entries = fs.readdirSync(effectiveFolderPath, { withFileTypes: true });
+        files = entries.filter(e => !e.isDirectory()).map(e => e.name);
+      }
+    }
 
     const txtName = files.find(f => /^(details|project|content|info)\.txt$/i.test(f)) || files.find(f => f.endsWith('.txt'));
     let projectInfo = {};
     if (txtName) {
-      projectInfo = parseTextFile(path.join(folderPath, txtName));
+      projectInfo = parseTextFile(path.join(effectiveFolderPath, txtName));
     }
 
     const images = files.filter(f => imageExtensions.has(path.extname(f)));
@@ -239,7 +260,44 @@ function sync() {
     const cleanId = 'project-' + folder.name.toLowerCase().replace(/^\d+[_\-\s]*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const titleFromFolder = folder.name.replace(/^\d+[_\-\s]*/, '').trim();
 
-    let imagePaths = images.map(img => `assets/images/projects/${folder.name}/${img}`);
+    let imagePaths = images.map(img => `${imgRelPrefix}/${img}`);
+
+    // Optional popup-layout.json for expanded project popups
+    let popupLayout = null;
+    let imageCaptions = null;
+    const popupLayoutPath = path.join(effectiveFolderPath, 'popup-layout.json');
+    if (fs.existsSync(popupLayoutPath)) {
+      try {
+        const rawLayout = JSON.parse(fs.readFileSync(popupLayoutPath, 'utf8'));
+        if (rawLayout && rawLayout.variant === 'expanded') {
+          const resolveImg = (imgName) => {
+            if (!imgName) return '';
+            return imgName.includes('/') ? imgName : `${imgRelPrefix}/${imgName}`;
+          };
+          const resolvedCaptions = {};
+          if (rawLayout.captions && typeof rawLayout.captions === 'object') {
+            for (const [k, v] of Object.entries(rawLayout.captions)) {
+              resolvedCaptions[resolveImg(k)] = v;
+            }
+            imageCaptions = resolvedCaptions;
+          }
+          popupLayout = {
+            ...rawLayout,
+            hero: rawLayout.hero ? {
+              ...rawLayout.hero,
+              image: resolveImg(rawLayout.hero.image)
+            } : null,
+            sections: Array.isArray(rawLayout.sections) ? rawLayout.sections.map(sec => ({
+              ...sec,
+              images: Array.isArray(sec.images) ? sec.images.map(resolveImg) : []
+            })) : [],
+            captions: resolvedCaptions
+          };
+        }
+      } catch (err) {
+        console.warn(`Warning: Failed to parse popup-layout.json in ${folder.name}:`, err.message);
+      }
+    }
 
     // If project links to a dedicated page folder (e.g. projects/bottlemate-v2/index.html),
     // read card metadata from content.txt and prefer 1.* inside that dedicated folder when available
@@ -293,6 +351,9 @@ function sync() {
       images: imagePaths,
       tags: tags,
       technologies: projectInfo.technologies || [],
+      ...(projectInfo.team && projectInfo.team.length ? { team: projectInfo.team } : {}),
+      ...(imageCaptions ? { imageCaptions } : {}),
+      ...(popupLayout ? { popupLayout } : {}),
       projectUrl: projectInfo.projectUrl || '',
       githubUrl: projectInfo.githubUrl || '',
       demoUrl: projectInfo.demoUrl || '',

@@ -228,6 +228,9 @@ const portfolioData = {
             "Hardware Prototyping",
             "Smart Energy Management"
         ],
+        "team": [
+            "Nodamic Engineering Team"
+        ],
         "projectUrl": "",
         "githubUrl": "",
         "demoUrl": "",
@@ -248,76 +251,6 @@ const portfolioData = {
             "myContributions": "",
             "designAndDevelopment": "NODE 1 was developed from an initial concept into a physical smart socket prototype, combining custom-designed electronics, PCB fabrication, hardware assembly, and enclosure development. The design focuses on integrating functionality and usability into a compact, modern consumer product.",
             "designAndManufacturing": "",
-            "challengesAndSolutions": "",
-            "resultsAndOutcomes": "",
-            "achievements": "",
-            "currentProgress": "",
-            "futureDevelopment": "",
-            "problemStatement": "",
-            "architecture": ""
-        }
-    },
-    {
-        "id": "project-bottle-mate-v1-0-adaptive-hydration-monitoring-system",
-        "title": "Bottle Mate V1.0 – Adaptive Hydration Monitoring System",
-        "category": "Embedded Systems & Smart Consumer Electronics",
-        "badge": "",
-        "projectType": "Embedded Hardware Product Development",
-        "status": "V1.0 – Completed Prototype",
-        "duration": "",
-        "featured": true,
-        "customPageUrl": "",
-        "summary": "A smart water bottle base that monitors actual water consumption and delivers adaptive hydration reminders based on drinking behaviour and environmental conditions.",
-        "image": "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
-        "images": [
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/2.jpeg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/3.jpeg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/4.jpg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/5.jpeg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/6.jpeg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/7.jpeg"
-        ],
-        "tags": [
-            "AVR Assembly",
-            "Embedded Systems",
-            "PCB Design",
-            "Low-Power Design",
-            "Product Development"
-        ],
-        "technologies": [
-            "ATmega328P",
-            "AVR Assembly",
-            "HX711",
-            "Embedded Systems",
-            "Signal Processing",
-            "PCB Design",
-            "Fusion 360",
-            "Low-Power Design",
-            "Laser Cutting",
-            "Acrylic Fabrication"
-        ],
-        "projectUrl": "",
-        "githubUrl": "",
-        "demoUrl": "",
-        "documentationUrl": "",
-        "linkedinUrl": "",
-        "fullDetails": {
-            "overview": "Bottle Mate V1.0 is the first iteration of an intelligent hydration monitoring device. Unlike conventional timer-based reminders, it tracks actual water consumption and dynamically adjusts reminder intervals based on drinking habits and ambient temperature.\n\nDesigned as a compact desktop device, Bottle Mate brings together embedded intelligence, energy efficiency, and practical product design.",
-            "technicalApproach": "Built around an ATmega328P microcontroller, the system uses an HX711-based load cell interface to measure water consumption. The entire firmware is developed in AVR Assembly, enabling direct hardware control, efficient sensor processing, and low-power operation.\n\nThe system combines an adaptive reminder algorithm with interrupt-driven execution and deep-sleep power management.",
-            "keyFocusAreas": [],
-            "keyFeatures": [
-                "Real-time water consumption monitoring.",
-                "Adaptive hydration reminders.",
-                "Temperature-aware reminder scheduling.",
-                "Bare-metal firmware written entirely in AVR Assembly.",
-                "Deep-sleep and interrupt-driven operation.",
-                "Noise-filtered sensor processing.",
-                "Integrated LCD interface."
-            ],
-            "myContributions": "",
-            "designAndDevelopment": "",
-            "designAndManufacturing": "The development journey began with hand-drawn sketches, followed by 3D modelling in Fusion 360 and custom electronics design.\n\nA custom-shaped, two-layer PCB was designed and fabricated in-house to maximise the available internal space. The curved enclosure was manufactured using laser-cut and heat-formed acrylic, resulting in a compact and fully integrated physical prototype.",
             "challengesAndSolutions": "",
             "resultsAndOutcomes": "",
             "achievements": "",
@@ -373,6 +306,71 @@ const portfolioData = {
         }
     },
     {
+        "id": "project-autonomous-underwater-vehicle-auv-team-yathra",
+        "title": "Autonomous Underwater Vehicle (AUV) – Team Yathra",
+        "category": "Autonomous Robotics & Marine Systems",
+        "badge": "",
+        "projectType": "International Robotics Competition",
+        "status": "",
+        "duration": "Oct 2024 – Apr 2025",
+        "featured": true,
+        "customPageUrl": "",
+        "summary": "An autonomous underwater robotic vehicle developed for intelligent navigation and mission-based operations in underwater environments.",
+        "image": "assets/images/projects/4_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
+        "images": [
+            "assets/images/projects/4_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
+            "assets/images/projects/4_Autonomous Underwater Vehicle (AUV) – Team Yathra/2.jpg",
+            "assets/images/projects/4_Autonomous Underwater Vehicle (AUV) – Team Yathra/3.jpg"
+        ],
+        "tags": [
+            "Robotics",
+            "Autonomous Systems",
+            "Computer Vision",
+            "Embedded Systems",
+            "Control Systems"
+        ],
+        "technologies": [
+            "Autonomous Robotics",
+            "Embedded Systems",
+            "Computer Vision",
+            "Control Systems",
+            "Sensor Integration",
+            "Mechanical Design",
+            "Mission Planning"
+        ],
+        "team": [
+            "Team Yathra – University of Peradeniya"
+        ],
+        "projectUrl": "",
+        "githubUrl": "",
+        "demoUrl": "",
+        "documentationUrl": "",
+        "linkedinUrl": "",
+        "fullDetails": {
+            "overview": "Developed by Team Yathra to represent the University of Peradeniya at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025, this project focused on designing and building an autonomous underwater vehicle from scratch.\n\nThe project brought together mechanical design, electronics, embedded systems, and autonomous control to address the challenges of underwater robotics.",
+            "technicalApproach": "The vehicle integrates a custom mechanical structure, onboard electronics, sensor systems, and embedded control for autonomous underwater navigation.\n\nComputer vision, control algorithms, and mission-planning logic work together to enable the vehicle to perceive its surroundings, navigate underwater environments, and execute predefined tasks without manual intervention.",
+            "keyFocusAreas": [],
+            "keyFeatures": [
+                "Autonomous underwater navigation.",
+                "Vision-based object detection and navigation.",
+                "Embedded control and sensor integration.",
+                "Automated mission planning and execution.",
+                "Custom mechanical and waterproof enclosure design.",
+                "Multidisciplinary hardware and software integration."
+            ],
+            "myContributions": "",
+            "designAndDevelopment": "",
+            "designAndManufacturing": "",
+            "challengesAndSolutions": "",
+            "resultsAndOutcomes": "",
+            "achievements": "Secured 5th Place at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025, representing the University of Peradeniya on an international stage.",
+            "currentProgress": "",
+            "futureDevelopment": "",
+            "problemStatement": "",
+            "architecture": ""
+        }
+    },
+    {
         "id": "project-floodlink-real-time-flood-monitoring-prediction-system",
         "title": "FloodLink – Real-Time Flood Monitoring & Prediction System",
         "category": "IoT & Environmental Monitoring",
@@ -383,16 +381,16 @@ const portfolioData = {
         "featured": true,
         "customPageUrl": "",
         "summary": "A low-cost, IoT-based flood early warning system combining long-range wireless communication and machine learning to monitor river water levels and predict flood risks.",
-        "image": "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/1.jpg",
+        "image": "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/1.jpg",
         "images": [
-            "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/1.jpg",
-            "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/2.jpg",
-            "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/3.jpg",
-            "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/4.jpg",
-            "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/5.jpg",
-            "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/6.jpg",
-            "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/7.jpg",
-            "assets/images/projects/4_FloodLink – Real-Time Flood Monitoring & Prediction System/8.jpg"
+            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/1.jpg",
+            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/2.jpg",
+            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/3.jpg",
+            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/4.jpg",
+            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/5.jpg",
+            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/6.jpg",
+            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/7.jpg",
+            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/8.jpg"
         ],
         "tags": [
             "IoT",
@@ -410,6 +408,12 @@ const portfolioData = {
             "Embedded Systems",
             "IoT",
             "Telegram Integration"
+        ],
+        "team": [
+            "Sithum Vitharana",
+            "Olitha Induwara",
+            "Yeshini Illagolla",
+            "Nanduni Rathnayake"
         ],
         "projectUrl": "",
         "githubUrl": "",
@@ -452,12 +456,12 @@ const portfolioData = {
         "featured": true,
         "customPageUrl": "",
         "summary": "An intelligent attendance system that uses voice biometrics and speech signal processing to automatically identify individuals and record attendance.",
-        "image": "assets/images/projects/5_Smart Voice-Based Attendance System/1.jpg",
+        "image": "assets/images/projects/6_Smart Voice-Based Attendance System/1.jpg",
         "images": [
-            "assets/images/projects/5_Smart Voice-Based Attendance System/1.jpg",
-            "assets/images/projects/5_Smart Voice-Based Attendance System/2.jpg",
-            "assets/images/projects/5_Smart Voice-Based Attendance System/3.jpg",
-            "assets/images/projects/5_Smart Voice-Based Attendance System/4.jpg"
+            "assets/images/projects/6_Smart Voice-Based Attendance System/1.jpg",
+            "assets/images/projects/6_Smart Voice-Based Attendance System/2.jpg",
+            "assets/images/projects/6_Smart Voice-Based Attendance System/3.jpg",
+            "assets/images/projects/6_Smart Voice-Based Attendance System/4.jpg"
         ],
         "tags": [
             "Speech Processing",
@@ -474,6 +478,12 @@ const portfolioData = {
             "Machine Learning",
             "Pattern Recognition",
             "Voice Biometrics"
+        ],
+        "team": [
+            "Shanan Adams",
+            "Sithum Sathsara",
+            "Buwaneka Thilakarathna",
+            "Olitha Induwara"
         ],
         "projectUrl": "",
         "githubUrl": "",
@@ -505,37 +515,49 @@ const portfolioData = {
         }
     },
     {
-        "id": "project-autonomous-underwater-vehicle-auv-team-yathra",
-        "title": "Autonomous Underwater Vehicle (AUV) – Team Yathra",
-        "category": "Autonomous Robotics & Marine Systems",
+        "id": "project-bottle-mate-v1-0-adaptive-hydration-monitoring-system",
+        "title": "Bottle Mate V1.0 – Adaptive Hydration Monitoring System",
+        "category": "Embedded Systems & Smart Consumer Electronics",
         "badge": "",
-        "projectType": "International Robotics Competition",
-        "status": "",
-        "duration": "Oct 2024 – Apr 2025",
+        "projectType": "Embedded Hardware Product Development",
+        "status": "V1.0 – Completed Prototype",
+        "duration": "",
         "featured": true,
         "customPageUrl": "",
-        "summary": "An autonomous underwater robotic vehicle developed for intelligent navigation and mission-based operations in underwater environments.",
-        "image": "assets/images/projects/6_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
+        "summary": "A smart water bottle base that monitors actual water consumption and delivers adaptive hydration reminders based on drinking behaviour and environmental conditions.",
+        "image": "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
         "images": [
-            "assets/images/projects/6_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
-            "assets/images/projects/6_Autonomous Underwater Vehicle (AUV) – Team Yathra/2.jpg",
-            "assets/images/projects/6_Autonomous Underwater Vehicle (AUV) – Team Yathra/3.jpg"
+            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
+            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/2.jpeg",
+            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/3.jpeg",
+            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/4.jpg",
+            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/5.jpeg",
+            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/6.jpeg",
+            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/7.jpeg"
         ],
         "tags": [
-            "Robotics",
-            "Autonomous Systems",
-            "Computer Vision",
+            "AVR Assembly",
             "Embedded Systems",
-            "Control Systems"
+            "PCB Design",
+            "Low-Power Design",
+            "Product Development"
         ],
         "technologies": [
-            "Autonomous Robotics",
+            "ATmega328P",
+            "AVR Assembly",
+            "HX711",
             "Embedded Systems",
-            "Computer Vision",
-            "Control Systems",
-            "Sensor Integration",
-            "Mechanical Design",
-            "Mission Planning"
+            "Signal Processing",
+            "PCB Design",
+            "Fusion 360",
+            "Low-Power Design",
+            "Laser Cutting",
+            "Acrylic Fabrication"
+        ],
+        "team": [
+            "S.L. Adams",
+            "H.A.O.I.A. Hettiarachchi",
+            "S.S. Vitharana"
         ],
         "projectUrl": "",
         "githubUrl": "",
@@ -543,23 +565,212 @@ const portfolioData = {
         "documentationUrl": "",
         "linkedinUrl": "",
         "fullDetails": {
-            "overview": "Developed by Team Yathra to represent the University of Peradeniya at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025, this project focused on designing and building an autonomous underwater vehicle from scratch.\n\nThe project brought together mechanical design, electronics, embedded systems, and autonomous control to address the challenges of underwater robotics.",
-            "technicalApproach": "The vehicle integrates a custom mechanical structure, onboard electronics, sensor systems, and embedded control for autonomous underwater navigation.\n\nComputer vision, control algorithms, and mission-planning logic work together to enable the vehicle to perceive its surroundings, navigate underwater environments, and execute predefined tasks without manual intervention.",
+            "overview": "Bottle Mate V1.0 is the first iteration of an intelligent hydration monitoring device. Unlike conventional timer-based reminders, it tracks actual water consumption and dynamically adjusts reminder intervals based on drinking habits and ambient temperature.\n\nDesigned as a compact desktop device, Bottle Mate brings together embedded intelligence, energy efficiency, and practical product design.",
+            "technicalApproach": "Built around an ATmega328P microcontroller, the system uses an HX711-based load cell interface to measure water consumption. The entire firmware is developed in AVR Assembly, enabling direct hardware control, efficient sensor processing, and low-power operation.\n\nThe system combines an adaptive reminder algorithm with interrupt-driven execution and deep-sleep power management.",
             "keyFocusAreas": [],
             "keyFeatures": [
-                "Autonomous underwater navigation.",
-                "Vision-based object detection and navigation.",
-                "Embedded control and sensor integration.",
-                "Automated mission planning and execution.",
-                "Custom mechanical and waterproof enclosure design.",
-                "Multidisciplinary hardware and software integration."
+                "Real-time water consumption monitoring.",
+                "Adaptive hydration reminders.",
+                "Temperature-aware reminder scheduling.",
+                "Bare-metal firmware written entirely in AVR Assembly.",
+                "Deep-sleep and interrupt-driven operation.",
+                "Noise-filtered sensor processing.",
+                "Integrated LCD interface."
+            ],
+            "myContributions": "",
+            "designAndDevelopment": "",
+            "designAndManufacturing": "The development journey began with hand-drawn sketches, followed by 3D modelling in Fusion 360 and custom electronics design.\n\nA custom-shaped, two-layer PCB was designed and fabricated in-house to maximise the available internal space. The curved enclosure was manufactured using laser-cut and heat-formed acrylic, resulting in a compact and fully integrated physical prototype.",
+            "challengesAndSolutions": "",
+            "resultsAndOutcomes": "",
+            "achievements": "",
+            "currentProgress": "",
+            "futureDevelopment": "",
+            "problemStatement": "",
+            "architecture": ""
+        }
+    },
+    {
+        "id": "project-buzzer-system",
+        "title": "Quiz Buzzer System – FinLit Expo 2026",
+        "category": "Electronics & Hardware Systems",
+        "badge": "",
+        "projectType": "Event-based Team Project",
+        "status": "",
+        "duration": "",
+        "featured": true,
+        "customPageUrl": "",
+        "summary": "A plug-and-play, three-team quiz buzzer system built for reliable first-press detection and fair competition at FinLit Expo 2026.",
+        "image": "assets/images/projects/8_Buzzer_system/8_Buzzer system/1.jpg",
+        "images": [
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/1.jpg",
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/2.jpg",
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/3.jpg",
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/4.jpg",
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/5.jpg"
+        ],
+        "tags": [
+            "Digital Electronics",
+            "Hardware Logic",
+            "Product Design",
+            "Laser Cutting"
+        ],
+        "technologies": [
+            "Digital Electronics",
+            "Hardware Logic",
+            "RJ45 Connectivity",
+            "Electronic Assembly",
+            "Laser Cutting",
+            "Hardware Prototyping",
+            "Product Design"
+        ],
+        "team": [
+            "Sithum Sathsara",
+            "Olitha Induwara"
+        ],
+        "imageCaptions": {
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/1.jpg": "Complete kit – controller, three team pads and cables",
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/2.jpg": "Compact central controller and quizmaster reset",
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/3.jpg": "Three team pads and long cable runs",
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/4.jpg": "Labelled RJ45 team connections and controller interface",
+            "assets/images/projects/8_Buzzer_system/8_Buzzer system/5.jpg": "Live quiz competition at the Arts Theatre"
+        },
+        "popupLayout": {
+            "version": 1,
+            "view": "popup",
+            "variant": "expanded",
+            "hero": {
+                "image": "assets/images/projects/8_Buzzer_system/8_Buzzer system/1.jpg",
+                "caption": "The complete three-team quiz buzzer kit",
+                "label": "FinLit Expo 2026 · Live Event Project",
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "Team inputs"
+                    },
+                    {
+                        "value": "RJ45",
+                        "label": "Wired connectivity"
+                    },
+                    {
+                        "value": "Hardware",
+                        "label": "First-press lockout"
+                    }
+                ]
+            },
+            "sections": [
+                {
+                    "id": "kit",
+                    "title": "A compact, plug-and-play kit",
+                    "eyebrow": "01 / PRODUCT DESIGN",
+                    "paragraphs": [
+                        "The system consists of a central quizmaster controller and three individual team pads. A dedicated reset button, sounder, and clearly labelled team ports keep the setup simple.",
+                        "The custom laser-cut housings make the equipment compact and easy to handle, transport and set up on stage."
+                    ],
+                    "images": [
+                        "assets/images/projects/8_Buzzer_system/8_Buzzer system/2.jpg"
+                    ],
+                    "layout": "split"
+                },
+                {
+                    "id": "connectivity",
+                    "title": "Simple connections, reliable operation",
+                    "eyebrow": "02 / WIRED CONNECTIVITY",
+                    "paragraphs": [
+                        "Ordinary **Ethernet patch cables** connect the buzzer pads to the controller through **RJ45 sockets**. Long, replaceable cable runs allow teams to sit comfortably apart, while the locking connectors help keep the connections secure.",
+                        "The cables carry direct button and indication signals rather than network traffic. There is no pairing, network configuration or wireless dependency."
+                    ],
+                    "images": [
+                        "assets/images/projects/8_Buzzer_system/8_Buzzer system/3.jpg",
+                        "assets/images/projects/8_Buzzer_system/8_Buzzer system/4.jpg"
+                    ],
+                    "layout": "gallery"
+                },
+                {
+                    "id": "lockout",
+                    "title": "First press wins",
+                    "eyebrow": "03 / HARDWARE LOGIC",
+                    "paragraphs": [
+                        "The first valid button press is latched by the hardware. The controller activates the sounder and indication for that team, while the other inputs remain locked out until the quizmaster resets the round."
+                    ],
+                    "steps": [
+                        {
+                            "title": "Ready",
+                            "description": "All three teams can respond."
+                        },
+                        {
+                            "title": "First press",
+                            "description": "The first team input is latched."
+                        },
+                        {
+                            "title": "Lock & indicate",
+                            "description": "Other inputs are disabled; feedback is activated."
+                        },
+                        {
+                            "title": "Reset",
+                            "description": "The quizmaster clears the round."
+                        }
+                    ],
+                    "images": [],
+                    "layout": "steps"
+                },
+                {
+                    "id": "event",
+                    "title": "From the workbench to the stage",
+                    "eyebrow": "04 / LIVE DEPLOYMENT",
+                    "paragraphs": [
+                        "The completed quiz buzzer system was used at **FinLit Expo 2026**, organised by the Central Bank of Sri Lanka at the University of Peradeniya.",
+                        "Its live deployment at the Arts Theatre made simple setup, dependable operation and accessibility to the quizmaster important practical design considerations."
+                    ],
+                    "images": [
+                        "assets/images/projects/8_Buzzer_system/8_Buzzer system/5.jpg"
+                    ],
+                    "layout": "split"
+                }
+            ],
+            "captions": {
+                "assets/images/projects/8_Buzzer_system/8_Buzzer system/1.jpg": "Complete kit – controller, three team pads and cables",
+                "assets/images/projects/8_Buzzer_system/8_Buzzer system/2.jpg": "Compact central controller and quizmaster reset",
+                "assets/images/projects/8_Buzzer_system/8_Buzzer system/3.jpg": "Three team pads and long cable runs",
+                "assets/images/projects/8_Buzzer_system/8_Buzzer system/4.jpg": "Labelled RJ45 team connections and controller interface",
+                "assets/images/projects/8_Buzzer_system/8_Buzzer system/5.jpg": "Live quiz competition at the Arts Theatre"
+            },
+            "footer": {
+                "showTechnologies": true,
+                "showTeam": true,
+                "showProjectLinksWhenProvided": true
+            },
+            "presentation": {
+                "maxWidth": 1080,
+                "maxViewportHeight": "90vh",
+                "respectExistingTheme": true,
+                "internalScroll": true,
+                "compactTypography": true,
+                "imageLightbox": true
+            }
+        },
+        "projectUrl": "",
+        "githubUrl": "",
+        "demoUrl": "",
+        "documentationUrl": "",
+        "linkedinUrl": "",
+        "fullDetails": {
+            "overview": "Developed for FinLit Expo 2026, organised by the Central Bank of Sri Lanka at the University of Peradeniya, this project brought a practical hardware solution to a live quiz competition at the Arts Theatre.\n\nThe system combines a compact quizmaster controller with three team buzzer pads. Designed for quick setup and straightforward operation, it requires only wired connections and power before the competition can begin.",
+            "technicalApproach": "The controller uses hardware-based first-press lockout logic. When a team presses its button, the circuit latches that team's input, activates audible and visual feedback, and prevents the remaining teams from registering a response. A dedicated reset button clears the state for the next question.\n\nStandard Ethernet patch cables and RJ45 connectors connect the team pads to the controller. The cables carry the buzzer and indicator signals directly; the system does not depend on Ethernet networking or wireless pairing.\n\nCustom laser-cut housings, accessible connections and a compact central controller make the kit easy to transport, deploy and maintain during an event.",
+            "keyFocusAreas": [],
+            "keyFeatures": [
+                "Three independent team buzzer pads.",
+                "Hardware-based first-press detection and lockout.",
+                "Audible feedback and team indication.",
+                "Dedicated quizmaster reset button.",
+                "Plug-and-play RJ45 cable connections.",
+                "Compact laser-cut controller and buzzer housings."
             ],
             "myContributions": "",
             "designAndDevelopment": "",
             "designAndManufacturing": "",
             "challengesAndSolutions": "",
-            "resultsAndOutcomes": "",
-            "achievements": "Secured 5th Place at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025, representing the University of Peradeniya on an international stage.",
+            "resultsAndOutcomes": "The completed system was deployed during the live FinLit Expo 2026 quiz competition at the Arts Theatre, University of Peradeniya, demonstrating the practical value of designing dependable, easy-to-use electronics for a real event.",
+            "achievements": "",
             "currentProgress": "",
             "futureDevelopment": "",
             "problemStatement": "",
@@ -577,14 +788,14 @@ const portfolioData = {
         "featured": true,
         "customPageUrl": "",
         "summary": "A non-contact rotational speed measurement system using electromagnetic induction and experimental calibration to convert rotational speed into measurable voltage signals.",
-        "image": "assets/images/projects/7_RPM Induction Sensor – Electromagnetic Speed Measurement System/1.jpg",
+        "image": "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/1.jpg",
         "images": [
-            "assets/images/projects/7_RPM Induction Sensor – Electromagnetic Speed Measurement System/1.jpg",
-            "assets/images/projects/7_RPM Induction Sensor – Electromagnetic Speed Measurement System/2.jpg",
-            "assets/images/projects/7_RPM Induction Sensor – Electromagnetic Speed Measurement System/3.jpg",
-            "assets/images/projects/7_RPM Induction Sensor – Electromagnetic Speed Measurement System/4.jpg",
-            "assets/images/projects/7_RPM Induction Sensor – Electromagnetic Speed Measurement System/5.jpg",
-            "assets/images/projects/7_RPM Induction Sensor – Electromagnetic Speed Measurement System/6.jpg"
+            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/1.jpg",
+            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/2.jpg",
+            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/3.jpg",
+            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/4.jpg",
+            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/5.jpg",
+            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/6.jpg"
         ],
         "tags": [
             "Sensor Design",
@@ -600,6 +811,11 @@ const portfolioData = {
             "Signal Calibration",
             "Linear Regression",
             "Experimental Data Analysis"
+        ],
+        "team": [
+            "S.L. Adams",
+            "H.A.O.I.A. Hettiarachchi",
+            "S.S. Vitharana"
         ],
         "projectUrl": "",
         "githubUrl": "",
@@ -641,13 +857,13 @@ const portfolioData = {
         "featured": true,
         "customPageUrl": "",
         "summary": "An IoT-enabled solar energy management system designed to optimise power utilisation through intelligent communication and coordination between multiple inverters.",
-        "image": "assets/images/projects/8_Smart Solar Inverter – Intelligent Energy Management System/1.jpeg",
+        "image": "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/1.jpeg",
         "images": [
-            "assets/images/projects/8_Smart Solar Inverter – Intelligent Energy Management System/1.jpeg",
-            "assets/images/projects/8_Smart Solar Inverter – Intelligent Energy Management System/2.jpeg",
-            "assets/images/projects/8_Smart Solar Inverter – Intelligent Energy Management System/3.jpeg",
-            "assets/images/projects/8_Smart Solar Inverter – Intelligent Energy Management System/4.jpeg",
-            "assets/images/projects/8_Smart Solar Inverter – Intelligent Energy Management System/5.jpeg"
+            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/1.jpeg",
+            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/2.jpeg",
+            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/3.jpeg",
+            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/4.jpeg",
+            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/5.jpeg"
         ],
         "tags": [
             "Power Electronics",

@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "view": "popup",
+  "variant": "expanded",
+  "hero": {
+    "image": "1.jpg",
+    "caption": "The complete three-team quiz buzzer kit",
+    "label": "FinLit Expo 2026 · Live Event Project",
+    "highlights": [
+      {
+        "value": "3",
+        "label": "Team inputs"
+      },
+      {
+        "value": "RJ45",
+        "label": "Wired connectivity"
+      },
+      {
+        "value": "Hardware",
+        "label": "First-press lockout"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "kit",
+      "title": "A compact, plug-and-play kit",
+      "eyebrow": "01 / PRODUCT DESIGN",
+      "paragraphs": [
+        "The system consists of a central quizmaster controller and three individual team pads. A dedicated reset button, sounder, and clearly labelled team ports keep the setup simple.",
+        "The custom laser-cut housings make the equipment compact and easy to handle, transport and set up on stage."
+      ],
+      "images": [
+        "2.jpg"
+      ],
+      "layout": "split"
+    },
+    {
+      "id": "connectivity",
+      "title": "Simple connections, reliable operation",
+      "eyebrow": "02 / WIRED CONNECTIVITY",
+      "paragraphs": [
+        "Ordinary **Ethernet patch cables** connect the buzzer pads to the controller through **RJ45 sockets**. Long, replaceable cable runs allow teams to sit comfortably apart, while the locking connectors help keep the connections secure.",
+        "The cables carry direct button and indication signals rather than network traffic. There is no pairing, network configuration or wireless dependency."
+      ],
+      "images": [
+        "3.jpg",
+        "4.jpg"
+      ],
+      "layout": "gallery"
+    },
+    {
+      "id": "lockout",
+      "title": "First press wins",
+      "eyebrow": "03 / HARDWARE LOGIC",
+      "paragraphs": [
+        "The first valid button press is latched by the hardware. The controller activates the sounder and indication for that team, while the other inputs remain locked out until the quizmaster resets the round."
+      ],
+      "steps": [
+        {
+          "title": "Ready",
+          "description": "All three teams can respond."
+        },
+        {
+          "title": "First press",
+          "description": "The first team input is latched."
+        },
+        {
+          "title": "Lock & indicate",
+          "description": "Other inputs are disabled; feedback is activated."
+        },
+        {
+          "title": "Reset",
+          "description": "The quizmaster clears the round."
+        }
+      ],
+      "images": [],
+      "layout": "steps"
+    },
+    {
+      "id": "event",
+      "title": "From the workbench to the stage",
+      "eyebrow": "04 / LIVE DEPLOYMENT",
+      "paragraphs": [
+        "The completed quiz buzzer system was used at **FinLit Expo 2026**, organised by the Central Bank of Sri Lanka at the University of Peradeniya.",
+        "Its live deployment at the Arts Theatre made simple setup, dependable operation and accessibility to the quizmaster important practical design considerations."
+      ],
+      "images": [
+        "5.jpg"
+      ],
+      "layout": "split"
+    }
+  ],
+  "captions": {
+    "1.jpg": "Complete kit – controller, three team pads and cables",
+    "2.jpg": "Compact central controller and quizmaster reset",
+    "3.jpg": "Three team pads and long cable runs",
+    "4.jpg": "Labelled RJ45 team connections and controller interface",
+    "5.jpg": "Live quiz competition at the Arts Theatre"
+  },
+  "footer": {
+    "showTechnologies": true,
+    "showTeam": true,
+    "showProjectLinksWhenProvided": true
+  },
+  "presentation": {
+    "maxWidth": 1080,
+    "maxViewportHeight": "90vh",
+    "respectExistingTheme": true,
+    "internalScroll": true,
+    "compactTypography": true,
+    "imageLightbox": true
+  }
+}
