@@ -1246,9 +1246,10 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
     const caption = captions[src] || fallbackCaption || "";
     const idx = getImgIndex(src);
     return `
-      <figure class="group/fig rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-elevated)]/60 transition-all duration-300 hover:border-[var(--border-highlight)]">
+      <figure class="group/fig relative rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-elevated)]/60 transition-all duration-300 hover:border-[var(--border-highlight)]">
         <button type="button"
                 onclick="openProjectLightbox('${project.id}', ${idx})"
+                aria-label="${escapeHtml(caption || project.title)}"
                 class="relative block w-full ${aspectClass} overflow-hidden bg-slate-950 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]">
           <img src="${safeSrc}"
                alt="${escapeHtml(caption || project.title)}"
@@ -1257,8 +1258,12 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
           <span class="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/60 backdrop-blur-md text-white/90 border border-white/10 opacity-75 group-hover/fig:opacity-100 group-hover/fig:text-teal-300 transition-all" aria-hidden="true">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
           </span>
+          ${caption ? `
+            <span class="absolute inset-x-0 bottom-0 px-3 py-2.5 pt-7 bg-gradient-to-t from-black/85 via-black/55 to-transparent text-left text-[11px] sm:text-xs text-white/95 leading-snug opacity-0 translate-y-1 group-hover/fig:opacity-100 group-hover/fig:translate-y-0 group-focus-visible/fig:opacity-100 transition-all duration-300 pointer-events-none">
+              ${escapeHtml(caption)}
+            </span>
+          ` : ""}
         </button>
-        ${caption ? `<figcaption class="px-3.5 py-2.5 text-xs text-[var(--text-muted)] leading-snug border-t border-[var(--border-color)]/70">${escapeHtml(caption)}</figcaption>` : ""}
       </figure>
     `;
   };
