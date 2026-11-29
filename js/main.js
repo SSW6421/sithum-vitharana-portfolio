@@ -507,12 +507,9 @@ function renderProjects(projects) {
         .map((tag) => `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(tag)}</span>`)
         .join("");
 
-      const hasSignalLine = /emg|semg|biomedical|electronics|signal|socket|sensor/i.test(`${project.title} ${project.category}`);
-      const signalLineHtml = hasSignalLine
-        ? `<svg class="signal-line-svg" viewBox="0 0 220 14" aria-hidden="true">
+      const signalLineHtml = `<svg class="signal-line-svg" viewBox="0 0 220 14" aria-hidden="true">
              <path class="signal-line-path" d="M0 9 L66 9 L72 9 L76 4 L81 12 L86 2 L91 11 L95 7 L99 9 L220 9" />
-           </svg>`
-        : "";
+           </svg>`;
 
       const hasCustomPage = Boolean(project.customPageUrl && project.customPageUrl.trim());
       const customUrl = hasCustomPage ? escapeHtml(project.customPageUrl.trim()) : "";
