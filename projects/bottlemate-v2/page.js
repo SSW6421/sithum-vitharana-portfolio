@@ -47,12 +47,12 @@ function renderPage(d) {
   if(hasDemo)sec('demonstration','02 / Evaluation','Product demonstration',
       copy(d.demoIntro)+(d.evaluationDate?'<div class="bm-date">'+esc(d.evaluationDate)+'</div>':'')+
       (videos('evaluation').length?videos('evaluation').map((v,i)=>video(v,i===0?d.demoTitle:'Additional demonstration',i===0?d.demoCaption:'')).join(''):embed(d.demoVideoUrl,d.demoTitle||'Product demonstration'))+
-      gallery('evaluation',images('evaluation'),'bm-gallery-three'),'Demo');
+      gallery('evaluation',images('evaluation'),'bm-gallery-five'),'Demo');
   sec('contributions','03 / Individual Contribution','My engineering contributions',
       '<div class="bm-contribution">'+copy(d.myContributionsIntro)+list(d.myContributionsList)+'</div>','My Role');
   sec('smart-base','04 / Product Design','The smart base',
       '<div class="bm-split">'+featured('smart-base',images('smart-base'),0,'bm-featured')+'<div>'+copy(d.smartBaseDescription)+list(d.smartBaseFeatures)+'</div></div>'+
-      gallery('smart-base-more',images('smart-base').slice(1),'bm-gallery-single')+
+      gallery('smart-base-more',images('smart-base').slice(1),'bm-gallery-four')+
       (images('oled-interface').length?'<h3>128 × 64 OLED interface</h3>'+gallery('oled-interface',images('oled-interface'),'bm-oled-grid'):'')+
       videos('firmware').map(v=>video(v,'Standalone base demonstration')).join(''),'Smart Base');
   const hardware=images('hardware');
@@ -65,7 +65,7 @@ function renderPage(d) {
   const mech=images('mechanical');
   sec('mechanical','06 / Fusion 360 & Manufacturing','Mechanical design & enclosure',
       copy(d.mechanicalDescription)+featured('mechanical',mech,0,'bm-cad-hero')+
-      gallery('mechanical-more',mech.slice(1),'bm-gallery-three')+
+      gallery('mechanical-more',mech.slice(1),'bm-gallery-four')+
       videos('mechanical').map(v=>video(v,'Enclosure development')).join('')+
       downloads(m.mechanical?.documents),'Mechanical');
   sec('firmware','07 / Embedded Intelligence','Firmware & connectivity',
@@ -79,10 +79,10 @@ function renderPage(d) {
       [...videos('app-light'),...videos('app-dark')].map(v=>video(v,'Application walkthrough')).join('')+
       (!videos('app-light').length&&!videos('app-dark').length?embed(d.appWalkthroughVideoUrl,'Application walkthrough') : ''),'Mobile App');
   sec('product-experience','09 / Presentation & Documentation','Product experience',
-      copy(d.productExperienceIntro)+list(d.productExperienceItems)+(d.productDevelopmentNote?'<div class="bm-research"><h3>Product development</h3>'+copy(d.productDevelopmentNote)+'</div>':'')+gallery('packaging',images('packaging'),'bm-gallery-three')+
+      copy(d.productExperienceIntro)+list(d.productExperienceItems)+(d.productDevelopmentNote?'<div class="bm-research"><h3>Product development</h3>'+copy(d.productDevelopmentNote)+'</div>':'')+gallery('packaging',images('packaging'),'bm-gallery-four')+
       downloads(m.documents?.documents)+
       '<div class="bm-website"><div class="bm-section-bar"><div><h3>Dedicated product website</h3>'+copy(d.websiteDescription)+'</div>'+(valid(d.productWebsiteUrl)?action(d.productWebsiteUrl,'Open Product Website',true,true):'')+'</div>'+
-      gallery('website',images('website'),'bm-gallery-three')+'</div>','Product Experience');
+      gallery('website',images('website'),'bm-gallery-four')+'</div>','Product Experience');
   sec('team','10 / Collaboration','Project team',
       copy(d.teamCourseNote)+gallery('team',images('team'),'bm-gallery-two')+
       '<div class="bm-team">'+(d.teamMembers||[]).map(t=>'<div><h4>'+esc(t.title)+'</h4><p>'+esc(t.description)+'</p></div>').join('')+'</div>'+
@@ -104,9 +104,117 @@ function updateLightbox() {
 }
 function navigateBmLightbox(n){const a=galleries[activeGallery];if(a){activeIndex=(activeIndex+n+a.length)%a.length;updateLightbox()}}
 function closeBmLightbox(){const b=$('bm-lightbox');if(b.classList.contains('hidden'))return;b.classList.add('hidden');b.classList.remove('flex');document.body.style.overflow='';$('bm-lb-img').removeAttribute('src');previousFocus?.focus();activeGallery=null;}
+function initTechMeshCanvas() {
+  const canvas = document.getElementById('tech-mesh-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  let width = 0, height = 0, dpr = 1, particles = [], raf;
+  const mouse = { x: null, y: null, radius: 170 };
+  let lastScrollY = window.scrollY, scrollVelocity = 0;
+  let active = !document.hidden;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(Math.max(Math.floor((width * height) / 17000), 30), 75);
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.8 + 1.0,
+      ps: Math.random() * 0.02 + 0.008,
+      pp: Math.random() * Math.PI * 2,
+      d: Math.random() * 0.5 + 0.5
+    }));
+  }
+
+  function draw() {
+    if (!active) return;
+    ctx.clearRect(0, 0, width, height);
+    scrollVelocity *= 0.88;
+    const isDark = document.documentElement.classList.contains('dark');
+    const base = isDark ? 'rgba(98, 216, 201,' : 'rgba(0, 107, 99,';
+    const maxDist = 145;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy - scrollVelocity * 0.18 * p.d;
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < -10) p.y = height + 10;
+      else if (p.y > height + 10) p.y = -10;
+
+      if (mouse.x !== null && mouse.y !== null) {
+        const dx = mouse.x - p.x, dy = mouse.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < mouse.radius) {
+          const f = (mouse.radius - dist) / mouse.radius;
+          p.x -= (dx / dist) * f * 1.15;
+          p.y -= (dy / dist) * f * 1.15;
+        }
+      }
+
+      p.pp += p.ps;
+      const pulse = Math.sin(p.pp);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, Math.max(p.r + pulse * 0.45, 0.75), 0, Math.PI * 2);
+      ctx.fillStyle = `${base} ${(isDark ? 0.52 : 0.42) + pulse * 0.12})`;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < maxDist) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `${base} ${(1 - dist / maxDist) * (isDark ? 0.19 : 0.13)})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+
+      if (mouse.x !== null && mouse.y !== null) {
+        const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dist < mouse.radius) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `${base} ${(1 - dist / mouse.radius) * (isDark ? 0.34 : 0.24)})`;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+        }
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  document.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+  window.addEventListener('scroll', () => {
+    const curY = window.scrollY;
+    scrollVelocity = Math.max(Math.min(curY - lastScrollY, 35), -35);
+    lastScrollY = curY;
+  }, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    active = !document.hidden;
+    cancelAnimationFrame(raf);
+    if (active) raf = requestAnimationFrame(draw);
+  });
+  window.addEventListener('resize', resize);
+  resize();
+  if (active) raf = requestAnimationFrame(draw);
+}
+
 function init() {
   if(!window.bottleMateData){$('bm-hero').innerHTML='<p class="bm-wrap">Project content not available.</p>';return;}
   renderPage(window.bottleMateData);
+  initTechMeshCanvas();
   const syncTheme=()=>{const dark=document.documentElement.classList.contains('dark');document.querySelectorAll('.theme-icon').forEach(e=>e.innerHTML=dark?'☀':'☾');};
   syncTheme();
   document.querySelectorAll('.theme-toggle').forEach(b=>b.addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',dark?'dark':'light')}catch{}syncTheme()}));
