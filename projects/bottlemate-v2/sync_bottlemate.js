@@ -14,7 +14,7 @@ for (const line of text.split(/\r?\n/)) {
 }
 const camel = s => s.replace(/&/g,' ').trim().split(/\s+/).map((v,i) => i ? v[0].toUpperCase()+v.slice(1).toLowerCase() : v.toLowerCase()).join('');
 const arrays = new Set(['Highlights','My Contributions List','Smart Base Features','Firmware Highlights','App Features','Product Experience Items']);
-const structures = new Set(['Hardware Subsections','Team Members','Firmware Timeline']);
+const structures = new Set(['Hardware Subsections','Team Members','Firmware Timeline','Smart Base Interfaces']);
 const data = {};
 for (const [k,v] of Object.entries(fields)) {
   const t = v.trim(), ck = camel(k);

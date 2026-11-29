@@ -1,6 +1,6 @@
 # BOTTLEMATE V2.0 — DEDICATED PROJECT PAGE
 # Edit the text and numbered media, then run node sync_bottlemate.js in this folder.
-# Captions are maintained in captions.json. Empty media sections remain hidden.
+# Inline **bold** highlights are supported safely inside paragraphs.
 
 Title: BottleMate V2.0 – Smart Hydration Base & Android App
 Category: Embedded Systems & Product Development
@@ -20,87 +20,95 @@ Summary:
 A connected hydration base that tracks actual water intake, adapts reminders and synchronises with an Android companion app.
 
 Hero Intro:
-BottleMate V2.0 turns an ordinary bottle into a smart hydration companion. It brings together custom electronics, a compact enclosure, an interactive OLED interface and an Android application in a complete product prototype.
+BottleMate V2.0 turns an ordinary bottle into a smart hydration companion. It brings together **custom ESP32-C3 electronics**, a **compact Fusion 360 enclosure**, an **animated OLED interface** and a connected **Android application** in a complete product prototype.
 
 Overview:
-Traditional hydration reminders follow a timer, whether or not a person has already had a drink. BottleMate takes a different approach: the base measures bottle weight to recognise drinking and refilling, and uses that information to adapt its reminders.
+BottleMate V2.0 takes a different approach to everyday hydration. Instead of relying on fixed reminder intervals, it measures **actual water consumption** and adapts reminders based on drinking behaviour.
 
-Building on the original BottleMate V1.0, this version introduces ESP32-C3 hardware, Bluetooth and Wi-Fi connectivity, a redesigned physical interface and companion software. Personalised goals and reminder logic draw on published hydration research. It is a wellness prototype, not a medical device.
+Building on the original BottleMate V1.0, this version brings together **custom embedded hardware**, **intelligent sensing**, an interactive physical interface and a connected Android application.
+
+The result is a complete product prototype designed for practical everyday use.
 
 Research & Validation:
-The project draws on the water-turnover study by Yamada et al. (Science, 2022) and published hydration guidance. Our evaluation compared the goal and reminder calculations on the embedded controller and the app against the same examples. This checks implementation consistency rather than clinical accuracy.
+The project draws on the water-turnover study by **Yamada et al. (Science, 2022)** and published hydration guidance. Our evaluation compared the goal and reminder calculations on the embedded controller and the app against the same examples—verifying **implementation consistency** rather than clinical or medical validation.
 
 Highlights:
-- ESP32-C3 embedded controller
-- Load cell and 24-bit HX711
+- ESP32-C3 controller
+- 24-bit HX711 sensing
 - 128×64 OLED display
-- 12-LED status ring
-- Bluetooth LE and Wi-Fi
+- 12-LED light ring
+- Bluetooth LE & Wi-Fi
 - Android companion app
 
 Demo Title: Product Evaluation & Live Demonstration
-Demo Caption: 26 November 2026 · The assembled base, mobile app, smartwatch notification, packaging and project team.
+Demo Caption: Product Evaluation — 26 November 2026 · Working base, Android app, smartwatch notification and packaging.
 Demo Intro:
-Presented as a complete product experience, with the working base, companion app and branded packaging alongside the user guides and warranty card. The video and photographs capture the final evaluation at the department.
+Presented as a complete product experience, with the working base, **Android companion app**, smartwatch notifications and **branded packaging** alongside printed user guides and a warranty card.
 
 My Contributions Intro:
-My primary contribution was the electronic hardware and physical product design. I led the circuit design, custom PCB layout and Fusion 360 enclosure development, working with the team to bring these subsystems together in the finished prototype.
+My primary contribution focused on the **electronic hardware and mechanical product design**, from circuit development and custom PCB layout to Fusion 360 modelling, enclosure design and physical system integration. Other areas—including the Android application, firmware logic and graphic packaging—were developed collaboratively by the project team.
 
 My Contributions List:
 - Electronic circuit and hardware architecture
 - Custom two-layer PCB design in KiCad
-- PCB fabrication planning and hardware integration
-- Fusion 360 mechanical modelling and enclosure design
-- Component placement and internal space optimisation
-- Prototype development and collaborative product evaluation
+- PCB fabrication and hardware integration
+- Fusion 360 mechanical modelling
+- Enclosure design and space optimisation
+- Product prototyping and evaluation
 
+Smart Base Tagline: Intelligence in a compact form.
 Smart Base Description:
-Place a bottle on the base, lift it to drink and return it. Weight changes are processed to distinguish a sip from a refill or incidental movement. The base works independently of a phone, with a rotary knob for navigating the OLED interface and a colour-coded light ring for immediate feedback.
+The BottleMate base measures changes in bottle weight to recognise **sips and refills**. It operates independently through its **rotary control**, **animated OLED interface** and **colour-coded light ring**, with optional connectivity to the Android application.
+
+Smart Base Interfaces:
+- 128 × 64 OLED Display | Real-time hydration information, reminder countdowns, consumption statistics and device settings.
+- 12-LED Light Ring | Colour-coded visual feedback for reminders, connectivity and hydration progress.
+- Rotary Control | Direct interaction with calibration, settings and device features without requiring a smartphone.
 
 Smart Base Features:
 - Automatic sip and refill detection
 - Adaptive reminder scheduling
 - Ambient temperature and humidity sensing
-- Standalone operation with rotary control
-- Animated OLED interface and local history
-- Colour-coded LED ring and audible reminders
-- Rechargeable, battery-powered operation
+- Standalone rotary control
+- Animated OLED & local history
+- Rechargeable battery operation
 
 OLED Captions:
-1: Home · progress and countdown
-2: Sip recorded
-3: Refill detected
-4: Reminder notification
-5: Daily intake statistics
-6: Room temperature and humidity
-7: Rotary menu
-8: Daily goal reached
+1: OLED — Home & countdown
+2: OLED — Sip recorded
+3: OLED — Refill detected
+4: OLED — Reminder alert
+5: OLED — Daily intake stats
+6: OLED — Room environment
+7: OLED — Rotary menu
+8: OLED — Goal reached
 
 Hardware Intro:
-The hardware was designed around the physical product rather than packaged into a generic enclosure. The PCB integrates the controller and peripheral connections while making effective use of the available space. The team fabricated and assembled the boards in-house.
+The hardware was designed around the physical product, rather than fitting a conventional circuit board into a generic enclosure. A **custom two-layer PCB** brings the controller, sensing interfaces, lighting and peripheral connections together within the available space.
 
+Hardware Copper Label: Two-layer PCB — Top and Bottom Copper Layouts
 Hardware Subsections:
-- Electronic system design | An ESP32-C3 controller interfaces with the HX711 load-cell measurement system, environmental sensor, OLED display, rotary control, lighting and power subsystem. The custom board brings these connections together for the integrated prototype.
-- Custom two-layer PCB | I developed the KiCad layout with routing on both copper layers and a compact component arrangement, considering the enclosure geometry, access to connectors and practical assembly.
-- From PCB to physical prototype | The board was fabricated in-house using copper pattern transfer, etching and drilling. The team then populated the board, assembled the peripherals and used component-level testing to check the hardware before integration.
+- Electronic System Design | The electronic system integrates an **ESP32-C3 controller**, **HX711 load-cell measurement interface**, environmental sensing, OLED display, rotary control and power management within a compact embedded architecture.
+- Custom Two-Layer PCB | The PCB was designed in **KiCad**, considering component placement, routing on both copper layers, connector accessibility and the mechanical constraints of the enclosure.
+- From PCB to Physical Prototype | The team fabricated the boards **in-house**, progressing from copper pattern transfer and etching to drilling, component assembly, testing and final hardware integration.
 
 Mechanical Description:
-The enclosure was modelled in Fusion 360 as a compact, circular assembly. The mechanical design accommodates the weighing platform, load cell, PCB, battery, OLED, rotary control and lighting assembly while keeping the device easy to use.
+The enclosure was developed in **Fusion 360** as a compact, circular assembly, integrating the weighing mechanism, electronics, battery, OLED display, rotary control and lighting system.
 
-The upper and lower enclosure parts were developed as separate components, with attention to component fit and the placement of the weighing mechanism. The supplied STL models below show the actual geometry used in the design, alongside the assembled CAD view and exploded product illustration.
+The upper and lower enclosure parts were designed separately to accommodate internal components while maintaining a clean, practical external form.
 
 Firmware Overview:
-The team's ESP32-C3 firmware coordinates load-cell sampling, signal filtering, sip and refill detection, adaptive reminder logic and interactive display feedback. An event-driven approach allows the interface, sensing and connectivity to work together.
+The embedded firmware coordinates **real-time weight sensing**, signal filtering, sip and refill detection, adaptive reminder scheduling and interactive display feedback.
 
-Bluetooth LE provides live communication with the Android app. A local history and Wi-Fi cloud backup support continuity when the phone is away, with data synchronised when connectivity is restored.
+The system supports **Bluetooth Low Energy** for communication with the Android application, alongside **Wi-Fi connectivity**, offline history and cloud synchronisation. Firmware development was led collaboratively by the project team.
 
 Firmware Highlights:
-- Noise-filtered weight measurements
-- Sip and refill recognition
-- Adaptive reminder planner
-- Low-power operation
-- Bluetooth LE connectivity
-- Wi-Fi and offline data synchronisation
+- Noise-filtered weight sensing
+- Sip and refill detection
+- Adaptive reminder scheduling
+- Low-power sleep modes
+- Bluetooth LE live link
+- Wi-Fi & offline cloud sync
 
 Firmware Timeline:
 - Early prototype | Arduino Uno · weighing, calibration and reminders
@@ -108,35 +116,47 @@ Firmware Timeline:
 - Feature integration | Wi-Fi backup, personalised goals and adaptive reminders
 - Final V2.x hardware | Custom PCB, rotary control, OLED, environmental sensing and light ring
 
+App Tagline: Your hydration, in your hands.
 App Intro:
-The companion Android application extends the base with personalised onboarding, real-time monitoring, hydration insights and device management. Developed by the team using React and Capacitor, it links to the base over Bluetooth LE and uses Firebase for account and cloud synchronisation.
+The companion Android application extends BottleMate beyond the physical device, bringing **personalised hydration goals**, **real-time intake monitoring**, guided calibration and detailed hydration insights into a connected mobile experience.
+
+Built using **React, Vite and Capacitor**, the application integrates **Bluetooth LE**, **Firebase** and interactive visualisations using **Three.js**.
 
 App Features:
-- Personalised goals and guided calibration
-- Live intake and device status
-- Daily and historical hydration insights
-- 3D body visualisation
-- Background reminders and notifications
-- Offline history synchronisation
-- Light and dark themes
+- Real-time hydration dashboard
+- Personalised goals & guided calibration
+- Interactive 3D body visualisation
+- Historical consumption insights
+- Bluetooth device management
+- Background notifications & cloud sync
 
 App Technologies:
 React, Vite, Capacitor, Three.js, Bluetooth LE, Firebase
 
+Product Experience Heading: Beyond the Prototype
 Product Experience Intro:
-The team took the design beyond a working circuit. BottleMate was presented with a branded box, printed user guides, a warranty card and a product label, making the prototype feel like a complete consumer device.
+From the electronics inside the base to the packaging around it, BottleMate was developed with the complete user experience in mind. The project extends beyond hardware and software into **product presentation, documentation and branding**.
+
+Packaging Title: Product Packaging
+Packaging Description: A custom-branded packaging design that presents BottleMate as a complete consumer product.
+
+Manuals Title: Designed to Get Started
+Manuals Description: A detailed **A3 fold-out user manual** and a compact **A5 quick-start guide** introduce users to setup, calibration, daily operation and device features.
+
+Warranty Title: Designed with Confidence
+Warranty Highlight: 12-Month Warranty Card Design
+Warranty Description: The product presentation includes a warranty card concept with registration information, product identification and support details.
+
+Identification Title: Attention to the Details
+Identification Description: A dedicated product rating label completes the presentation, including device identification, technical information and a QR code linking to product resources.
 
 Product Development Note:
-The project presentation also considered manufacturing costs and scalability, with an estimated prototype parts and fabrication budget of LKR 7,185. The team explored how consolidated PCB assembly and production tooling could reduce unit costs at scale.
+The team also evaluated prototyping and small-batch fabrication costs (**LKR 7,185** estimated prototype BOM and fabrication budget), exploring how consolidated PCB assembly could scale unit production.
 
-Product Experience Items:
-- Branded product packaging
-- A3 fold-out user manual and A5 quick-start guide
-- Warranty card and product rating label
-- QR code linking to product resources
-
+Website Heading: Explore BottleMate
+Website Tagline: The complete product experience, online.
 Website Description:
-The dedicated BottleMate website introduces the product, explains the light-ring feedback, showcases the mobile app and provides access to downloads and setup resources.
+The dedicated BottleMate website brings together an interactive product showcase, feature explanations, application previews, setup information and downloadable resources.
 
 Team Course Note:
 Group 05 · Electronic Product Design and Manufacture · Department of Electrical & Electronic Engineering, University of Peradeniya.
@@ -147,4 +167,4 @@ Team Members:
 - H.A.O.I.A. Hettiarachchi | Project team member
 
 Technologies:
-ESP32-C3, HX711, Embedded Systems, KiCad, PCB Design, Fusion 360, CAD, Bluetooth LE, Wi-Fi, React, Capacitor, Firebase, Product Design, Hardware Prototyping
+ESP32-C3, Embedded Systems, PCB Design, Fusion 360, Load Cell Sensing, Bluetooth LE, Wi-Fi, React, Capacitor, Firebase, Product Design, Hardware Prototyping
