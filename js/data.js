@@ -761,51 +761,76 @@ const portfolioData = {
   // ----------------------------------------------------------------------------
   achievements: [
     {
-      year: "2026",
-      title: "1st Runner-Up – UPAA USA Innovation Competition (I-to-I)",
-      issuer: "University of Peradeniya Alumni Association (UPAA) USA",
-      description: "Awarded for 'FloodLink'—a low-cost, LoRa-based real-time flood monitoring and prediction system combining IoT sensing and ML for disaster preparedness.",
-      badge: "1st Runner-Up",
-      certificateUrl: "#",
-      coverImage: "assets/images/events/upaa-usa-2026/cover.svg"
+        "id": "ach-upaa-usa-2026",
+        "year": "2026",
+        "title": "1st Runner-Up – UPAA USA Innovation Competition (I-to-I)",
+        "issuer": "University of Peradeniya Alumni Association (UPAA) USA",
+        "description": "Awarded for 'FloodLink'—a low-cost, LoRa-based real-time flood monitoring and prediction system combining IoT sensing and ML for disaster preparedness.",
+        "badge": "1st Runner-Up",
+        "certificateUrl": "#",
+        "coverImage": "assets/images/achievements/1_UPAA USA 2026/1.svg",
+        "photos": [
+            "assets/images/achievements/1_UPAA USA 2026/1.svg",
+            "assets/images/achievements/1_UPAA USA 2026/2.svg"
+        ]
     },
     {
-      year: "2025",
-      title: "Top 5 Global Finalist – Singapore AUV Challenge (SAUVC 2025)",
-      issuer: "IEEE OES & SAUVC International Robotics Committee, Singapore",
-      description: "Engineered an Autonomous Underwater Vehicle capable of computer vision navigation, embedded control, and mission planning, competing against international universities.",
-      badge: "Top 5 Global Finalist",
-      certificateUrl: "#",
-      coverImage: "assets/images/events/sauvc-2025/cover.svg"
+        "id": "ach-sauvc-2025",
+        "year": "2025",
+        "title": "Top 5 Global Finalist – Singapore AUV Challenge (SAUVC 2025)",
+        "issuer": "IEEE OES & SAUVC International Robotics Committee, Singapore",
+        "description": "Engineered an Autonomous Underwater Vehicle capable of computer vision navigation, embedded control, and mission planning, competing against international universities.",
+        "badge": "Top 5 Global Finalist",
+        "certificateUrl": "#",
+        "coverImage": "assets/images/achievements/2_SAUVC 2025/1.svg",
+        "photos": [
+            "assets/images/achievements/2_SAUVC 2025/1.svg",
+            "assets/images/achievements/2_SAUVC 2025/2.svg"
+        ]
     },
     {
-      year: "2025",
-      title: "Official Prototype Showcase at EngEx 2025",
-      issuer: "Faculty of Engineering, University of Peradeniya",
-      description: "Selected to exhibit 'NODE 1 Smart Power Socket'—an IoT energy management and power-cut safety hardware system at the national engineering exhibition.",
-      badge: "Prototype Showcase",
-      certificateUrl: "#",
-      coverImage: "assets/images/events/engex-2025/cover.svg"
+        "id": "ach-engex-2025",
+        "year": "2025",
+        "title": "Official Prototype Showcase at EngEx 2025",
+        "issuer": "Faculty of Engineering, University of Peradeniya",
+        "description": "Selected to exhibit 'NODE 1 Smart Power Socket'—an IoT energy management and power-cut safety hardware system at the national engineering exhibition.",
+        "badge": "Prototype Showcase",
+        "certificateUrl": "#",
+        "coverImage": "assets/images/achievements/3_EngEx 2025/1.svg",
+        "photos": [
+            "assets/images/achievements/3_EngEx 2025/1.svg",
+            "assets/images/achievements/3_EngEx 2025/2.svg"
+        ]
     },
     {
-      year: "2022",
-      title: "1st Runner-Up – SLIoT Challenge 2022 (Open Category)",
-      issuer: "Sri Lanka Telecom (SLT-Mobitel) & University of Moratuwa",
-      description: "Awarded for developing 'Smart Solar Inverter', an IoT-enabled distributed energy management platform for interconnected renewable solar micro-grids.",
-      badge: "1st Runner-Up",
-      certificateUrl: "#",
-      coverImage: "assets/images/events/sliot-2022/cover.svg"
+        "id": "ach-sliot-2022",
+        "year": "2022",
+        "title": "1st Runner-Up – SLIoT Challenge 2022 (Open Category)",
+        "issuer": "Sri Lanka Telecom (SLT-Mobitel) & University of Moratuwa",
+        "description": "Awarded for developing 'Smart Solar Inverter', an IoT-enabled distributed energy management platform for interconnected renewable solar micro-grids.",
+        "badge": "1st Runner-Up",
+        "certificateUrl": "#",
+        "coverImage": "assets/images/achievements/4_SLIoT 2022/1.svg",
+        "photos": [
+            "assets/images/achievements/4_SLIoT 2022/1.svg",
+            "assets/images/achievements/4_SLIoT 2022/2.svg"
+        ]
     },
     {
-      year: "2020",
-      title: "ILS Surf Lifeguard & Surf Bronze Medalist",
-      issuer: "International Life Saving Federation (ILS) / Sri Lanka Life Saving",
-      description: "Successfully completed ILS Surf Lifeguard examination. Full member affiliated with Royal Life Saving (Commonwealth) and International Maritime Rescue Federation (IMRF - UK).",
-      badge: "Bronze Medalist",
-      certificateUrl: "#",
-      coverImage: "assets/images/events/surf-lifesaving/cover.svg"
+        "id": "ach-ils-surf-lifeguard-2020",
+        "year": "2020",
+        "title": "ILS Surf Lifeguard & Surf Bronze Medalist",
+        "issuer": "International Life Saving Federation (ILS) / Sri Lanka Life Saving",
+        "description": "Successfully completed ILS Surf Lifeguard examination. Full member affiliated with Royal Life Saving (Commonwealth) and International Maritime Rescue Federation (IMRF - UK).",
+        "badge": "Bronze Medalist",
+        "certificateUrl": "#",
+        "coverImage": "assets/images/achievements/5_ILS Surf Lifeguard 2020/1.svg",
+        "photos": [
+            "assets/images/achievements/5_ILS Surf Lifeguard 2020/1.svg",
+            "assets/images/achievements/5_ILS Surf Lifeguard 2020/2.svg"
+        ]
     }
-  ],
+],
 
   // ----------------------------------------------------------------------------
   // 6. LEADERSHIP & EXPERIENCE

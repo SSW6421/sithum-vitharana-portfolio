@@ -685,58 +685,85 @@ function renderExperiences(experiences) {
   renderEngagements(experiences);
 }
 
-// --- 3.4 Achievements Section (Vertical Timeline) ---
+// --- 3.4 Achievements Section (Clickable Photo-First Card Grid) ---
 function renderAchievements(achievements) {
   const container = document.getElementById("achievements-timeline");
   if (!container) return;
 
   container.innerHTML = achievements
-    .map((item) => {
-      const coverSrc = item.coverImage || "assets/images/project-robotics.svg";
-      const certLink = item.certificateUrl && item.certificateUrl !== "#"
-        ? `<a href="${item.certificateUrl}" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--accent-primary)] hover:underline mt-3 group-hover:gap-2.5 transition-all duration-200">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-              View Certificate
-           </a>`
-        : "";
+    .map((item, index) => {
+      const photos = Array.isArray(item.photos) && item.photos.length > 0
+        ? item.photos
+        : (item.coverImage ? [item.coverImage] : []);
+      const coverSrc = item.coverImage || photos[0] || "assets/images/project-robotics.svg";
+      const photoCount = photos.length;
 
       return `
-        <div class="card-glass overflow-hidden flex flex-col group cursor-default">
-          <!-- Cover Image -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 border-b border-[var(--border-color)]">
+        <article class="project-card-interactive overflow-hidden flex flex-col group cursor-pointer"
+                 tabindex="0"
+                 role="button"
+                 aria-haspopup="dialog"
+                 aria-label="View award photos: ${escapeHtml(item.title)}"
+                 onclick="openAchievementModal(${index})"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openAchievementModal(${index});}">
+          <!-- Cover Image (object-contain + ambient blur fill) -->
+          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-[var(--border-color)] flex items-center justify-center">
+            <img
+              src="${coverSrc}"
+              alt=""
+              aria-hidden="true"
+              class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-75 brightness-75 pointer-events-none select-none"
+            />
             <img
               src="${coverSrc}"
               alt="${escapeHtml(item.title)}"
               loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-              onerror="this.onerror=null; this.src='assets/images/events/sauvc-2025/cover.svg';"
+              class="relative z-10 w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+              onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';"
             />
             <!-- Badge + Year overlay -->
-            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
-              <span class="px-2.5 py-1 rounded-md bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-highlight)] text-xs font-mono text-[var(--accent-primary)] font-semibold leading-tight">
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-20">
+              <span class="px-2.5 py-1 rounded-md bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-highlight)] text-xs font-mono text-[var(--accent-primary)] font-semibold leading-tight shadow-sm">
                 ${escapeHtml(item.badge)}
               </span>
-              <span class="px-2.5 py-1 rounded-md bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--text-muted)] leading-tight">
-                ${escapeHtml(item.year)}
+              ${item.year ? `
+                <span class="px-2.5 py-1 rounded-md bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--text-muted)] leading-tight shadow-sm">
+                  ${escapeHtml(item.year)}
+                </span>` : ''}
+            </div>
+
+            ${photoCount > 0 ? `
+              <div class="absolute bottom-3 right-3 z-20 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1">
+                <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>${photoCount} photo${photoCount > 1 ? 's' : ''}</span>
+              </div>` : ''}
+          </div>
+
+          <!-- Compact Card Body -->
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3 text-left">
+            <div>
+              ${item.issuer ? `
+                <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] leading-snug mb-1">
+                  ${escapeHtml(item.issuer)}
+                </p>` : ''}
+              <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+              ${item.description ? `
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed line-clamp-2">
+                  ${escapeHtml(item.description)}
+                </p>` : ''}
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono">
+              <span class="text-[var(--text-muted)]">${escapeHtml(item.year || 'Award')}</span>
+              <span class="text-[var(--accent-primary)] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <span>View Photos</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </span>
             </div>
           </div>
-
-          <!-- Card Body -->
-          <div class="p-5 sm:p-6 flex-1 flex flex-col space-y-2">
-            <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] leading-snug">
-              ${escapeHtml(item.issuer)}
-            </p>
-            <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] leading-snug">
-              ${escapeHtml(item.title)}
-            </h3>
-            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3 flex-1">
-              ${escapeHtml(item.description)}
-            </p>
-            ${certLink}
-          </div>
-        </div>
+        </article>
       `;
     })
     .join("");
@@ -1750,6 +1777,120 @@ function updateExperienceLightboxUI() {
   }
   if (counter) {
     counter.textContent = `${currentLightboxPhotoIndex + 1} of ${photos.length}`;
+  }
+}
+
+function openAchievementModal(index) {
+  if (!portfolioData || !Array.isArray(portfolioData.achievements)) return;
+  const item = portfolioData.achievements[index];
+  if (!item) return;
+
+  lastActiveExperienceElement = document.activeElement;
+
+  const modal = document.getElementById("experience-modal");
+  const modalBody = document.getElementById("experience-modal-body");
+  if (!modal || !modalBody) return;
+
+  const photos = Array.isArray(item.photos) && item.photos.length > 0
+    ? item.photos
+    : (item.coverImage ? [item.coverImage] : []);
+
+  const photosHtml = photos.length > 0
+    ? `
+      <div class="mt-5">
+        <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-3">
+          <span>Award Photographs (${photos.length})</span>
+          <span class="text-[11px] text-[var(--text-muted)] font-normal normal-case">Click any photo to view full-size</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          ${photos.map((src, idx) => `
+            <div class="relative group/photo cursor-pointer overflow-hidden rounded-xl border border-[var(--border-color)] aspect-[16/10] bg-slate-950 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                 tabindex="0"
+                 role="button"
+                 aria-label="Enlarge photograph ${idx + 1}: ${escapeHtml(item.title)}"
+                 onclick="openAchievementLightbox(${index}, ${idx})"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openAchievementLightbox(${index}, ${idx});}">
+              <img src="${src}" alt="" aria-hidden="true"
+                   class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-65 brightness-75 pointer-events-none select-none" />
+              <img src="${src}" alt="${escapeHtml(item.title)} — Photo ${idx + 1}" loading="lazy"
+                   class="relative z-10 w-full h-full object-contain group-hover/photo:scale-[1.03] transition-transform duration-300" />
+              <div class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-white/90">
+                ${idx + 1} / ${photos.length}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `
+    : `<p class="text-sm text-[var(--text-muted)] py-6">No photographs added yet.</p>`;
+
+  const certLinkHtml = item.certificateUrl && item.certificateUrl !== "#"
+    ? `
+      <div class="pt-4 mt-5 border-t border-[var(--border-color)] flex justify-end">
+        <a href="${item.certificateUrl}" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-lg bg-[var(--accent-primary)] text-slate-950 text-xs font-mono font-bold hover:bg-[var(--accent-hover)] inline-flex items-center gap-2 transition-all">
+          ${getIconSvg("external-link", "w-4 h-4")}
+          <span>View Certificate</span>
+        </a>
+      </div>`
+    : "";
+
+  modalBody.innerHTML = `
+    <div class="space-y-2 border-b border-[var(--border-color)] pb-4 text-left pr-8">
+      <div class="flex flex-wrap items-center gap-2">
+        ${item.badge ? `
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+            ${escapeHtml(item.badge)}
+          </span>` : ''}
+        ${item.year ? `<span class="text-xs font-mono text-[var(--text-muted)]">${escapeHtml(item.year)}</span>` : ''}
+        ${item.issuer ? `<span class="text-xs font-mono text-[var(--text-muted)]">&bull; ${escapeHtml(item.issuer)}</span>` : ''}
+      </div>
+      <h2 id="experience-modal-title" class="text-xl sm:text-2xl font-bold font-heading text-[var(--text-primary)] mt-1">
+        ${escapeHtml(item.title)}
+      </h2>
+      ${item.description ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed pt-1">${escapeHtml(item.description)}</p>` : ''}
+    </div>
+
+    ${photosHtml}
+    ${certLinkHtml}
+  `;
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.style.overflow = "hidden";
+
+  const closeBtn = document.getElementById("experience-modal-close");
+  if (closeBtn) closeBtn.focus();
+}
+
+function openAchievementLightbox(achievementIndex, photoIndex) {
+  if (!portfolioData || !Array.isArray(portfolioData.achievements)) return;
+  const item = portfolioData.achievements[achievementIndex];
+  if (!item) return;
+
+  const imgs = Array.isArray(item.photos) && item.photos.length > 0
+    ? item.photos
+    : (item.coverImage ? [item.coverImage] : []);
+  if (!imgs[photoIndex]) return;
+
+  currentLightboxEvent = {
+    title: item.title,
+    photos: imgs.map((src, idx) => ({
+      src,
+      alt: `${item.title} - Photo ${idx + 1}`,
+      caption: `${item.title} • Photo ${idx + 1} of ${imgs.length}`
+    }))
+  };
+  currentLightboxPhotoIndex = photoIndex;
+
+  updateExperienceLightboxUI();
+
+  const lightbox = document.getElementById("experience-lightbox");
+  if (lightbox) {
+    lightbox.classList.remove("hidden");
+    lightbox.classList.add("flex");
+    const closeBtn = document.getElementById("lightbox-close-btn");
+    if (closeBtn) closeBtn.focus();
   }
 }
 

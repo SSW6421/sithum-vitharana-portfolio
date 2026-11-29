@@ -1,0 +1,7 @@
+Title: 1st Runner-Up – UPAA USA Innovation Competition (I-to-I)
+Badge: 1st Runner-Up
+Year: 2026
+Issuer: University of Peradeniya Alumni Association (UPAA) USA
+
+Summary:
+Awarded for 'FloodLink'—a low-cost, LoRa-based real-time flood monitoring and prediction system combining IoT sensing and ML for disaster preparedness.

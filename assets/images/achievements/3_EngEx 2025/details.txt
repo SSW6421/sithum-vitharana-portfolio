@@ -1,0 +1,7 @@
+Title: Official Prototype Showcase at EngEx 2025
+Badge: Prototype Showcase
+Year: 2025
+Issuer: Faculty of Engineering, University of Peradeniya
+
+Summary:
+Selected to exhibit 'NODE 1 Smart Power Socket'—an IoT energy management and power-cut safety hardware system at the national engineering exhibition.

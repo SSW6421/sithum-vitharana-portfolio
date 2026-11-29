@@ -1,0 +1,7 @@
+Title: Top 5 Global Finalist – Singapore AUV Challenge (SAUVC 2025)
+Badge: Top 5 Global Finalist
+Year: 2025
+Issuer: IEEE OES & SAUVC International Robotics Committee, Singapore
+
+Summary:
+Engineered an Autonomous Underwater Vehicle capable of computer vision navigation, embedded control, and mission planning, competing against international universities.

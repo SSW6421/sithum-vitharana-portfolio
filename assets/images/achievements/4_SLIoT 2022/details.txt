@@ -1,0 +1,7 @@
+Title: 1st Runner-Up – SLIoT Challenge 2022 (Open Category)
+Badge: 1st Runner-Up
+Year: 2022
+Issuer: Sri Lanka Telecom (SLT-Mobitel) & University of Moratuwa
+
+Summary:
+Awarded for developing 'Smart Solar Inverter', an IoT-enabled distributed energy management platform for interconnected renewable solar micro-grids.
