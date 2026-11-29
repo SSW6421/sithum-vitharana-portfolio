@@ -261,13 +261,15 @@ const portfolioData = {
         "duration": "",
         "featured": true,
         "summary": "A smart water bottle base that monitors actual water consumption and delivers adaptive hydration reminders based on drinking behaviour and environmental conditions.",
-        "image": "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpg",
+        "image": "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
         "images": [
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/2.jpg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/3.jpg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/2.jpeg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/3.jpeg",
             "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/4.jpg",
-            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/5.jpg"
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/5.jpeg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/6.jpeg",
+            "assets/images/projects/3_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/7.jpeg"
         ],
         "tags": [
             "AVR Assembly",
