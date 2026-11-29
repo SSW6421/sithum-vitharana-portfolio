@@ -1,0 +1,42 @@
+Title: Smart Voice-Based Attendance System
+Category: Digital Signal Processing & Machine Learning
+Project Type: Academic Team Project
+Duration: Aug 2025 – Oct 2025
+Featured: true
+
+Summary:
+An intelligent attendance system that uses voice biometrics and speech signal processing to automatically identify individuals and record attendance.
+
+Overview:
+This project explores voice-based speaker identification as an alternative to conventional attendance systems. It aims to simplify attendance marking by identifying individuals through their unique vocal characteristics.
+
+The system was developed and evaluated using multiple recognition approaches, with additional experiments on multilingual voice inputs.
+
+Technical Approach:
+Two parallel speaker recognition approaches were developed and evaluated using Mel-Frequency Cepstral Coefficients (MFCC) and Gaussian Mixture Models (GMM).
+
+Each speaker was enrolled using a standard English phrase, with recorded voice signals processed to extract distinctive vocal characteristics. The system was then evaluated using different sentences to assess its ability to identify speakers beyond the original enrolment phrase.
+
+Key Features:
+- Automatic speaker identification and attendance marking.
+- MFCC-based voice feature extraction.
+- Gaussian Mixture Model-based speaker recognition.
+- Comparative evaluation of two recognition approaches.
+- Multilingual testing with English, Sinhala, and Tamil.
+- Interactive voice identification interface.
+
+Outcomes:
+The system demonstrated reliable speaker identification across different test sentences and promising results with multilingual voice inputs. A working prototype was also presented through a live demonstration at the project exhibition.
+
+Technologies:
+Python, Digital Signal Processing, MFCC, Gaussian Mixture Models, Machine Learning, Pattern Recognition, Voice Biometrics
+
+Team:
+Shanan Adams | Sithum Sathsara | Buwaneka Thilakarathna | Olitha Induwara
+
+Tags:
+Speech Processing, Machine Learning, MFCC, GMM, Voice Biometrics
+
+GitHub URL:
+Project URL:
+Demo URL:

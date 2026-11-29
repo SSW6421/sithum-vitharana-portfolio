@@ -1,0 +1,42 @@
+Title: Autonomous Underwater Vehicle (AUV) – Team Yathra
+Category: Autonomous Robotics & Marine Systems
+Project Type: International Robotics Competition
+Duration: Oct 2024 – Apr 2025
+Team: Team Yathra – University of Peradeniya
+Featured: true
+
+Award: 5th Place – Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025
+
+Summary:
+An autonomous underwater robotic vehicle developed for intelligent navigation and mission-based operations in underwater environments.
+
+Overview:
+Developed by Team Yathra to represent the University of Peradeniya at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025, this project focused on designing and building an autonomous underwater vehicle from scratch.
+
+The project brought together mechanical design, electronics, embedded systems, and autonomous control to address the challenges of underwater robotics.
+
+Technical Approach:
+The vehicle integrates a custom mechanical structure, onboard electronics, sensor systems, and embedded control for autonomous underwater navigation.
+
+Computer vision, control algorithms, and mission-planning logic work together to enable the vehicle to perceive its surroundings, navigate underwater environments, and execute predefined tasks without manual intervention.
+
+Key Features:
+- Autonomous underwater navigation.
+- Vision-based object detection and navigation.
+- Embedded control and sensor integration.
+- Automated mission planning and execution.
+- Custom mechanical and waterproof enclosure design.
+- Multidisciplinary hardware and software integration.
+
+Achievements:
+Secured 5th Place at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025, representing the University of Peradeniya on an international stage.
+
+Technologies:
+Autonomous Robotics, Embedded Systems, Computer Vision, Control Systems, Sensor Integration, Mechanical Design, Mission Planning
+
+Tags:
+Robotics, Autonomous Systems, Computer Vision, Embedded Systems, Control Systems
+
+GitHub URL:
+Project URL:
+Demo URL:

@@ -1,0 +1,45 @@
+Title: FloodLink – Real-Time Flood Monitoring & Prediction System
+Category: IoT & Environmental Monitoring
+Project Type: Team Innovation Project
+Duration: Jun 2025 – Feb 2026
+Featured: true
+
+Award: 2nd Place – Idea to Invention (I-to-I) 2025, UPAA-USA Innovation Award
+
+Summary:
+A low-cost, IoT-based flood early warning system combining long-range wireless communication and machine learning to monitor river water levels and predict flood risks.
+
+Overview:
+FloodLink was developed to improve disaster preparedness in flood-prone regions of Sri Lanka. Rather than simply detecting rising water levels, the system predicts potential flood conditions in advance, giving vulnerable communities more time to respond.
+
+The project focuses on providing an affordable and accessible early warning solution that can continue local monitoring and warning operations even during internet outages.
+
+Technical Approach:
+The system uses ESP32-C3 microcontrollers and waterproof ultrasonic sensors to monitor river water levels in real time. Solar-powered sensor nodes transmit data to a central monitoring station through a long-range, low-power LoRa network.
+
+A machine learning-based prediction model analyses water level trends to estimate the time remaining before Alert, Minor, and Major flood thresholds are reached. Warnings are communicated through Telegram notifications and local sirens.
+
+Key Features:
+- Real-time river water level monitoring.
+- Long-range, low-power LoRa communication.
+- Machine learning-based flood prediction.
+- Time-to-threshold estimation for critical flood levels.
+- Telegram notifications and local siren alerts.
+- Solar-powered remote monitoring nodes.
+- Support for drought monitoring.
+
+Achievements:
+2nd Place at the inaugural Idea to Invention (I-to-I) 2025 competition for the UPAA-USA Innovation Award.
+
+Technologies:
+ESP32-C3, SX1278 LoRa, JSN-SR04T, Machine Learning, Linear Regression, Embedded Systems, IoT, Telegram Integration
+
+Team:
+Sithum Vitharana | Olitha Induwara | Yeshini Illagolla | Nanduni Rathnayake
+
+Tags:
+IoT, LoRa, Machine Learning, Embedded Systems, Environmental Monitoring
+
+GitHub URL:
+Project URL:
+Demo URL:

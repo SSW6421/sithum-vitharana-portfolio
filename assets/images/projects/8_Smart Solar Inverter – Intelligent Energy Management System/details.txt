@@ -1,0 +1,35 @@
+Title: Smart Solar Inverter – Intelligent Energy Management System
+Category: Power Electronics & Smart Energy Systems
+Project Type: Engineering Innovation Project
+Featured: true
+
+Summary:
+An IoT-enabled solar energy management system designed to optimise power utilisation through intelligent communication and coordination between multiple inverters.
+
+Overview:
+The Smart Solar Inverter project explores a distributed approach to solar energy management, where multiple inverter units work together rather than operating independently.
+
+The project aims to improve renewable energy utilisation, support intelligent load distribution, and contribute towards a more efficient and self-sustaining energy network.
+
+Technical Approach:
+The system combines embedded control and IoT connectivity to establish communication between distributed solar inverter units.
+
+By exchanging energy availability and load information, the proposed system supports coordinated energy management and intelligent power-sharing strategies within a connected solar energy network.
+
+Key Features:
+- IoT-enabled solar energy management.
+- Communication between multiple inverter units.
+- Intelligent energy-sharing concept.
+- Coordinated load distribution.
+- Distributed power management.
+- Smart grid-oriented system architecture.
+
+Technologies:
+Power Electronics, IoT, Embedded Systems, Renewable Energy Systems, Distributed Energy Management, Smart Grid
+
+Tags:
+Power Electronics, Solar Energy, IoT, Smart Grid, Embedded Systems
+
+GitHub URL:
+Project URL:
+Demo URL:

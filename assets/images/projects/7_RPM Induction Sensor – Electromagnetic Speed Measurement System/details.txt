@@ -1,0 +1,45 @@
+Title: RPM Induction Sensor – Electromagnetic Speed Measurement System
+Category: Instrumentation & Sensor Design
+Project Type: Academic Team Project
+Featured: true
+
+Summary:
+A non-contact rotational speed measurement system using electromagnetic induction and experimental calibration to convert rotational speed into measurable voltage signals.
+
+Overview:
+This project focuses on designing and developing an electromagnetic induction-based sensor for measuring rotational speed in mechanical systems.
+
+The system demonstrates the practical application of electromagnetic principles, sensor design, signal characterisation, and mathematical modelling to achieve accurate and reliable RPM measurements.
+
+Technical Approach:
+Based on Faraday’s Law of Electromagnetic Induction, the sensor uses eight stationary copper coils and sixteen rotating neodymium magnets to generate a voltage that varies with rotational speed.
+
+The system was experimentally calibrated using a lathe machine as a controlled RPM source. Measurements collected across 20 operating points were used to establish a linear transfer function relating rotational speed to output voltage.
+
+Key Features:
+- Non-contact electromagnetic RPM measurement.
+- Eight-coil and sixteen-magnet sensor configuration.
+- Linear RPM-to-voltage conversion model.
+- Experimental calibration using a lathe machine.
+- Wide rotational speed measurement range.
+- Statistical performance and error analysis.
+
+Key Results:
+- Measurement Range: 10–3500 RPM
+- Reported Accuracy: ±5.19 RPM
+- Linear Transfer Function: y = 0.068x − 0.7976
+- RMSE: 4.441
+- Calibration Points: 20
+
+Technologies:
+Electromagnetic Induction, Sensor Design, Instrumentation, Signal Calibration, Linear Regression, Experimental Data Analysis
+
+Team:
+S.L. Adams | H.A.O.I.A. Hettiarachchi | S.S. Vitharana
+
+Tags:
+Sensor Design, Electromagnetics, Instrumentation, Calibration, Data Modelling
+
+GitHub URL:
+Project URL:
+Demo URL:
