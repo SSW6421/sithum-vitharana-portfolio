@@ -1,0 +1,12 @@
+Title: BottleMate V2.0 – Smart Hydration Base & Android App
+Category: Embedded Systems & Product Development
+Badge: V2.0
+Featured: true
+Page URL: projects/bottlemate-v2/index.html
+Project URL: https://bottlemate.github.io/
+
+Summary:
+An intelligent hydration monitoring ecosystem combining custom embedded hardware, adaptive reminders, an Android application, and wireless connectivity.
+
+Tags:
+ESP32-C3, PCB Design, Embedded Systems, IoT, Product Development

@@ -21,10 +21,14 @@ const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.svg', '.JPG
 const SINGLE_LINE_KEYS = {
   title: 'title',
   category: 'category',
+  badge: 'badge',
   projecttype: 'projectType',
   status: 'status',
   duration: 'duration',
   featured: 'featured',
+  pageurl: 'customPageUrl',
+  custompageurl: 'customPageUrl',
+  coverimage: 'coverImage',
   projecturl: 'projectUrl',
   githuburl: 'githubUrl',
   github: 'githubUrl',
@@ -63,10 +67,13 @@ function parseTextFile(filePath) {
   const data = {
     title: '',
     category: '',
+    badge: '',
     projectType: '',
     status: '',
     duration: '',
     featured: false,
+    customPageUrl: '',
+    coverImage: '',
     summary: '',
     overview: '',
     technicalApproach: '',
@@ -226,8 +233,28 @@ function sync() {
     const titleFromFolder = folder.name.replace(/^\d+[_\-\s]*/, '').trim();
 
     const title = projectInfo.title || titleFromFolder || folder.name;
-    const imagePaths = images.map(img => `assets/images/projects/${folder.name}/${img}`);
-    const coverFile = imagePaths[0] || 'assets/images/project-robotics.svg';
+    let imagePaths = images.map(img => `assets/images/projects/${folder.name}/${img}`);
+
+    // If project links to a dedicated page folder (e.g. projects/bottlemate-v2/index.html),
+    // prefer 1.* inside that dedicated folder when available
+    if (projectInfo.customPageUrl && projectInfo.customPageUrl.includes('/')) {
+      const pageDirRel = path.posix.dirname(projectInfo.customPageUrl);
+      const pageDirAbs = path.join(__dirname, pageDirRel);
+      if (fs.existsSync(pageDirAbs)) {
+        const pageImgs = fs.readdirSync(pageDirAbs)
+          .filter(f => imageExtensions.has(path.extname(f)))
+          .sort((a, b) => {
+            const numA = parseInt(a.match(/^(\d+)/)?.[1] || '9999', 10);
+            const numB = parseInt(b.match(/^(\d+)/)?.[1] || '9999', 10);
+            return numA !== numB ? numA - numB : a.localeCompare(b);
+          });
+        if (pageImgs.length > 0) {
+          imagePaths = pageImgs.map(img => `${pageDirRel}/${img}`);
+        }
+      }
+    }
+
+    const coverFile = projectInfo.coverImage || imagePaths[0] || 'assets/images/project-robotics.svg';
 
     const tags = projectInfo.tags && projectInfo.tags.length
       ? projectInfo.tags
@@ -237,10 +264,12 @@ function sync() {
       id: cleanId,
       title: title,
       category: projectInfo.category || '',
+      badge: projectInfo.badge || '',
       projectType: projectInfo.projectType || '',
       status: projectInfo.status || '',
       duration: projectInfo.duration || '',
       featured: typeof projectInfo.featured === 'boolean' ? projectInfo.featured : true,
+      customPageUrl: projectInfo.customPageUrl || '',
       summary: projectInfo.summary || '',
       image: coverFile,
       images: imagePaths,

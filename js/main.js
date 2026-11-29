@@ -514,12 +514,18 @@ function renderProjects(projects) {
            </svg>`
         : "";
 
+      const hasCustomPage = Boolean(project.customPageUrl && project.customPageUrl.trim());
+      const customUrl = hasCustomPage ? escapeHtml(project.customPageUrl.trim()) : "";
+      const cardAction = hasCustomPage
+        ? `window.location.href='${customUrl}'`
+        : `openProjectModal('${project.id}')`;
+
       return `
         <article class="project-card-interactive overflow-hidden flex flex-col group cursor-pointer" data-project-id="${project.id}"
                  tabindex="0"
-                 aria-label="View project details: ${escapeHtml(project.title)}"
-                 onclick="if(!event.target.closest('a,button')) openProjectModal('${project.id}')"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){if(!event.target.closest('a,button')){event.preventDefault(); openProjectModal('${project.id}');}}">
+                 aria-label="${hasCustomPage ? 'Open project page' : 'View project details'}: ${escapeHtml(project.title)}"
+                 onclick="if(!event.target.closest('a,button')) ${cardAction}"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){if(!event.target.closest('a,button')){event.preventDefault(); ${cardAction};}}">
           <!-- Project Preview Image Container (object-contain + ambient blur fill) -->
           <div class="relative w-full aspect-video overflow-hidden border-b border-[var(--border-color)] bg-slate-950 flex items-center justify-center">
             <img src="${project.image}" alt="" aria-hidden="true"
@@ -529,6 +535,10 @@ function renderProjects(projects) {
             <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--accent-primary)] shadow-sm">
               ${escapeHtml(project.category)}
             </div>
+            ${project.badge ? `
+              <div class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-highlight)] text-xs font-mono font-semibold text-[var(--accent-primary)] shadow-sm">
+                ${escapeHtml(project.badge)}
+              </div>` : ''}
           </div>
 
           <!-- Card Content -->
@@ -549,11 +559,19 @@ function renderProjects(projects) {
               </div>
 
               <div class="flex items-center justify-between pt-3 border-t border-[var(--border-color)]">
-                <button type="button" onclick="openProjectModal('${project.id}')" 
-                        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent-primary)] hover:underline">
-                  <span>View Details</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                </button>
+                ${hasCustomPage ? `
+                  <a href="${customUrl}"
+                     class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent-primary)] hover:underline">
+                    <span>View Project</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </a>
+                ` : `
+                  <button type="button" onclick="openProjectModal('${project.id}')" 
+                          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent-primary)] hover:underline">
+                    <span>View Details</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                `}
 
                 <div class="flex items-center gap-2">
                   ${project.githubUrl ? `
