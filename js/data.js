@@ -337,10 +337,10 @@ const portfolioData = {
         "duration": "",
         "featured": true,
         "customPageUrl": "projects/bottlemate-v2/index.html",
-        "summary": "An intelligent hydration monitoring ecosystem combining custom embedded hardware, adaptive reminders, an Android application, and wireless connectivity.",
-        "image": "assets/images/projects/4_BottleMate V2.0/1.svg",
+        "summary": "A connected hydration base that tracks actual water intake, adapts reminders and synchronises with an Android companion app.",
+        "image": "projects/bottlemate-v2/1.jpg",
         "images": [
-            "assets/images/projects/4_BottleMate V2.0/1.svg"
+            "projects/bottlemate-v2/1.jpg"
         ],
         "tags": [
             "ESP32-C3",
@@ -409,9 +409,7 @@ const portfolioData = {
             "Linear Regression",
             "Embedded Systems",
             "IoT",
-            "Telegram Integration",
-            "Team:",
-            "Sithum Vitharana | Olitha Induwara | Yeshini Illagolla | Nanduni Rathnayake"
+            "Telegram Integration"
         ],
         "projectUrl": "",
         "githubUrl": "",
@@ -475,9 +473,7 @@ const portfolioData = {
             "Gaussian Mixture Models",
             "Machine Learning",
             "Pattern Recognition",
-            "Voice Biometrics",
-            "Team:",
-            "Shanan Adams | Sithum Sathsara | Buwaneka Thilakarathna | Olitha Induwara"
+            "Voice Biometrics"
         ],
         "projectUrl": "",
         "githubUrl": "",
@@ -603,9 +599,7 @@ const portfolioData = {
             "Instrumentation",
             "Signal Calibration",
             "Linear Regression",
-            "Experimental Data Analysis",
-            "Team:",
-            "S.L. Adams | H.A.O.I.A. Hettiarachchi | S.S. Vitharana"
+            "Experimental Data Analysis"
         ],
         "projectUrl": "",
         "githubUrl": "",
@@ -622,13 +616,7 @@ const portfolioData = {
                 "Linear RPM-to-voltage conversion model.",
                 "Experimental calibration using a lathe machine.",
                 "Wide rotational speed measurement range.",
-                "Statistical performance and error analysis.",
-                "Key Results:",
-                "Measurement Range: 10–3500 RPM",
-                "Reported Accuracy: ±5.19 RPM",
-                "Linear Transfer Function: y = 0.068x − 0.7976",
-                "RMSE: 4.441",
-                "Calibration Points: 20"
+                "Statistical performance and error analysis."
             ],
             "myContributions": "",
             "designAndDevelopment": "",

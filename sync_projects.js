@@ -161,6 +161,13 @@ function parseTextFile(filePath) {
       continue;
     }
 
+    // Any other unrecognized "Header:" resets currentSection so sections don't bleed into each other
+    if (/^[A-Za-z][A-Za-z0-9 &/-]{1,40}:\s*$/.test(trimmed)) {
+      currentSection = null;
+      currentType = null;
+      continue;
+    }
+
     if (!currentSection) continue;
 
     if (currentType === 'list') {
@@ -232,14 +239,23 @@ function sync() {
     const cleanId = 'project-' + folder.name.toLowerCase().replace(/^\d+[_\-\s]*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const titleFromFolder = folder.name.replace(/^\d+[_\-\s]*/, '').trim();
 
-    const title = projectInfo.title || titleFromFolder || folder.name;
     let imagePaths = images.map(img => `assets/images/projects/${folder.name}/${img}`);
 
     // If project links to a dedicated page folder (e.g. projects/bottlemate-v2/index.html),
-    // prefer 1.* inside that dedicated folder when available
+    // read card metadata from content.txt and prefer 1.* inside that dedicated folder when available
     if (projectInfo.customPageUrl && projectInfo.customPageUrl.includes('/')) {
       const pageDirRel = path.posix.dirname(projectInfo.customPageUrl);
       const pageDirAbs = path.join(__dirname, pageDirRel);
+      const pageContentTxt = path.join(pageDirAbs, 'content.txt');
+      if (fs.existsSync(pageContentTxt)) {
+        const pageInfo = parseTextFile(pageContentTxt);
+        if (pageInfo.title) projectInfo.title = pageInfo.title;
+        if (pageInfo.category) projectInfo.category = pageInfo.category;
+        if (pageInfo.badge) projectInfo.badge = pageInfo.badge;
+        if (pageInfo.summary) projectInfo.summary = pageInfo.summary;
+        if (pageInfo.tags && pageInfo.tags.length) projectInfo.tags = pageInfo.tags;
+        if (pageInfo.projectUrl) projectInfo.projectUrl = pageInfo.projectUrl;
+      }
       if (fs.existsSync(pageDirAbs)) {
         const pageImgs = fs.readdirSync(pageDirAbs)
           .filter(f => imageExtensions.has(path.extname(f)))
@@ -253,6 +269,8 @@ function sync() {
         }
       }
     }
+
+    const title = projectInfo.title || titleFromFolder || folder.name;
 
     const coverFile = projectInfo.coverImage || imagePaths[0] || 'assets/images/project-robotics.svg';
 

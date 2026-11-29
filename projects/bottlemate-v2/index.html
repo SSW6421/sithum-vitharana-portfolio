@@ -8,31 +8,9 @@
 
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            heading: ['Plus Jakarta Sans', 'sans-serif'],
-            body: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            teal: {
-              400: '#2dd4bf',
-              500: '#14b8a6',
-              600: '#0d9488',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <link rel="stylesheet" href="bottlemate.css" />
   <link rel="stylesheet" href="../../css/custom.css" />
+  <script>document.documentElement.classList.add('bm-project-page');</script>
 
   <script>
     (function() {
@@ -47,7 +25,7 @@
   </script>
 </head>
 
-<body class="bg-[var(--bg-main)] text-[var(--text-primary)] antialiased selection:bg-teal-500 selection:text-slate-950 font-body">
+<body class="bm-page bg-[var(--bg-main)] text-[var(--text-primary)] antialiased selection:bg-teal-500 selection:text-slate-950 font-body">
 
   <!-- Full-Site Interactive Tech Mesh Canvas Background -->
   <canvas id="tech-mesh-canvas" aria-hidden="true"></canvas>
@@ -84,7 +62,7 @@
           <div class="theme-icon flex items-center justify-center"></div>
         </button>
 
-        <a href="../../assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-all">
+        <a href="../../assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-all">
           <span>CV.PDF</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
         </a>
@@ -173,7 +151,7 @@
 
     <div class="relative max-w-6xl max-h-[92vh] flex flex-col items-center justify-center p-2 z-20">
       <div class="relative flex items-center justify-center overflow-hidden rounded-xl bg-black/40 border border-white/10 shadow-2xl">
-        <img id="bm-lb-img" src="" alt="Preview" class="max-h-[78vh] max-w-[90vw] w-auto h-auto object-contain transition-opacity duration-200" />
+        <img id="bm-lb-img" alt="Preview" class="max-h-[78vh] max-w-[90vw] w-auto h-auto object-contain transition-opacity duration-200" />
       </div>
       <div class="mt-3 flex items-center justify-between w-full max-w-4xl px-2 text-xs font-mono text-slate-300">
         <p id="bm-lb-caption" class="truncate pr-4 text-left"></p>
