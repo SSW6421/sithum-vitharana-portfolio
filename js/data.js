@@ -1917,47 +1917,17 @@ const portfolioData = {
         "links": []
     },
     {
-        "id": "09-dharawa-25",
-        "title": "Dharawa '25 – ධාරාව '25",
-        "coverImage": "assets/images/engagements/09_Dharawa 25/1.0jpg.jpg",
+        "id": "09-oaeg-agm-2024",
+        "title": "OAEG Annual General Meeting 2024",
+        "coverImage": "assets/images/engagements/09_OAEG AGM 2024/FB_IMG_1725266433498.jpg",
         "summary": "",
-        "description": "Contributed to the organisation and served as a compère at Dharawa '25, the annual talent and entertainment showcase celebrating creativity within the Department of Electrical and Electronic Engineering.",
+        "description": "Attended the Annual General Meeting of the Old Anandian Engineers' Guild, held at Ananda College, Colombo, bringing together members of the Anandian engineering community.",
         "eventUrl": "",
         "photos": [
             {
-                "src": "assets/images/engagements/09_Dharawa 25/1.0jpg.jpg",
-                "alt": "Dharawa '25 – ධාරාව '25 - Photo 1",
-                "caption": "Dharawa '25 – ධාරාව '25 • Official Showcase"
-            },
-            {
-                "src": "assets/images/engagements/09_Dharawa 25/1.jpg",
-                "alt": "Dharawa '25 – ධාරාව '25 - Photo 2",
-                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 2"
-            },
-            {
-                "src": "assets/images/engagements/09_Dharawa 25/2.jpg",
-                "alt": "Dharawa '25 – ධාරාව '25 - Photo 3",
-                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 3"
-            },
-            {
-                "src": "assets/images/engagements/09_Dharawa 25/3.jpg",
-                "alt": "Dharawa '25 – ධාරාව '25 - Photo 4",
-                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 4"
-            },
-            {
-                "src": "assets/images/engagements/09_Dharawa 25/4.jpg",
-                "alt": "Dharawa '25 – ධාරාව '25 - Photo 5",
-                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 5"
-            },
-            {
-                "src": "assets/images/engagements/09_Dharawa 25/5.jpg",
-                "alt": "Dharawa '25 – ධාරාව '25 - Photo 6",
-                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 6"
-            },
-            {
-                "src": "assets/images/engagements/09_Dharawa 25/6.jpg",
-                "alt": "Dharawa '25 – ධාරාව '25 - Photo 7",
-                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 7"
+                "src": "assets/images/engagements/09_OAEG AGM 2024/FB_IMG_1725266433498.jpg",
+                "alt": "OAEG Annual General Meeting 2024 - Photo 1",
+                "caption": "OAEG Annual General Meeting 2024 • Official Showcase"
             }
         ],
         "links": []
@@ -2009,27 +1979,42 @@ const portfolioData = {
         "links": []
     },
     {
-        "id": "11-supremesat-field-visit",
-        "title": "Field Visit – SupremeSAT",
-        "coverImage": "assets/images/engagements/11_SupremeSAT Field Visit/1.jpg",
+        "id": "11-ieee-iciis-2025",
+        "title": "IEEE ICIIS 2025",
+        "coverImage": "assets/images/engagements/11_IEEE ICIIS 2025/1.jpg",
         "summary": "",
-        "description": "Visited the SupremeSAT teleport facility in Pallekele, gaining industry exposure to satellite communication systems, ground station infrastructure and telecommunications technology.",
+        "description": "Participated in the 19th IEEE International Conference on Industrial and Information Systems, hosted by the Faculty of Engineering, University of Peradeniya, bringing together researchers, academics and engineering professionals.",
         "eventUrl": "",
         "photos": [
             {
-                "src": "assets/images/engagements/11_SupremeSAT Field Visit/1.jpg",
-                "alt": "Field Visit – SupremeSAT - Photo 1",
-                "caption": "Field Visit – SupremeSAT • Official Showcase"
+                "src": "assets/images/engagements/11_IEEE ICIIS 2025/1.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 1",
+                "caption": "IEEE ICIIS 2025 • Official Showcase"
             },
             {
-                "src": "assets/images/engagements/11_SupremeSAT Field Visit/2.jpg",
-                "alt": "Field Visit – SupremeSAT - Photo 2",
-                "caption": "Field Visit – SupremeSAT • Photograph 2"
+                "src": "assets/images/engagements/11_IEEE ICIIS 2025/2.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 2",
+                "caption": "IEEE ICIIS 2025 • Photograph 2"
             },
             {
-                "src": "assets/images/engagements/11_SupremeSAT Field Visit/3.jpg",
-                "alt": "Field Visit – SupremeSAT - Photo 3",
-                "caption": "Field Visit – SupremeSAT • Photograph 3"
+                "src": "assets/images/engagements/11_IEEE ICIIS 2025/IMG-20260117-WA0108.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 3",
+                "caption": "IEEE ICIIS 2025 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/11_IEEE ICIIS 2025/IMG-20260126-WA0134.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 4",
+                "caption": "IEEE ICIIS 2025 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/11_IEEE ICIIS 2025/IMG-20260126-WA0135.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 5",
+                "caption": "IEEE ICIIS 2025 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/11_IEEE ICIIS 2025/IMG-20260126-WA0136.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 6",
+                "caption": "IEEE ICIIS 2025 • Photograph 6"
             }
         ],
         "links": []
@@ -2076,42 +2061,27 @@ const portfolioData = {
         "links": []
     },
     {
-        "id": "13-ieee-iciis-2025",
-        "title": "IEEE ICIIS 2025",
-        "coverImage": "assets/images/engagements/13_IEEE ICIIS 2025/1.jpg",
+        "id": "13-supremesat-field-visit",
+        "title": "Field Visit – SupremeSAT",
+        "coverImage": "assets/images/engagements/13_SupremeSAT Field Visit/1.jpg",
         "summary": "",
-        "description": "Participated in the 19th IEEE International Conference on Industrial and Information Systems, hosted by the Faculty of Engineering, University of Peradeniya, bringing together researchers, academics and engineering professionals.",
+        "description": "Visited the SupremeSAT teleport facility in Pallekele, gaining industry exposure to satellite communication systems, ground station infrastructure and telecommunications technology.",
         "eventUrl": "",
         "photos": [
             {
-                "src": "assets/images/engagements/13_IEEE ICIIS 2025/1.jpg",
-                "alt": "IEEE ICIIS 2025 - Photo 1",
-                "caption": "IEEE ICIIS 2025 • Official Showcase"
+                "src": "assets/images/engagements/13_SupremeSAT Field Visit/1.jpg",
+                "alt": "Field Visit – SupremeSAT - Photo 1",
+                "caption": "Field Visit – SupremeSAT • Official Showcase"
             },
             {
-                "src": "assets/images/engagements/13_IEEE ICIIS 2025/2.jpg",
-                "alt": "IEEE ICIIS 2025 - Photo 2",
-                "caption": "IEEE ICIIS 2025 • Photograph 2"
+                "src": "assets/images/engagements/13_SupremeSAT Field Visit/2.jpg",
+                "alt": "Field Visit – SupremeSAT - Photo 2",
+                "caption": "Field Visit – SupremeSAT • Photograph 2"
             },
             {
-                "src": "assets/images/engagements/13_IEEE ICIIS 2025/IMG-20260117-WA0108.jpg",
-                "alt": "IEEE ICIIS 2025 - Photo 3",
-                "caption": "IEEE ICIIS 2025 • Photograph 3"
-            },
-            {
-                "src": "assets/images/engagements/13_IEEE ICIIS 2025/IMG-20260126-WA0134.jpg",
-                "alt": "IEEE ICIIS 2025 - Photo 4",
-                "caption": "IEEE ICIIS 2025 • Photograph 4"
-            },
-            {
-                "src": "assets/images/engagements/13_IEEE ICIIS 2025/IMG-20260126-WA0135.jpg",
-                "alt": "IEEE ICIIS 2025 - Photo 5",
-                "caption": "IEEE ICIIS 2025 • Photograph 5"
-            },
-            {
-                "src": "assets/images/engagements/13_IEEE ICIIS 2025/IMG-20260126-WA0136.jpg",
-                "alt": "IEEE ICIIS 2025 - Photo 6",
-                "caption": "IEEE ICIIS 2025 • Photograph 6"
+                "src": "assets/images/engagements/13_SupremeSAT Field Visit/3.jpg",
+                "alt": "Field Visit – SupremeSAT - Photo 3",
+                "caption": "Field Visit – SupremeSAT • Photograph 3"
             }
         ],
         "links": []
@@ -2119,31 +2089,99 @@ const portfolioData = {
     {
         "id": "14-oaeg-congregation",
         "title": "OAEG Congregation",
-        "coverImage": "",
+        "coverImage": "assets/images/engagements/14_OAEG Congregation/FB_IMG_1707392839990.jpg",
         "summary": "",
         "description": "Participated in and contributed to organising Congregation, the annual networking and welcoming event of the Old Anandian Engineers' Guild, connecting engineering undergraduates with experienced Anandian engineers.",
         "eventUrl": "",
-        "photos": [],
+        "photos": [
+            {
+                "src": "assets/images/engagements/14_OAEG Congregation/FB_IMG_1707392839990.jpg",
+                "alt": "OAEG Congregation - Photo 1",
+                "caption": "OAEG Congregation • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/14_OAEG Congregation/FB_IMG_1707393071661.jpg",
+                "alt": "OAEG Congregation - Photo 2",
+                "caption": "OAEG Congregation • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/14_OAEG Congregation/IMG-20240209-WA0043.jpg",
+                "alt": "OAEG Congregation - Photo 3",
+                "caption": "OAEG Congregation • Photograph 3"
+            }
+        ],
         "links": []
     },
     {
-        "id": "15-oaeg-agm-2024",
-        "title": "OAEG Annual General Meeting 2024",
-        "coverImage": "",
+        "id": "15-dharawa-25",
+        "title": "Dharawa '25 – ධාරාව '25",
+        "coverImage": "assets/images/engagements/15_Dharawa 25/1.0jpg.jpg",
         "summary": "",
-        "description": "Attended the Annual General Meeting of the Old Anandian Engineers' Guild, held at Ananda College, Colombo, bringing together members of the Anandian engineering community.",
+        "description": "Contributed to the organisation and served as a compère at Dharawa '25, the annual talent and entertainment showcase celebrating creativity within the Department of Electrical and Electronic Engineering.",
         "eventUrl": "",
-        "photos": [],
+        "photos": [
+            {
+                "src": "assets/images/engagements/15_Dharawa 25/1.0jpg.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 1",
+                "caption": "Dharawa '25 – ධාරාව '25 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/15_Dharawa 25/1.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 2",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/15_Dharawa 25/2.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 3",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/15_Dharawa 25/3.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 4",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/15_Dharawa 25/4.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 5",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/15_Dharawa 25/5.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 6",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 6"
+            },
+            {
+                "src": "assets/images/engagements/15_Dharawa 25/6.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 7",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 7"
+            }
+        ],
         "links": []
     },
     {
         "id": "16-ieee-student-branch-agm-2024-25",
         "title": "IEEE Student Branch AGM 2024/25",
-        "coverImage": "",
+        "coverImage": "assets/images/engagements/16_IEEE Student Branch AGM 2024-25/FB_IMG_1756986534811.1jpg.jpg",
         "summary": "",
         "description": "Participated in the Annual General Meeting of the IEEE Student Branch, University of Peradeniya, connecting with fellow IEEE members and the university's engineering community.",
         "eventUrl": "",
-        "photos": [],
+        "photos": [
+            {
+                "src": "assets/images/engagements/16_IEEE Student Branch AGM 2024-25/FB_IMG_1756986534811.1jpg.jpg",
+                "alt": "IEEE Student Branch AGM 2024/25 - Photo 1",
+                "caption": "IEEE Student Branch AGM 2024/25 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/16_IEEE Student Branch AGM 2024-25/FB_IMG_1756986534811.jpg",
+                "alt": "IEEE Student Branch AGM 2024/25 - Photo 2",
+                "caption": "IEEE Student Branch AGM 2024/25 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/16_IEEE Student Branch AGM 2024-25/IMG-20250905-WA0009.jpg",
+                "alt": "IEEE Student Branch AGM 2024/25 - Photo 3",
+                "caption": "IEEE Student Branch AGM 2024/25 • Photograph 3"
+            }
+        ],
         "links": []
     }
 ],
