@@ -1,0 +1,135 @@
+{
+  "variant": "expanded",
+  "hero": {
+    "image": "1.jpg",
+    "caption": "Milestone 1 Vivado simulation: Original 256×256 input (left) vs. Verilog Sobel output (right)",
+    "tagline": "From pixels to hardware.",
+    "badges": ["Verilog HDL", "Xilinx Vivado 2019.2", "Basys 3 Artix-7 FPGA", "VGA 640×480 @ 60Hz"],
+    "showLinksInHeader": true,
+    "highlights": [
+      { "value": "3 × 3", "label": "Multiplier-free Sobel kernels (<< 1)" },
+      { "value": "256² & 320×480", "label": "M1 simulation & M2 FPGA BRAM resolution" },
+      { "value": "25 MHz", "label": "Live split-screen VGA pixel clock" }
+    ]
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "eyebrow": "01 / Overview",
+      "title": "From Image Processing to Digital Hardware",
+      "layout": "split",
+      "paragraphs": [
+        "This project explores **digital image edge detection** in **Verilog HDL**, translating the mathematical **Sobel convolution operator** into synthesizable RTL logic and validating it across both **behavioural simulation** and **physical FPGA hardware**.",
+        "Developed in two milestones, **Milestone 1** automates image-to-hex conversion, headless **Xilinx Vivado** simulation, and output reconstruction on `256 × 256` images, while **Milestone 2** deploys a pipelined streaming architecture on a **Digilent Basys 3 (Artix-7)** board driving a live `640 × 480` split-screen **VGA** monitor."
+      ],
+      "images": ["5.jpg"]
+    },
+    {
+      "id": "results",
+      "eyebrow": "02 / Visual Results",
+      "title": "See the Difference",
+      "layout": "comparison",
+      "paragraphs": [
+        "Both **behavioural simulation** (Milestone 1) and **on-board FPGA execution** (Milestone 2) produce sharp structural edges while preserving clean boundaries without ghosting. Drag the interactive slider below to compare the `256 × 256` input against the **Verilog Sobel output**, or inspect the full Milestone 1 & Milestone 2 results."
+      ],
+      "comparison": {
+        "before": "2_input_256.jpg",
+        "after": "3.jpg",
+        "beforeLabel": "Original Input (256 × 256)",
+        "afterLabel": "Verilog Sobel Output (|Gx| + |Gy|)",
+        "meta": "Milestone 1 • Vivado Behavioural Simulation • 8-bit Grayscale (0–255)"
+      },
+      "images": ["2.jpg", "3.jpg", "4.jpg", "5.jpg"]
+    },
+    {
+      "id": "sobel-math",
+      "eyebrow": "03 / The Sobel Operator",
+      "title": "The Mathematics Behind Edge Detection",
+      "layout": "matrices",
+      "paragraphs": [
+        "The **Sobel operator** estimates horizontal (**Gx**) and vertical (**Gy**) intensity gradients across a `3 × 3` pixel neighbourhood. Both `sobel_calc.v` modules use the exact standard signed kernels shown below, replacing multiplication by `2` with a hardware bit-shift (`<< 1`).",
+        "Instead of computing the costly Euclidean square root **G = √(Gx² + Gy²)**, the Verilog core implements the hardware-friendly **Manhattan magnitude approximation** **G ≈ |Gx| + |Gy|** clamped to **8'd255** (`8'hFF`), preserving sharp edges with minimal LUT overhead."
+      ],
+      "kernels": [
+        {
+          "name": "Horizontal Kernel (Gx)",
+          "rows": [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]],
+          "equation": "Gx = (p13 + 2·p23 + p33) − (p11 + 2·p21 + p31)"
+        },
+        {
+          "name": "Vertical Kernel (Gy)",
+          "rows": [[-1, -2, -1], [0, 0, 0], [1, 2, 1]],
+          "equation": "Gy = (p31 + 2·p32 + p33) − (p11 + 2·p12 + p13)"
+        }
+      ],
+      "magnitudeFormula": {
+        "theory": "G = √(Gx² + Gy²)",
+        "hardware": "G ≈ |Gx| + |Gy|  (clamped to 255)"
+      }
+    },
+    {
+      "id": "architecture",
+      "eyebrow": "04 / Hardware Architecture",
+      "title": "Inside the Digital Design",
+      "layout": "architecture",
+      "paragraphs": [
+        "In **Milestone 2** (`top_sobel_display.v`), a `100 MHz` board clock is divided to a `25 MHz` **VGA pixel clock**. Because the Basys 3 provides `225 KB` of Block RAM (less than the `307.2 KB` required for a full `640 × 480` 8-bit frame), the input image is stored at `320 × 480` (`153.6 KB`) in `image_rom.v` using `(* rom_style = \"block\" *)` and `$readmemh`.",
+        "Streaming pixels enter `pixel_window.v` (two `320`-pixel shift rows forming the `3 × 3` window) and pass through the 4-stage pipelined `sobel_calc.v`. An `output_row_buffer.v` (`(* ram_style = \"distributed\" *)`) absorbs the **5-cycle pipeline delay** (`pixel_x >= 5`) so the left `320 px` displays the live original image and the right `320 px` displays the Sobel edge map."
+      ],
+      "flow": [
+        { "title": "Image ROM", "detail": "320×480 8-bit BRAM via $readmemh", "module": "image_rom.v" },
+        { "title": "3×3 Sliding Window", "detail": "2-row shift buffer (p11–p33)", "module": "pixel_window.v" },
+        { "title": "Pipelined Sobel Core", "detail": "4-cycle Gx/Gy & |Gx|+|Gy|", "module": "sobel_calc.v" },
+        { "title": "Split-Screen VGA", "detail": "Row buffer sync @ 640×480 60Hz", "module": "vga_controller.v" }
+      ]
+    },
+    {
+      "id": "verification",
+      "eyebrow": "05 / Simulation & FPGA Deployment",
+      "title": "Validating the Implementation",
+      "layout": "steps",
+      "paragraphs": [
+        "**Milestone 1** validates the combinational Sobel core (`milestone-1/src/sobel_calc.v`) through `tb_sobel.v` in **Xilinx Vivado 2019.2** (`-mode batch` via `run_sim.tcl` and `FULL_AUTO.bat`). Border pixels (`r == 0 || r == 255 || c == 0 || c == 255`) are zero-padded (`00`) while interior `3 × 3` windows write `output_image.hex`, reconstructed to `output_image.jpg` via Python OpenCV.",
+        "**Milestone 2** synthesizes and programs the complete streaming pipeline onto a **Basys 3 Artix-7 FPGA** (`Basys3_Master.xdc`: `clk_100MHz` on `W5`, `btnC` reset on `U18`, 12-bit VGA RGB + `h_sync`/`v_sync`), producing a distortion-free `640 × 480 @ 60 Hz` live split-screen display."
+      ],
+      "steps": [
+        { "title": "Image → HEX", "detail": "Python OpenCV resizes to 256² (M1) or center-crops 320×480 (M2) into 8-bit hex." },
+        { "title": "Vivado Simulation", "detail": "tb_sobel.v streams 65,536 windows in batch TCL mode and writes output_image.hex." },
+        { "title": "HEX → Image", "detail": "generate_image.py & show_results.py reconstruct output_image.jpg for inspection." },
+        { "title": "Basys 3 VGA", "detail": "Synthesised bitstream drives live 640×480 @ 60Hz split-screen on a physical monitor." }
+      ]
+    },
+    {
+      "id": "highlights",
+      "eyebrow": "06 / Key Highlights",
+      "title": "What This Project Demonstrates",
+      "layout": "highlights",
+      "items": [
+        "Translating 2D **Sobel convolution** into multiplier-free **Verilog RTL** using bit-shifts.",
+        "Implementing **Manhattan magnitude approximation** (`|Gx| + |Gy|`) with 8-bit saturation.",
+        "Automated **Xilinx Vivado** headless batch simulation (`TCL` + `Python` OpenCV pipeline).",
+        "Pure Verilog `$readmemh` **Block RAM** inference (`153.6 KB`) within Basys 3 `225 KB` limits.",
+        "Synchronous **3 × 3 sliding window** and **distributed RAM row buffer** for 5-cycle alignment.",
+        "Physical **Basys 3 Artix-7 FPGA** deployment driving real-time **640 × 480 @ 60 Hz VGA**."
+      ]
+    }
+  ],
+  "captions": {
+    "1.jpg": "Side-by-side comparison: Original 256×256 input vs. Verilog Sobel simulation output",
+    "2.jpg": "Milestone 1 original test image (test_image.jpg, 736×1308 before 256×256 rescaling)",
+    "3.jpg": "Milestone 1 Verilog behavioural simulation output (output_image.jpg, 256×256)",
+    "4.jpg": "Milestone 2 source image (input_image.png, 240×320 / 320×480 BRAM target)",
+    "5.jpg": "Physical Basys 3 FPGA VGA split-screen output: live original (left) vs. Sobel edges (right)"
+  },
+  "footer": {
+    "showTechnologies": true,
+    "showTeam": false,
+    "showProjectLinksWhenProvided": true,
+    "ctaTitle": "Explore the Complete Project",
+    "ctaText": "Explore the complete implementation, Verilog source code, Python scripts, Vivado batch pipeline and Milestone 2 report on GitHub."
+  },
+  "presentation": {
+    "maxWidth": 1100,
+    "maxViewportHeight": "90vh"
+  }
+}

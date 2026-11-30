@@ -8,7 +8,10 @@
 const fs = require('fs');
 const path = require('path');
 
-const eventsDir = path.join(__dirname, 'assets', 'images', 'events');
+const engagementsDir = path.join(__dirname, 'assets', 'images', 'engagements');
+const legacyEventsDir = path.join(__dirname, 'assets', 'images', 'events');
+const eventsDir = fs.existsSync(engagementsDir) ? engagementsDir : legacyEventsDir;
+const eventsRelBase = fs.existsSync(engagementsDir) ? 'assets/images/engagements' : 'assets/images/events';
 const dataJsPath = path.join(__dirname, 'js', 'data.js');
 
 if (!fs.existsSync(eventsDir)) {
@@ -49,10 +52,11 @@ function parseTextFile(filePath) {
     // Ignore comment lines
     if (line.startsWith('#')) continue;
 
-    // Detect single-line metadata
-    const metaMatch = line.match(/^(Title|Subtitle|Year|Location|Role):\s*(.*)$/i);
+    // Detect single-line metadata (Title and optional Event URL)
+    const metaMatch = line.match(/^(Title|Subtitle|Year|Location|Role|Event\s*URL):\s*(.*)$/i);
     if (metaMatch) {
-      const key = metaMatch[1].toLowerCase();
+      const rawKey = metaMatch[1].toLowerCase().replace(/\s+/g, '');
+      const key = rawKey === 'eventurl' ? 'eventUrl' : rawKey;
       const val = metaMatch[2].trim();
       data[key] = val;
       currentSection = null;
@@ -150,10 +154,10 @@ function sync() {
     const titleFromFolder = folder.name.replace(/^\d+[_\-\s]*/, '').trim();
 
     const title = eventInfo.title || titleFromFolder || folder.name;
-    const coverFile = images[0] ? `assets/images/events/${folder.name}/${images[0]}` : 'assets/images/project-robotics.svg';
+    const coverFile = images[0] ? `${eventsRelBase}/${folder.name}/${images[0]}` : '';
 
     const photos = images.map((img, idx) => ({
-      src: `assets/images/events/${folder.name}/${img}`,
+      src: `${eventsRelBase}/${folder.name}/${img}`,
       alt: `${title} - Photo ${idx + 1}`,
       caption: idx === 0 ? `${title} • Official Showcase` : `${title} • Photograph ${idx + 1}`
     }));
@@ -161,16 +165,10 @@ function sync() {
     parsedEvents.push({
       id: cleanId,
       title: title,
-      year: eventInfo.year || '',
-      location: eventInfo.location || '',
-      subtitle: eventInfo.subtitle || '',
-      role: eventInfo.role || 'Participant',
       coverImage: coverFile,
       summary: eventInfo.summary || '',
-      description: eventInfo.about || '',
-      involvement: eventInfo.involvement || '',
-      whatIGained: eventInfo.whatIGained || [],
-      highlights: eventInfo.highlights || [],
+      description: eventInfo.about || eventInfo.summary || '',
+      eventUrl: eventInfo.eventUrl || (eventInfo.links && eventInfo.links[0] ? eventInfo.links[0].url : ''),
       photos: photos,
       links: eventInfo.links || []
     });

@@ -389,7 +389,7 @@ function renderHero(data) {
   `;
 }
 
-// --- 3.2 About Section (With Frameless Blended Portrait) ---
+// --- 3.2 About Section (Balanced Modular Option 04) ---
 function renderAbout(about, personal) {
   const container = document.getElementById("about-content");
   if (!container) return;
@@ -397,100 +397,88 @@ function renderAbout(about, personal) {
   const aboutAvatar = about.avatar || personal.avatar;
 
   const paragraphsHtml = about.paragraphs
-    .map((p) => `<p class="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base mb-4">${escapeHtml(p)}</p>`)
+    .map((p) => `<p class="text-[var(--text-secondary)] leading-relaxed text-sm mb-2.5 last:mb-0">${escapeHtml(p)}</p>`)
     .join("");
 
   const educationHtml = about.education
-    .map((edu) => `
-      <div class="card-glass p-5 mb-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-          <h4 class="text-base font-bold font-heading text-[var(--text-primary)]">${escapeHtml(edu.degree)}</h4>
-          <span class="text-xs font-mono text-[var(--accent-primary)] px-2.5 py-1 rounded bg-[var(--accent-subtle)] w-fit">${escapeHtml(edu.period)}</span>
+    .map((edu, idx) => `
+      <div class="${idx > 0 ? 'pt-3.5 mt-3.5 border-t border-[var(--border-color)]' : ''}">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 mb-1">
+          <h4 class="text-sm sm:text-[15px] font-bold font-heading text-[var(--text-primary)] leading-snug">${escapeHtml(edu.degree)}</h4>
+          <span class="text-[11px] font-mono text-[var(--accent-primary)] px-2 py-0.5 rounded bg-[var(--accent-subtle)] border border-[var(--border-highlight)] whitespace-nowrap w-fit shrink-0">${escapeHtml(edu.period)}</span>
         </div>
-        <p class="text-sm font-medium text-[var(--text-muted)] mb-2">${escapeHtml(edu.institution)} &bull; <span class="text-[var(--text-primary)] font-semibold">${escapeHtml(edu.gpa)}</span></p>
-        <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-[var(--text-secondary)]">
-          ${edu.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-        </ul>
+        <p class="text-xs sm:text-sm font-medium text-[var(--text-muted)] mb-1">
+          ${escapeHtml(edu.institution)} &bull; <span class="text-[var(--text-primary)] font-semibold">${escapeHtml(edu.gpa)}</span>
+        </p>
+        ${edu.highlights && edu.highlights.length ? `
+          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">${escapeHtml(edu.highlights[0])}</p>
+        ` : ""}
       </div>
     `)
     .join("");
 
+  const researchIcons = [
+    '<svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h3l2.5-6 3.5 12 2.5-6H21"/></svg>',
+    '<svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>',
+    '<svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>',
+    '<svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+    '<svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>'
+  ];
+
   const researchHtml = about.researchInterests
-    .map((res) => `
-      <span class="skill-chip">
-        <svg class="w-3.5 h-3.5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span>${escapeHtml(res)}</span>
-      </span>
+    .map((res, idx) => `
+      <div class="flex items-start gap-2.5 px-3 py-2.5 rounded-lg bg-[var(--bg-elevated)]/70 border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-colors">
+        ${researchIcons[idx % researchIcons.length]}
+        <span class="text-xs font-medium text-[var(--text-secondary)] leading-snug">${escapeHtml(res)}</span>
+      </div>
     `)
     .join("");
 
   container.innerHTML = `
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      
-      <!-- Left Column: Clean Profile Portrait Looking Towards Text -->
-      <div class="lg:col-span-4 flex flex-col items-center sticky top-24">
-        <div class="about-frameless-container">
-          <!-- Ambient Backlight -->
-          <div class="about-frameless-glow"></div>
-          
-          <!-- Image Box with Clean Studio Contrast -->
-          <div class="about-frameless-img-wrap">
-            <img src="${aboutAvatar}" alt="${escapeHtml(personal.fullName)} Profile" 
-                 class="about-frameless-img" />
-          </div>
-
-          <!-- Minimal Floating Metadata Badge -->
-          <div class="about-floating-badge">
-            <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)] animate-pulse"></span>
-            <span>${escapeHtml(about.badgeText || 'B.Sc. Eng (Hons) EEE • Final Year')}</span>
-          </div>
-        </div>
-
-        <!-- Quick Credentials Info below -->
-        <div class="w-full mt-6 grid grid-cols-1 gap-2.5 text-left">
-          <div class="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)]">
-            <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">Department</span>
-            <span class="text-xs sm:text-sm font-bold font-heading text-[var(--text-primary)] leading-tight mt-0.5 block">
-              ${escapeHtml(about.departmentName || 'Department of Electrical & Electronic Engineering')}
-            </span>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)]">
-            <span class="text-[10px] font-mono uppercase text-[var(--text-muted)] block">University</span>
-            <span class="text-xs sm:text-sm font-bold font-heading text-[var(--text-primary)] leading-tight mt-0.5 block">
-              ${escapeHtml(about.universityName || 'University of Peradeniya')}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Bio, Research & Education -->
-      <div class="lg:col-span-8 space-y-8">
-        <!-- Bio Card -->
-        <div class="card-static p-6 sm:p-8">
-          <h3 class="text-xl font-bold font-heading text-[var(--text-primary)] mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-            <span>Background &amp; Focus</span>
-          </h3>
-          ${paragraphsHtml}
-
-          <div class="pt-4 border-t border-[var(--border-color)]">
-            <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-3">Core Research &amp; Technical Interests</h4>
-            <div class="flex flex-wrap gap-2">
-              ${researchHtml}
+    <div class="space-y-4 sm:space-y-5">
+      <!-- Top Row: 55% Background & Focus | 45% Formal Education -->
+      <div class="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-4 sm:gap-5 items-stretch">
+        
+        <!-- Left Column (55%): Compact Portrait + Background & Focus -->
+        <div class="card-static p-5 sm:p-6 flex items-center">
+          <div class="flex flex-col sm:flex-row items-center gap-5 w-full">
+            <div class="w-32 sm:w-36 md:w-40 aspect-[4/5] rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-elevated)] shrink-0 shadow-sm">
+              <img src="${aboutAvatar}" alt="${escapeHtml(personal.fullName)} Profile"
+                   class="w-full h-full object-cover object-top" />
+            </div>
+            <div class="min-w-0 flex-1 text-left">
+              <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] mb-2.5 flex items-center gap-2">
+                <svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <span>Background &amp; Focus</span>
+              </h3>
+              ${paragraphsHtml}
             </div>
           </div>
         </div>
 
-        <!-- Formal Education -->
-        <div class="space-y-4">
-          <h3 class="text-xl font-bold font-heading text-[var(--text-primary)] mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        <!-- Right Column (45%): Unified Formal Education Container -->
+        <div class="card-static p-5 sm:p-6 flex flex-col justify-center">
+          <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] mb-3.5 flex items-center gap-2">
+            <svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
             <span>Formal Education</span>
           </h3>
-          ${educationHtml}
+          <div>
+            ${educationHtml}
+          </div>
         </div>
+
       </div>
 
+      <!-- Bottom Row: Full-width Research & Technical Interests -->
+      <div class="card-static p-5 sm:p-6">
+        <h3 class="text-sm sm:text-base font-bold font-heading text-[var(--text-primary)] mb-3 flex items-center gap-2">
+          <svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          <span>Research &amp; Technical Interests</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
+          ${researchHtml}
+        </div>
+      </div>
     </div>
   `;
 }
@@ -593,101 +581,52 @@ function renderProjects(projects) {
     .join("");
 }
 
-// --- 3.3b Engagements Section (Events & Engagements Gallery) ---
+// --- 3.3b Engagements Section (Compact Photography Gallery) ---
 function renderEngagements(engagements) {
   const container = document.getElementById("engagements-grid");
   if (!container || !Array.isArray(engagements)) return;
 
-  // Role label → style mapping
-  const roleStyles = {
-    "Organizing Committee": "text-amber-300 border-amber-400/40 bg-amber-400/10",
-    "Volunteer":            "text-emerald-300 border-emerald-400/40 bg-emerald-400/10",
-    "Participant":          "text-teal-300 border-teal-400/40 bg-teal-400/10",
-    "Attendee":             "text-sky-300 border-sky-400/40 bg-sky-400/10",
-    "Presenter":            "text-violet-300 border-violet-400/40 bg-violet-400/10",
-    "Representative":       "text-rose-300 border-rose-400/40 bg-rose-400/10",
-  };
-  const defaultRoleStyle = "text-[var(--accent-primary)] border-[var(--border-highlight)] bg-[var(--accent-subtle)]";
-
   container.innerHTML = engagements
     .map((event) => {
-      const coverSrc = event.coverImage || (event.photos && event.photos[0] ? event.photos[0].src : "assets/images/project-robotics.svg");
+      const coverSrc = event.coverImage || (event.photos && event.photos[0] ? event.photos[0].src : "");
       const photoCount = event.photos && event.photos.length ? event.photos.length : 0;
-      const roleBadgeClass = event.role ? (roleStyles[event.role] || defaultRoleStyle) : defaultRoleStyle;
-      const roleYearText = event.role 
-        ? `${escapeHtml(event.role)}${event.year ? ' · ' + escapeHtml(event.year) : ''}`
-        : (event.year ? escapeHtml(event.year) : 'Engagement');
+      const countLabel = `${String(photoCount).padStart(2, "0")} Photo${photoCount === 1 ? "" : "s"}`;
 
       return `
-        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer border border-[var(--border-color)] hover:border-[var(--accent-primary)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
                  data-engagement-id="${escapeHtml(event.id)}"
                  tabindex="0"
                  role="button"
                  aria-haspopup="dialog"
-                 aria-label="View engagement: ${escapeHtml(event.title)}"
+                 aria-label="Open gallery: ${escapeHtml(event.title)}"
                  onclick="openEngagementModal('${event.id}')"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openEngagementModal('${event.id}');}">
-
-          <!-- Cover Image Container -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 border-b border-[var(--border-color)]">
-            <img src="${coverSrc}"
-                 alt="${escapeHtml(event.title)}"
-                 loading="lazy"
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                 onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';" />
-
-            <!-- Role · Year Pill top-left -->
-            <div class="absolute top-3 left-3 z-10">
-              <span class="px-2.5 py-1 rounded border text-xs font-mono font-semibold backdrop-blur-md shadow-sm ${roleBadgeClass}">
-                ${roleYearText}
-              </span>
-            </div>
-
-            <!-- Location Pill top-right (if available) -->
-            ${event.location ? `
-              <div class="absolute top-3 right-3 z-10">
-                <span class="px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-muted)] shadow-sm">
-                  ${escapeHtml(event.location)}
-                </span>
+          <div class="relative w-full aspect-[16/10] overflow-hidden bg-[var(--bg-elevated)] border-b border-[var(--border-color)] flex items-center justify-center">
+            ${coverSrc ? `
+              <img src="${coverSrc}"
+                   alt="${escapeHtml(event.title)}"
+                   loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                   onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');" />
+              <div class="hidden flex-col items-center justify-center gap-1.5 text-[var(--text-muted)]">
+                <svg class="w-7 h-7 text-[var(--accent-primary)]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span class="text-[11px] font-mono">Gallery pending</span>
               </div>
-            ` : ''}
-
-            <!-- Photo count badge bottom-right -->
-            ${photoCount > 0 ? `
-              <div class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1">
-                <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                <span>${photoCount} photo${photoCount > 1 ? 's' : ''}</span>
-              </div>` : ''}
+            ` : `
+              <div class="flex flex-col items-center justify-center gap-1.5 text-[var(--text-muted)]">
+                <svg class="w-7 h-7 text-[var(--accent-primary)]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span class="text-[11px] font-mono">Photos pending</span>
+              </div>
+            `}
+            <div class="absolute bottom-2.5 right-2.5 z-20 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-sm border border-white/10 text-[11px] font-mono text-white/95 flex items-center gap-1">
+              <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>${countLabel}</span>
+            </div>
           </div>
-
-          <!-- Card Content -->
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 text-left">
-            <div>
-              ${event.subtitle ? `
-                <span class="text-xs font-mono text-[var(--accent-primary)] block mb-1 font-semibold tracking-wide">
-                  ${escapeHtml(event.subtitle)}
-                </span>` : ''}
-              
-              <h3 class="text-lg font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
-                ${escapeHtml(event.title)}
-              </h3>
-
-              ${event.summary ? `
-                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-2 font-body">
-                  ${escapeHtml(event.summary)}
-                </p>` : ''}
-            </div>
-
-            <!-- Card Bottom Bar -->
-            <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono">
-              <span class="text-[var(--text-muted)] font-medium">
-                ${event.location ? escapeHtml(event.location) : (event.year ? escapeHtml(event.year) : 'Engagement')}
-              </span>
-              <span class="text-[var(--accent-primary)] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                <span>View Details</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
+          <div class="px-3.5 py-3 text-left">
+            <h3 class="text-sm font-semibold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug line-clamp-2">
+              ${escapeHtml(event.title)}
+            </h3>
           </div>
         </article>
       `;
@@ -1145,7 +1084,9 @@ let currentProjectGalleryImages = [];
 let projectModalCloseTimer = null;
 
 function formatInlineRichText(str) {
-  return escapeHtml(str).replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-[var(--text-primary)]">$1</strong>');
+  return escapeHtml(str)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-[var(--text-primary)]">$1</strong>')
+    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-color)] text-[var(--accent-primary)] font-mono text-[0.9em]">$1</code>');
 }
 
 function formatProjectRichText(text) {
@@ -1241,7 +1182,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
     return idx >= 0 ? idx : 0;
   };
 
-  const renderClickableFigure = (src, fallbackCaption = "", aspectClass = "aspect-[4/3]") => {
+  const renderClickableFigure = (src, fallbackCaption = "", aspectClass = "aspect-[4/3]", fitContain = false) => {
     const safeSrc = escapeHtml(src);
     const caption = captions[src] || fallbackCaption || "";
     const idx = getImgIndex(src);
@@ -1250,11 +1191,11 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
         <button type="button"
                 onclick="openProjectLightbox('${project.id}', ${idx})"
                 aria-label="${escapeHtml(caption || project.title)}"
-                class="relative block w-full ${aspectClass} overflow-hidden bg-slate-950 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]">
+                class="relative block w-full ${aspectClass} overflow-hidden ${fitContain ? 'bg-[var(--bg-elevated)] p-2' : 'bg-slate-950'} cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]">
           <img src="${safeSrc}"
                alt="${escapeHtml(caption || project.title)}"
                loading="lazy"
-               class="w-full h-full object-cover transition-transform duration-500 group-hover/fig:scale-[1.03]" />
+               class="w-full h-full ${fitContain ? 'object-contain' : 'object-cover'} transition-transform duration-500 group-hover/fig:scale-[1.02]" />
           <span class="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/60 backdrop-blur-md text-white/90 border border-white/10 opacity-75 group-hover/fig:opacity-100 group-hover/fig:text-teal-300 transition-all" aria-hidden="true">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
           </span>
@@ -1270,6 +1211,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
 
   const hero = layout.hero || {};
   const highlights = Array.isArray(hero.highlights) ? hero.highlights : [];
+  const heroBadges = Array.isArray(hero.badges) ? hero.badges : [];
   const highlightsHtml = highlights.length > 0
     ? `
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
@@ -1286,7 +1228,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
   const heroHtml = `
     <header class="pr-8 pb-5 border-b border-[var(--border-color)] space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-        <div class="lg:col-span-7 space-y-3">
+        <div class="lg:col-span-7 space-y-2.5">
           <div class="flex flex-wrap items-center gap-2">
             ${project.category ? `<span class="text-[11px] font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">${escapeHtml(project.category)}</span>` : ""}
             ${project.projectType ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(project.projectType)}</span>` : ""}
@@ -1294,8 +1236,15 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
           <h2 id="project-modal-title" class="text-xl sm:text-2xl lg:text-3xl font-bold font-heading text-[var(--text-primary)] leading-tight">
             ${escapeHtml(project.title)}
           </h2>
+          ${hero.tagline ? `<p class="text-sm font-semibold text-[var(--accent-primary)]">${escapeHtml(hero.tagline)}</p>` : ""}
           ${project.summary ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${escapeHtml(project.summary)}</p>` : ""}
+          ${heroBadges.length > 0 ? `
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${heroBadges.map((b) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">${escapeHtml(b)}</span>`).join("")}
+            </div>
+          ` : ""}
           ${highlightsHtml}
+          ${hero.showLinksInHeader && linksHtml ? `<div class="pt-1">${linksHtml.replace("pt-5 border-t border-[var(--border-color)]", "")}</div>` : ""}
         </div>
         ${hero.image ? `
           <div class="lg:col-span-5">
@@ -1319,6 +1268,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
 
     if (sec.layout === "split") {
       const imgs = Array.isArray(sec.images) ? sec.images : [];
+      const isContain = sec.fit === "contain";
       return `
         <section class="pt-5 border-t border-[var(--border-color)]/70">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
@@ -1328,7 +1278,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
             </div>
             ${imgs.length > 0 ? `
               <div class="lg:col-span-5 space-y-3">
-                ${imgs.map((src) => renderClickableFigure(src, "", "aspect-[4/3]")).join("")}
+                ${imgs.map((src) => renderClickableFigure(src, "", "aspect-[4/3]", isContain)).join("")}
               </div>
             ` : ""}
           </div>
@@ -1338,13 +1288,15 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
 
     if (sec.layout === "gallery") {
       const imgs = Array.isArray(sec.images) ? sec.images : [];
+      const isContain = sec.fit === "contain";
+      const colsClass = imgs.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
       return `
         <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
           ${headerHtml}
           <div class="space-y-2 max-w-4xl">${textHtml}</div>
           ${imgs.length > 0 ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-              ${imgs.map((src) => renderClickableFigure(src, "", "aspect-[4/3]")).join("")}
+            <div class="grid grid-cols-1 ${colsClass} gap-3.5 pt-1">
+              ${imgs.map((src) => renderClickableFigure(src, "", isContain ? "aspect-[16/10]" : "aspect-[4/3]", isContain)).join("")}
             </div>
           ` : ""}
         </section>
@@ -1377,6 +1329,193 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
               `).join("")}
             </div>
           ` : ""}
+        </section>
+      `;
+    }
+
+    if (sec.layout === "comparison") {
+      const cmp = sec.comparison || {};
+      const imgs = Array.isArray(sec.images) ? sec.images : [];
+      const cmpSliderHtml = (cmp.before && cmp.after)
+        ? `
+          <div class="rounded-xl border border-[var(--border-color)] bg-[var(--bg-elevated)]/60 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+              <span class="text-[var(--text-secondary)]">${escapeHtml(cmp.beforeLabel || "Original Input")}</span>
+              ${cmp.meta ? `<span class="text-[var(--text-muted)]">${escapeHtml(cmp.meta)}</span>` : ""}
+              <span class="text-[var(--accent-primary)] font-semibold">${escapeHtml(cmp.afterLabel || "Sobel Filter Output")}</span>
+            </div>
+            <div class="relative w-full max-w-[440px] mx-auto aspect-square rounded-lg overflow-hidden border border-[var(--border-color)] bg-slate-950 select-none" data-compare-box>
+              <img src="${escapeHtml(cmp.after)}" alt="${escapeHtml(cmp.afterLabel || "After")}" class="absolute inset-0 w-full h-full object-contain pointer-events-none" />
+              <div data-compare-clip class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                <img src="${escapeHtml(cmp.before)}" alt="${escapeHtml(cmp.beforeLabel || "Before")}" class="w-full h-full object-contain pointer-events-none" />
+              </div>
+              <div data-compare-line class="absolute top-0 bottom-0 w-0.5 bg-[var(--accent-primary)] pointer-events-none shadow-[0_0_8px_rgba(45,212,191,0.8)]" style="left: 50%;">
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-[var(--bg-card)] border-2 border-[var(--accent-primary)] text-[var(--accent-primary)] flex items-center justify-center text-[10px] font-mono font-bold shadow-md">&harr;</span>
+              </div>
+              <input type="range" min="0" max="100" value="50" aria-label="Before and after comparison slider"
+                     oninput="const box=this.closest('[data-compare-box]');const v=this.value;box.querySelector('[data-compare-clip]').style.clipPath='inset(0 '+(100-v)+'% 0 0)';box.querySelector('[data-compare-line]').style.left=v+'%';"
+                     class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" />
+            </div>
+          </div>
+        `
+        : "";
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
+          ${headerHtml}
+          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          ${cmpSliderHtml}
+          ${imgs.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              ${imgs.map((src) => renderClickableFigure(src, "", "aspect-[4/3]")).join("")}
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    if (sec.layout === "matrices") {
+      const kernels = Array.isArray(sec.kernels) ? sec.kernels : [];
+      const mag = sec.magnitudeFormula || null;
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
+          ${headerHtml}
+          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          ${kernels.length > 0 ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+              ${kernels.map((k) => `
+                <div class="p-4 rounded-xl bg-[var(--bg-elevated)]/75 border border-[var(--border-color)] space-y-2.5">
+                  <div class="text-xs font-mono font-semibold text-[var(--accent-primary)] uppercase tracking-wider">${escapeHtml(k.name || "")}</div>
+                  <div class="grid grid-cols-3 gap-1.5 max-w-[190px]">
+                    ${(k.rows || []).flat().map((val) => `
+                      <div class="h-10 rounded-lg border ${val === 0 ? 'border-[var(--border-color)] text-[var(--text-muted)] bg-[var(--bg-card)]/40' : 'border-[var(--border-highlight)] text-[var(--text-primary)] bg-[var(--accent-subtle)]/60 font-bold'} flex items-center justify-center font-mono text-sm">
+                        ${val > 0 ? `+${val}` : val}
+                      </div>
+                    `).join("")}
+                  </div>
+                  ${k.equation ? `<p class="text-[11px] font-mono text-[var(--text-secondary)]">${escapeHtml(k.equation)}</p>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+          ${mag ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="px-3.5 py-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)]/50">
+                <span class="block text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)]">Theoretical Magnitude</span>
+                <span class="text-xs sm:text-sm font-mono font-semibold text-[var(--text-secondary)]">${escapeHtml(mag.theory || "")}</span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)]/50">
+                <span class="block text-[10px] font-mono uppercase tracking-wider text-[var(--accent-primary)]">Hardware Approximation</span>
+                <span class="text-xs sm:text-sm font-mono font-semibold text-[var(--text-primary)]">${escapeHtml(mag.hardware || "")}</span>
+              </div>
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    if (sec.layout === "architecture") {
+      const flow = Array.isArray(sec.flow) ? sec.flow : [];
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
+          ${headerHtml}
+          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          ${flow.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              ${flow.map((node, idx) => `
+                <div class="relative p-3.5 rounded-xl bg-[var(--bg-elevated)]/75 border border-[var(--border-color)] flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">${escapeHtml(node.module || `STAGE 0${idx + 1}`)}</span>
+                    ${idx < flow.length - 1 ? `<span class="hidden lg:inline-flex text-[var(--accent-primary)]/75" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></span>` : ""}
+                  </div>
+                  <h4 class="text-xs sm:text-sm font-bold font-heading text-[var(--text-primary)]">${escapeHtml(node.title || "")}</h4>
+                  <p class="text-xs text-[var(--text-secondary)] leading-relaxed">${escapeHtml(node.detail || "")}</p>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    if (sec.layout === "highlights") {
+      const items = Array.isArray(sec.items) ? sec.items : [];
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
+          ${headerHtml}
+          ${items.length > 0 ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${items.map((item) => `
+                <div class="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-[var(--bg-elevated)]/70 border border-[var(--border-color)]">
+                  <svg class="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-xs sm:text-sm text-[var(--text-secondary)] leading-snug">${formatInlineRichText(item)}</span>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    if (sec.layout === "specs") {
+      const metrics = Array.isArray(sec.metrics) ? sec.metrics : [];
+      const table = sec.table || null;
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
+          ${headerHtml}
+          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          ${metrics.length > 0 ? `
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+              ${metrics.map((m) => `
+                <div class="px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)]/80 border border-[var(--border-color)]">
+                  <div class="text-sm sm:text-base font-bold font-heading text-[var(--accent-primary)] leading-tight">${escapeHtml(m.value || "")}</div>
+                  <div class="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5 leading-snug">${escapeHtml(m.label || "")}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+          ${table && Array.isArray(table.columns) && Array.isArray(table.rows) ? `
+            <div class="overflow-x-auto rounded-xl border border-[var(--border-color)] bg-[var(--bg-elevated)]/50">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-[var(--border-color)] bg-[var(--bg-elevated)]">
+                    ${table.columns.map((col) => `<th class="px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)] font-semibold">${escapeHtml(col)}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border-color)]/70">
+                  ${table.rows.map((row) => `
+                    <tr>
+                      ${row.map((cell, ci) => `<td class="px-3.5 py-2 ${ci === 0 ? 'font-medium text-[var(--text-primary)]' : 'font-mono text-xs text-[var(--text-secondary)]'}">${escapeHtml(cell)}</td>`).join("")}
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    if (sec.layout === "math") {
+      const imgs = Array.isArray(sec.images) ? sec.images : [];
+      const isContain = sec.fit === "contain";
+      return `
+        <section class="pt-5 border-t border-[var(--border-color)]/70">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-6 space-y-2.5">
+              ${headerHtml}
+              ${sec.formula ? `
+                <div class="px-3.5 py-2.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)]/50 font-mono text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                  ${escapeHtml(sec.formula)}
+                </div>
+              ` : ""}
+              <div class="space-y-2.5">${textHtml}</div>
+            </div>
+            ${imgs.length > 0 ? `
+              <div class="lg:col-span-6 space-y-3">
+                ${imgs.map((src) => renderClickableFigure(src, "", "aspect-[16/9]", isContain)).join("")}
+              </div>
+            ` : ""}
+          </div>
         </section>
       `;
     }
@@ -1420,7 +1559,13 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
   const footerHtml = (footerParts.length > 0 || (footerCfg.showProjectLinksWhenProvided !== false && linksHtml))
     ? `
       <footer class="pt-5 border-t border-[var(--border-color)] space-y-4">
-        ${footerParts.length > 0 ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${footerParts.join("")}</div>` : ""}
+        ${footerParts.length > 0 ? `<div class="grid grid-cols-1 ${footerParts.length > 1 ? 'md:grid-cols-2' : ''} gap-4">${footerParts.join("")}</div>` : ""}
+        ${(footerCfg.ctaTitle || footerCfg.ctaText) ? `
+          <div class="space-y-1 pt-2 border-t border-[var(--border-color)]/60">
+            ${footerCfg.ctaTitle ? `<h3 class="text-sm font-bold font-heading text-[var(--text-primary)]">${escapeHtml(footerCfg.ctaTitle)}</h3>` : ""}
+            ${footerCfg.ctaText ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)]">${escapeHtml(footerCfg.ctaText)}</p>` : ""}
+          </div>
+        ` : ""}
         ${footerCfg.showProjectLinksWhenProvided !== false ? linksHtml : ""}
       </footer>
     `
@@ -1805,6 +1950,12 @@ function openExperienceModal(eventId) {
   const modalBody = document.getElementById("experience-modal-body");
   if (!modal || !modalBody) return;
 
+  const modalBox = modal.querySelector(":scope > div");
+  if (modalBox) {
+    modalBox.classList.remove("max-w-[1060px]");
+    modalBox.classList.add("max-w-4xl");
+  }
+
   // Role label styles
   const roleStyles = {
     "Organizing Committee": "text-amber-300 border-amber-400/40 bg-amber-400/10",
@@ -1954,8 +2105,163 @@ function openExperienceModal(eventId) {
   if (closeBtn) closeBtn.focus();
 }
 
+let currentEngagementPhotos = [];
+let currentEngagementPhotoIndex = 0;
+let currentEngagementEventId = null;
+
+function setEngagementGalleryIndex(index) {
+  if (!currentEngagementPhotos.length) return;
+  const total = currentEngagementPhotos.length;
+  currentEngagementPhotoIndex = ((index % total) + total) % total;
+  const item = currentEngagementPhotos[currentEngagementPhotoIndex];
+
+  const mainImg = document.getElementById("engagement-gallery-main-img");
+  const bgImg = document.getElementById("engagement-gallery-bg-img");
+  const counter = document.getElementById("engagement-gallery-counter");
+  if (bgImg) bgImg.src = item.src;
+  if (mainImg) {
+    mainImg.src = item.src;
+    mainImg.alt = item.alt || item.caption || "Engagement photograph";
+  }
+  if (counter) {
+    counter.textContent = `${String(currentEngagementPhotoIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  }
+
+  document.querySelectorAll("[data-eng-thumb-idx]").forEach((btn) => {
+    const idx = parseInt(btn.getAttribute("data-eng-thumb-idx"), 10);
+    const active = idx === currentEngagementPhotoIndex;
+    btn.classList.toggle("border-[var(--accent-primary)]", active);
+    btn.classList.toggle("ring-2", active);
+    btn.classList.toggle("ring-[var(--accent-primary)]/40", active);
+    btn.classList.toggle("opacity-100", active);
+    btn.classList.toggle("border-[var(--border-color)]", !active);
+    btn.classList.toggle("opacity-60", !active);
+    if (active) btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  });
+}
+
+function navigateEngagementGallery(direction) {
+  setEngagementGalleryIndex(currentEngagementPhotoIndex + direction);
+}
+
 function openEngagementModal(eventId) {
-  openExperienceModal(eventId);
+  const list = (portfolioData && (portfolioData.engagements || portfolioData.experiences)) || [];
+  const event = list.find((e) => e.id === eventId);
+  if (!event) return;
+
+  lastActiveExperienceElement = document.activeElement;
+  currentEngagementEventId = event.id;
+
+  const modal = document.getElementById("experience-modal");
+  const modalBody = document.getElementById("experience-modal-body");
+  if (!modal || !modalBody) return;
+
+  const modalBox = modal.querySelector(":scope > div");
+  if (modalBox) {
+    modalBox.classList.remove("max-w-4xl");
+    modalBox.classList.add("max-w-[1060px]");
+  }
+
+  const photos = Array.isArray(event.photos) && event.photos.length > 0
+    ? event.photos
+    : (event.coverImage ? [{ src: event.coverImage, alt: event.title }] : []);
+  currentEngagementPhotos = photos;
+  currentEngagementPhotoIndex = 0;
+
+  const hasMultiple = photos.length > 1;
+  const totStr = String(photos.length).padStart(2, "0");
+  const briefText = event.description || event.summary || "";
+  const validEventUrl = typeof event.eventUrl === "string" && /^https?:\/\/.+/i.test(event.eventUrl.trim())
+    ? event.eventUrl.trim()
+    : (Array.isArray(event.links) && event.links[0]?.url && /^https?:\/\/.+/i.test(event.links[0].url) ? event.links[0].url : "");
+
+  const thumbsHtml = hasMultiple
+    ? `
+      <div class="flex items-center gap-2 overflow-x-auto pt-2.5 pb-1">
+        ${photos.map((p, idx) => `
+          <button type="button"
+                  data-eng-thumb-idx="${idx}"
+                  onclick="setEngagementGalleryIndex(${idx})"
+                  aria-label="View photograph ${idx + 1}"
+                  class="shrink-0 w-20 sm:w-24 aspect-[16/10] rounded-lg overflow-hidden border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${idx === 0 ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40 opacity-100' : 'border-[var(--border-color)] opacity-60 hover:opacity-90'}">
+            <img src="${p.src}" alt="" loading="lazy" class="w-full h-full object-cover" />
+          </button>
+        `).join("")}
+      </div>
+    `
+    : "";
+
+  modalBody.innerHTML = `
+    <div class="space-y-3.5 text-left">
+      <div class="pr-10 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="experience-modal-title" class="text-lg sm:text-2xl font-bold font-heading text-[var(--text-primary)] leading-snug">
+            ${escapeHtml(event.title)}
+          </h2>
+          ${validEventUrl ? `
+            <a href="${escapeHtml(validEventUrl)}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] text-xs font-mono font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-colors">
+              <span>Event Link</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          ` : ""}
+        </div>
+        ${briefText ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-4xl">${escapeHtml(briefText)}</p>` : ""}
+      </div>
+
+      ${photos.length > 0 ? `
+        <div>
+          <div id="engagement-gallery-stage" class="relative w-full h-[44vh] sm:h-[52vh] max-h-[480px] rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-950 flex items-center justify-center group/stage">
+            <img id="engagement-gallery-bg-img" src="${photos[0].src}" alt="" aria-hidden="true"
+                 class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60 brightness-75 pointer-events-none select-none" />
+            <img id="engagement-gallery-main-img" src="${photos[0].src}" alt="${escapeHtml(photos[0].alt || event.title)}"
+                 onclick="openExperienceLightbox(currentEngagementEventId, currentEngagementPhotoIndex)"
+                 class="relative z-10 w-full h-full object-contain cursor-zoom-in select-none" />
+
+            <button type="button"
+                    onclick="openExperienceLightbox(currentEngagementEventId, currentEngagementPhotoIndex)"
+                    aria-label="View photograph fullscreen"
+                    title="Fullscreen view"
+                    class="absolute top-3 right-3 z-20 p-2 rounded-lg bg-black/60 backdrop-blur-md text-white/90 hover:text-teal-300 border border-white/10 hover:border-teal-400/50 transition-all opacity-80 group-hover/stage:opacity-100">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            </button>
+
+            ${hasMultiple ? `
+              <div id="engagement-gallery-counter" class="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-xs font-mono text-white/95">
+                01 / ${totStr}
+              </div>
+              <button type="button" onclick="navigateEngagementGallery(-1)" aria-label="Previous photograph"
+                      class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/60 backdrop-blur-md text-white hover:text-teal-300 border border-white/10 hover:border-teal-400/50 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button type="button" onclick="navigateEngagementGallery(1)" aria-label="Next photograph"
+                      class="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-black/60 backdrop-blur-md text-white hover:text-teal-300 border border-white/10 hover:border-teal-400/50 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            ` : ""}
+          </div>
+          ${thumbsHtml}
+        </div>
+      ` : ""}
+    </div>
+  `;
+
+  const stage = document.getElementById("engagement-gallery-stage");
+  if (stage && hasMultiple) {
+    let sx = 0, sy = 0;
+    stage.addEventListener("touchstart", (e) => { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) navigateEngagementGallery(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.body.style.overflow = "hidden";
+  const closeBtn = document.getElementById("experience-modal-close");
+  if (closeBtn) closeBtn.focus();
 }
 
 function closeExperienceModal() {
@@ -1965,6 +2271,8 @@ function closeExperienceModal() {
   modal.classList.add("hidden");
   modal.classList.remove("flex");
   document.body.style.overflow = "";
+  currentEngagementPhotos = [];
+  currentEngagementEventId = null;
 
   if (lastActiveExperienceElement) {
     lastActiveExperienceElement.focus();
@@ -1972,7 +2280,7 @@ function closeExperienceModal() {
 }
 
 function openExperienceLightbox(eventId, photoIndex) {
-  if (!portfolioData || !portfolioData.experiences) return;
+  if (!portfolioData || (!portfolioData.engagements && !portfolioData.experiences)) return;
   const list = (portfolioData && (portfolioData.engagements || portfolioData.experiences)) || [];
   const event = list.find((e) => e.id === eventId);
   if (!event || !Array.isArray(event.photos) || !event.photos[photoIndex]) return;
@@ -2023,6 +2331,12 @@ function openAchievementModal(index) {
   const modal = document.getElementById("experience-modal");
   const modalBody = document.getElementById("experience-modal-body");
   if (!modal || !modalBody) return;
+
+  const modalBox = modal.querySelector(":scope > div");
+  if (modalBox) {
+    modalBox.classList.remove("max-w-[1060px]");
+    modalBox.classList.add("max-w-4xl");
+  }
 
   const photos = Array.isArray(item.photos) && item.photos.length > 0
     ? item.photos
@@ -2217,6 +2531,19 @@ function initModalListeners() {
       }
       if (e.key === "ArrowRight") {
         navigateProjectGallery(1);
+        return;
+      }
+    }
+
+    // 2b. If Engagement Gallery Modal is open (and lightbox is closed), handle gallery arrow keys
+    const experienceModalEl = document.getElementById("experience-modal");
+    if (experienceModalEl && !experienceModalEl.classList.contains("hidden") && currentEngagementPhotos.length > 1) {
+      if (e.key === "ArrowLeft") {
+        navigateEngagementGallery(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        navigateEngagementGallery(1);
         return;
       }
     }

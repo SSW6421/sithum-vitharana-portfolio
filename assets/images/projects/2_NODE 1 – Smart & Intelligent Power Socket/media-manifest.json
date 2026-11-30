@@ -1,0 +1,303 @@
+{
+  "project": "NODE 1 — Smart & Intelligent Power Socket",
+  "generatedAt": "2026-11-29T12:27:02.188Z",
+  "items": [
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hero/1-node1-v2-finished.jpeg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hero/1-node1-v2-finished.jpeg",
+      "caption": "Finished NODE 1 V2 compact smart socket with laser-etched glossy acrylic top panel and green status LED",
+      "alt": "Finished NODE 1 V2 compact smart socket with laser-etched glossy acrylic top panel and green status LED",
+      "section": "hero",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/product/1-node1-v1-wall.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/product/1-node1-v1-wall.jpg",
+      "caption": "NODE 1 V1 Type-G prototype plugged into a wall outlet during EngEx 2025 testing",
+      "alt": "NODE 1 V1 Type-G prototype plugged into a wall outlet during EngEx 2025 testing",
+      "section": "product",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/product/2-node1-v2-render.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/product/2-node1-v2-render.jpg",
+      "caption": "Nodamic NODE 1 V2 hardware studio showcase render highlighting universal socket and branding",
+      "alt": "Nodamic NODE 1 V2 hardware studio showcase render highlighting universal socket and branding",
+      "section": "product",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/product/3-v1-vs-v2-evolution.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/product/3-v1-vs-v2-evolution.jpg",
+      "caption": "Hardware evolution from NODE 1 V1.0 prototype to the refined V2.0 compact design",
+      "alt": "Hardware evolution from NODE 1 V1.0 prototype to the refined V2.0 compact design",
+      "section": "product",
+      "order": 3,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hardware/1-schematic.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hardware/1-schematic.png",
+      "caption": "EasyEDA REV 1.0 full electronic schematic by ssw6421 (ESP32-C3 SuperMini, HLK-5M05, G5LA-14-DC5 relay, backup power path)",
+      "alt": "EasyEDA REV 1.0 full electronic schematic by ssw6421 (ESP32-C3 SuperMini, HLK-5M05, G5LA-14-DC5 relay, backup power path)",
+      "section": "hardware",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hardware/2-pcb-populated-front.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hardware/2-pcb-populated-front.jpg",
+      "caption": "Assembled NODE 1 PCB fitted with ESP32-C3 SuperMini, HLK-5M05 AC-DC module, Omron relay and support components",
+      "alt": "Assembled NODE 1 PCB fitted with ESP32-C3 SuperMini, HLK-5M05 AC-DC module, Omron relay and support components",
+      "section": "hardware",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hardware/3-pcb-power-relay.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hardware/3-pcb-power-relay.jpg",
+      "caption": "HLK-5M05 isolated 5 V power supply, relay and header rails mounted around the central cutout",
+      "alt": "HLK-5M05 isolated 5 V power supply, relay and header rails mounted around the central cutout",
+      "section": "hardware",
+      "order": 3,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hardware/4-pcb-bottom-solder.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/hardware/4-pcb-bottom-solder.jpg",
+      "caption": "Bottom PCB face showing solder-reinforced mains traces and surface-mount NeoPixel RGB status LED",
+      "alt": "Bottom PCB face showing solder-reinforced mains traces and surface-mount NeoPixel RGB status LED",
+      "section": "hardware",
+      "order": 4,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/1-pcb-top-copper.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/1-pcb-top-copper.png",
+      "caption": "Two-layer PCB top copper routing layout surrounding the central socket cutout",
+      "alt": "Two-layer PCB top copper routing layout surrounding the central socket cutout",
+      "section": "pcb",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/2-pcb-bottom-copper.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/2-pcb-bottom-copper.png",
+      "caption": "Two-layer PCB bottom copper plane with wide high-current traces",
+      "alt": "Two-layer PCB bottom copper plane with wide high-current traces",
+      "section": "pcb",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/3-pcb-bare-boards.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/3-pcb-bare-boards.jpg",
+      "caption": "Fabricated matte-black custom NODE 1 PCBs with nodamic silkscreen markings",
+      "alt": "Fabricated matte-black custom NODE 1 PCBs with nodamic silkscreen markings",
+      "section": "pcb",
+      "order": 3,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/4-pcb-3d-showcase.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/4-pcb-3d-showcase.jpg",
+      "caption": "Nodamic 3D visualization highlighting the custom stepped cutout PCB architecture",
+      "alt": "Nodamic 3D visualization highlighting the custom stepped cutout PCB architecture",
+      "section": "pcb",
+      "order": 4,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/5-pcb-3d-cad-model.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/pcb/5-pcb-3d-cad-model.png",
+      "caption": "EasyEDA 3D PCB assembly model (OBJ_node 1 power socket) showing populated HLK-5M05, relay, headers and cutout geometry",
+      "alt": "EasyEDA 3D PCB assembly model (OBJ_node 1 power socket) showing populated HLK-5M05, relay, headers and cutout geometry",
+      "section": "pcb",
+      "order": 5,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/enclosure/1-v2-housing-front.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/enclosure/1-v2-housing-front.jpg",
+      "caption": "3D-printed NODE 1 V2 main enclosure showing universal 3-pin front socket interface",
+      "alt": "3D-printed NODE 1 V2 main enclosure showing universal 3-pin front socket interface",
+      "section": "enclosure",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/enclosure/2-v2-housing-rear.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/enclosure/2-v2-housing-rear.jpg",
+      "caption": "Rear plug interface housing with recessed fasteners and Type-G prong geometry",
+      "alt": "Rear plug interface housing with recessed fasteners and Type-G prong geometry",
+      "section": "enclosure",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/enclosure/3-acrylic-faceplate.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/enclosure/3-acrylic-faceplate.jpg",
+      "caption": "Glossy laser-etched acrylic faceplate with nodamic and node 1 Sri Lanka branding",
+      "alt": "Glossy laser-etched acrylic faceplate with nodamic and node 1 Sri Lanka branding",
+      "section": "enclosure",
+      "order": 3,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/development/1-soldering-assembly.jpeg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/development/1-soldering-assembly.jpeg",
+      "caption": "Hand-soldering internal wiring and hardware integration inside the compact NODE 1 enclosure",
+      "alt": "Hand-soldering internal wiring and hardware integration inside the compact NODE 1 enclosure",
+      "section": "development",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/development/2-workbench-prototyping.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/development/2-workbench-prototyping.jpg",
+      "caption": "Electronics development bench with bare PCBs, assembled modules and multimeter inspection",
+      "alt": "Electronics development bench with bare PCBs, assembled modules and multimeter inspection",
+      "section": "development",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/development/3-internal-battery-fit.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/development/3-internal-battery-fit.jpg",
+      "caption": "Internal enclosure fit showing custom PCB, backup Li-ion battery and boost converter wiring",
+      "alt": "Internal enclosure fit showing custom PCB, backup Li-ion battery and boost converter wiring",
+      "section": "development",
+      "order": 3,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/development/4-pcb-module-headers.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/development/4-pcb-module-headers.jpg",
+      "caption": "PCB pin-header sub-assembly ready for ESP32-C3 SuperMini integration",
+      "alt": "PCB pin-header sub-assembly ready for ESP32-C3 SuperMini integration",
+      "section": "development",
+      "order": 4,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/web-app/1-dashboard-desktop.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/web-app/1-dashboard-desktop.png",
+      "caption": "Nodamic React + Vite web dashboard showing Device Info, Manual/Schedule toggle, Algorithm Control, Weather Alerts and Power-Cut Logs",
+      "alt": "Nodamic React + Vite web dashboard showing Device Info, Manual/Schedule toggle, Algorithm Control, Weather Alerts and Power-Cut Logs",
+      "section": "web-app",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/web-app/2-dashboard-mobile.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/web-app/2-dashboard-mobile.png",
+      "caption": "Responsive mobile dashboard view for remote switching, algorithm status and weather hazard alerts",
+      "alt": "Responsive mobile dashboard view for remote switching, algorithm status and weather hazard alerts",
+      "section": "web-app",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/web-app/3-webapp-connected-showcase.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/web-app/3-webapp-connected-showcase.jpg",
+      "caption": "Cross-device desktop and mobile interface overview for connected NODE 1 management",
+      "alt": "Cross-device desktop and mobile interface overview for connected NODE 1 management",
+      "section": "web-app",
+      "order": 3,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/website/1-nodamic-official.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/website/1-nodamic-official.png",
+      "caption": "Official Nodamic NODE 1 product showcase website (nodamic.com/nodamic)",
+      "alt": "Official Nodamic NODE 1 product showcase website (nodamic.com/nodamic)",
+      "section": "website",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/website/2-nodamic-3d-showcase.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/website/2-nodamic-3d-showcase.png",
+      "caption": "Interactive React Three Fiber 3D hardware showcase (its-thakshila.github.io/nodamic-website)",
+      "alt": "Interactive React Three Fiber 3D hardware showcase (its-thakshila.github.io/nodamic-website)",
+      "section": "website",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/exhibition/1-engex-booth-demo.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/exhibition/1-engex-booth-demo.jpg",
+      "caption": "Live NODE 1 hardware demonstration at the EngEx 2025 exhibition booth, University of Peradeniya",
+      "alt": "Live NODE 1 hardware demonstration at the EngEx 2025 exhibition booth, University of Peradeniya",
+      "section": "exhibition",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/exhibition/2-smart-city-signage.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/exhibition/2-smart-city-signage.jpg",
+      "caption": "NODE 1 Smart Power Socket exhibition display signage at EngEx 2025",
+      "alt": "NODE 1 Smart Power Socket exhibition display signage at EngEx 2025",
+      "section": "exhibition",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/exhibition/3-team-engex-wall.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/exhibition/3-team-engex-wall.jpg",
+      "caption": "Exhibition team standing in front of the NODE 1 Smart Power Socket display wall at EngEx 2025",
+      "alt": "Exhibition team standing in front of the NODE 1 Smart Power Socket display wall at EngEx 2025",
+      "section": "exhibition",
+      "order": 3,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/team/1-founders-engex-booth.jpg",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/team/1-founders-engex-booth.jpg",
+      "caption": "Nodamic founding team (Anupama Dewpura, Thakshila Bandara and Sithum Vitharana) at EngEx 2025",
+      "alt": "Nodamic founding team (Anupama Dewpura, Thakshila Bandara and Sithum Vitharana) at EngEx 2025",
+      "section": "team",
+      "order": 1,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/team/2-thakshila-bandara.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/team/2-thakshila-bandara.png",
+      "caption": "Thakshila Bandara — Founder, Firmware & Web Engineer",
+      "alt": "Thakshila Bandara — Founder, Firmware & Web Engineer",
+      "section": "team",
+      "order": 2,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/team/3-sithum-vitharana.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/team/3-sithum-vitharana.png",
+      "caption": "Sithum Vitharana — Co-Founder, Electronics & PCB Engineer",
+      "alt": "Sithum Vitharana — Co-Founder, Electronics & PCB Engineer",
+      "section": "team",
+      "order": 3,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/team/4-anupama-dewpura.png",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/team/4-anupama-dewpura.png",
+      "caption": "Anupama Dewpura — Co-Founder, Mechanical Engineer",
+      "alt": "Anupama Dewpura — Co-Founder, Mechanical Engineer",
+      "section": "team",
+      "order": 4,
+      "kind": "image"
+    },
+    {
+      "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/documents/NODE-1-Schematic.pdf",
+      "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/documents/NODE-1-Schematic.pdf",
+      "caption": "NODE 1 Circuit Schematic REV 1.0 (EasyEDA)",
+      "alt": "NODE 1 Circuit Schematic REV 1.0 (EasyEDA)",
+      "section": "documents",
+      "order": 1,
+      "kind": "document"
+    }
+  ]
+}

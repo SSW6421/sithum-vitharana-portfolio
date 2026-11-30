@@ -1,0 +1,4 @@
+Title: Techno 2026
+
+Description:
+Represented the Faculty of Engineering, University of Peradeniya, as an exhibitor at Techno 2026, showcasing our EMG-based prosthetic hand control research project.

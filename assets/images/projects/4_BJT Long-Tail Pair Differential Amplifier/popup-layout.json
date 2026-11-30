@@ -1,0 +1,137 @@
+{
+  "variant": "expanded",
+  "hero": {
+    "image": "1.jpg",
+    "caption": "KiCad circuit schematic (SSM2212) and 2-layer PCB 3D visualisation of the BJT Long-Tail Pair",
+    "tagline": "From transistor theory to circuit design.",
+    "badges": ["BJT Differential Pair", "QUCS Simulation", "CMRR Analysis", "KiCad PCB Design"],
+    "showLinksInHeader": true,
+    "highlights": [
+      { "value": "8.56 V/V", "label": "Simulated DC gain (18.7 dB vs 20 dB target)" },
+      { "value": "102 MHz", "label": "Simulated -3 dB bandwidth (300 MHz sweep)" },
+      { "value": "185 → 23 dB", "label": "Simulated CMRR across 1 Hz – 100 MHz" }
+    ]
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "eyebrow": "01 / Overview",
+      "title": "Designing for Differential Amplification",
+      "layout": "split",
+      "fit": "contain",
+      "paragraphs": [
+        "The **BJT long-tail pair** is a foundational analogue building block used in operational amplifiers and differential signal conditioning. This project investigates the design of a balanced differential amplifier meeting defined voltage gain and output swing targets under `±5 V` dual rails.",
+        "Combining **analytical transistor biasing**, **QUCS** time- and frequency-domain simulations, and **KiCad** schematic and PCB layout, the work evaluates DC transfer linearity, `200 Hz` transient amplification, differential/common-mode gain, **CMRR**, and `-3 dB` bandwidth."
+      ],
+      "images": ["2.jpg"]
+    },
+    {
+      "id": "specs",
+      "eyebrow": "02 / Design Targets",
+      "title": "Design Targets & Biasing",
+      "layout": "specs",
+      "paragraphs": [
+        "Using `Vdc1 = Vdc2 = ±5 V`, thermal voltage `VT = 25 mV`, and target specifications **Av = 10 V/V** (`20 dB`) and **Vs = 1 V**, analytical calculations yield **Itail = 1 mA** (`Ic = 0.5 mA` per transistor, `gm = 0.02 S`), **Rc1 = Rc2 = 500 Ω**, and **Rref = 10 kΩ**."
+      ],
+      "metrics": [
+        { "value": "10 V/V", "label": "Target Voltage Gain (Av)" },
+        { "value": "20 dB", "label": "Target Gain in Decibels" },
+        { "value": "1 V", "label": "Target Undistorted Output Swing" },
+        { "value": "200 Hz", "label": "Transient Test Frequency (10 mV)" }
+      ]
+    },
+    {
+      "id": "math",
+      "eyebrow": "03 / Mathematical Foundation",
+      "title": "Understanding the Transfer Characteristic",
+      "layout": "math",
+      "fit": "contain",
+      "paragraphs": [
+        "For an ideal matched BJT differential pair biased by a constant tail current `Itail`, the differential collector current follows the classic **S-shaped hyperbolic tangent** transfer characteristic:",
+        "Here **Vid** is the differential input voltage, **VT** is thermal voltage (`≈ 25 mV`), and **Itail** is tail current (`1 mA`). Small differential inputs around zero produce a nearly linear response (`Vod` markers at `±10 mV` yield `∓0.0856 V`), whereas larger inputs steer nearly all tail current into one transistor (`±0.45 V` saturation)."
+      ],
+      "formula": "Ic1 − Ic2 = Itail × tanh( Vid / (2 · VT) )",
+      "images": ["3.jpg"]
+    },
+    {
+      "id": "simulation",
+      "eyebrow": "04 / Simulation & Performance Analysis",
+      "title": "Evaluating the Circuit Behaviour",
+      "layout": "gallery",
+      "fit": "contain",
+      "paragraphs": [
+        "All circuit simulations were executed in **QUCS** across DC sweep (`-0.2 V` to `+0.2 V`), transient (`200 Hz`, `10 mV` sinusoidal differential input), AC differential & common-mode sweeps (`1 Hz` to `100 MHz`), and an extended `300 MHz` bandwidth sweep. **CMRR(dB) = Ad(dB) − Acm(dB)** falls smoothly from `184.95 dB` at `1 Hz` to `22.87 dB` at `100 MHz` as tail parasitic capacitance reduces tail impedance at high frequencies."
+      ],
+      "images": ["4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg"]
+    },
+    {
+      "id": "results",
+      "eyebrow": "05 / Design Results",
+      "title": "Performance at a Glance",
+      "layout": "specs",
+      "paragraphs": [
+        "Comparison between analytical design targets and **QUCS** simulation results. Note that an etched single-sided PCB was fabricated, but physical bench measurements could not be completed due to unavailability of the **SSM2212** IC in the laboratory."
+      ],
+      "table": {
+        "columns": ["Parameter", "Design Target", "QUCS Simulated Result"],
+        "rows": [
+          ["DC Voltage Gain (Av)", "10 V/V (20 dB)", "8.56 V/V (≈ 18.7 dB)"],
+          ["Max Undistorted Output Swing", "1.0 V", "0.9 V (+0.45 V to −0.45 V)"],
+          ["Differential Gain (1 Hz – 1 MHz)", "20 dB", "18.71 dB (15.61 dB @ 100 MHz)"],
+          ["Common-Mode Gain (1 Hz → 100 MHz)", "Low", "−166.24 dB → −7.26 dB"],
+          ["CMRR (1 Hz → 100 MHz)", "High", "184.95 dB → 22.87 dB"],
+          ["−3 dB Bandwidth (300 MHz sweep)", "Wideband", "102 MHz"]
+        ]
+      }
+    },
+    {
+      "id": "pcb",
+      "eyebrow": "06 / PCB Design & Fabrication",
+      "title": "From Schematic to PCB",
+      "layout": "gallery",
+      "fit": "contain",
+      "paragraphs": [
+        "The differential pair (`Q1`), current-mirror tail (`Q2`, **SSM2212** SOIC-8), and `Rc1`, `Rc2`, `Rref1` load/reference resistors were captured and routed symmetrically in **KiCad (10.0.4)**. A single-sided copper-clad PCB was etched to solder-ready state, awaiting **SSM2212** IC availability for final population and hardware testing."
+      ],
+      "images": ["9.jpg", "10.jpg", "11.jpg"]
+    },
+    {
+      "id": "highlights",
+      "eyebrow": "07 / Key Highlights",
+      "title": "Summary of Engineering Work",
+      "layout": "highlights",
+      "items": [
+        "Matched **SSM2212** BJT differential pair and current-mirror tail design (`±5 V` supply).",
+        "Analytical DC biasing and gain/swing derivations (`Itail = 1 mA`, `Rc = 500 Ω`, `Rref = 10 kΩ`).",
+        "QUCS **DC transfer** (`8.56 V/V`, `0.9 V` swing) and **200 Hz transient** verification.",
+        "Wideband **1 Hz–100 MHz** differential and common-mode AC analysis.",
+        "Point-by-point **CMRR** (`184.95 dB → 22.87 dB`) and `102 MHz` **−3 dB bandwidth** extraction.",
+        "**KiCad 10** schematic, 2-layer PCB layout, 3D model, and etched solder-ready board."
+      ]
+    }
+  ],
+  "captions": {
+    "1.jpg": "KiCad schematic and 2-layer 3D PCB visualisation for the BJT Long-Tail Pair",
+    "2.jpg": "Complete KiCad circuit schematic using dual SSM2212 matched NPN pairs",
+    "3.jpg": "Simulated DC transfer characteristic (Vod vs Vin, −0.2 V to +0.2 V, ±10 mV markers)",
+    "4.jpg": "Time-domain 200 Hz 10 mV differential input (top) and amplified output waveform (bottom)",
+    "5.jpg": "Differential gain frequency response (1 Hz – 100 MHz, 18.71 dB midband)",
+    "6.jpg": "Common-mode output voltage (linear, left) and common-mode gain in dB (log, right)",
+    "7.jpg": "Simulated CMRR vs frequency across 1 Hz – 100 MHz (184.95 dB to 22.87 dB)",
+    "8.jpg": "Extended 1 Hz – 300 MHz frequency sweep showing −3 dB bandwidth at 102 MHz",
+    "9.jpg": "KiCad 2-layer PCB layout showing symmetric differential routing and power rails",
+    "10.jpg": "KiCad 3D PCB render with SOIC-8 footprints (Q1, Q2) and Rc1, Rc2, Rref1",
+    "11.jpg": "Etched single-sided copper PCB fabricated to solder-ready state"
+  },
+  "footer": {
+    "showTechnologies": true,
+    "showTeam": false,
+    "showProjectLinksWhenProvided": true,
+    "ctaTitle": "Explore the Complete Project",
+    "ctaText": "Explore the complete circuit design, theoretical derivations, QUCS simulation files, KiCad project files and full EE403 report on GitHub."
+  },
+  "presentation": {
+    "maxWidth": 1100,
+    "maxViewportHeight": "90vh"
+  }
+}

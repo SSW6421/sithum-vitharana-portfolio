@@ -3,33 +3,31 @@ Category: IoT & Smart Consumer Electronics
 Project Type: Hardware Product Development
 Team: Nodamic Engineering Team
 Featured: true
+Page URL: projects/node-1/index.html
+Project URL: https://www.nodamic.com/nodamic
+GitHub URL: https://github.com/its-thakshila/nodamic-smart-power-socket
 
 Summary:
-A smart, connected power socket that brings remote control, intelligent automation, and power management to everyday electrical appliances.
+An intelligent IoT-enabled power socket combining remote appliance control, smart scheduling, power interruption detection and weather-based alerts.
 
 Overview:
-NODE 1 is designed to make ordinary electrical appliances smarter, safer, and more accessible. It allows users to remotely control their devices, automate daily routines, and stay informed about power interruptions and changing weather conditions.
+NODE 1 is designed to make ordinary electrical appliances smarter and more controllable. Combining custom embedded hardware built around an ESP32-C3 SuperMini, wireless MQTT and Firebase integration, and a responsive web dashboard, it enables remote switching, automated schedules, power-cut logging, and weather-based alerts.
 
-With its compact, plug-and-play design, NODE 1 brings smart home functionality to everyday appliances without requiring complex installation.
+Initially showcased as a V1 prototype at EngEx 2025 (University of Peradeniya), NODE 1 progressed into a custom V2 hardware revision featuring a two-layer PCB with an integrated central socket cutout, glossy laser-etched acrylic faceplate, and compact enclosure.
 
 Technical Approach:
-Built around an ESP32-based embedded system, NODE 1 integrates wireless connectivity, intelligent power management, and a web-based control interface within a compact device.
-
-The development process combines custom PCB design, embedded firmware development, web application integration, enclosure design, and hardware prototyping.
+Built around an ESP32-C3 embedded controller with isolated 5 V AC-DC conversion, relay switching, mains-sense monitoring, and battery-backed continuity support, NODE 1 communicates over TLS-secured MQTT and Firebase Realtime Database with a React and Vite web application.
 
 Key Features:
-- Remote appliance control from anywhere.
-- Smart scheduling for automated power management.
-- Power cut detection and notifications.
-- Weather-based alerts for environmental awareness.
-- Web-based control and monitoring interface.
-- Compact, plug-and-play product design.
-
-Design & Development:
-NODE 1 was developed from an initial concept into a physical smart socket prototype, combining custom-designed electronics, PCB fabrication, hardware assembly, and enclosure development. The design focuses on integrating functionality and usability into a compact, modern consumer product.
+- Remote appliance switching via the Nodamic web dashboard.
+- Automated daily and one-shot schedules stored locally in NVS.
+- Power interruption detection and durable offline/online outage logging.
+- Local weather hazard alerts powered by WeatherAPI.
+- Compact custom PCB with central cutout around the socket housing.
+- Plug-and-play Wi-Fi provisioning via captive portal.
 
 Technologies:
-ESP32, Embedded Systems, IoT Connectivity, PCB Design, Web Application Integration, Hardware Prototyping, Smart Energy Management
+ESP32-C3, Embedded C++ (PlatformIO), Custom PCB Design (EasyEDA), React & Vite, MQTT (TLS / HiveMQ), Firebase RTDB & Auth, WeatherAPI, Mechanical CAD
 
 Tags:
 ESP32, IoT, PCB Design, Smart Home, Automation

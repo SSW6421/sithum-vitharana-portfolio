@@ -1,0 +1,68 @@
+Title: FPGA VGA Arcade
+Subtitle: Real-time arcade gameplay on the Basys 3
+Tagline: No CPU. No frame buffer. Just hardware.
+Category: FPGA & Digital Hardware Design
+Project Type: Digital Systems Development
+Development Period: November 2026
+Summary:
+A complete arcade implementation in Verilog, combining VGA video generation, gameplay logic and onboard FPGA controls in a single hardware design.
+
+Overview:
+The project demonstrates how a playable graphical system can be built entirely with **digital hardware logic**. Instead of storing and drawing a full frame in memory, the FPGA computes pixel colours directly from screen coordinates and the current game state.
+
+Highlights:
+- 640 × 480 VGA resolution
+- 59.52 Hz calculated refresh
+- 100 MHz system clock
+- 12-bit RGB colour
+- 16 configurable switches
+- 40-brick alternate mode
+
+Gameplay:
+The video captures an actual demonstration of the project, with the Basys 3 board serving as both the game console and controller. Move the paddle using the left and right buttons, keep the ball in play and enable the brick field for a different challenge. The centre button restarts the game.
+
+Features:
+- Paddle game with three lives and increasing speed
+- Brick mode: four coloured rows and 40 bricks
+- Four selectable background themes
+- Starfield, glow, trail, rounded ball and rainbow effects
+- Score, best score and life displays
+- Turbo, auto-play and pause
+- Optional buzzer signal
+
+Architecture:
+The **vga_sync** module generates pixel coordinates, horizontal and vertical sync, active video and a frame tick. The **pong** module updates gameplay once per frame and computes pixel colours directly. Independent hardware logic drives the scoreboard, LEDs and optional audio.
+
+Timing:
+The 100 MHz board clock produces a pixel enable every four cycles, equivalent to 25 MHz. At 800 total pixels per line and 525 total lines per frame, the calculated refresh rate is 59.52 Hz. The active video area contains 640 × 480 pixels, with 4 bits per RGB channel.
+
+Implementation Results:
+- Slice LUTs | 846 / 20,800 (4.07%)
+- Flip-flops | 250 / 41,600 (0.60%)
+- Block RAM and DSP | 0 / 0
+- Setup WNS | +0.546 ns at 100 MHz
+- Routed DRC violations | 0
+- Estimated chip power | 0.092 W (low-confidence estimate)
+
+Validation Note:
+Figures are from the supplied Vivado 2019.2 implementation reports, not new measurements. The photo and video record the development demonstration; the prebuilt bitstream is the original archived build.
+
+Play It Yourself:
+Download the release ZIP or original Basys 3 bitstream, connect a VGA monitor and USB programming cable, programme the board through Vivado Hardware Manager, and start playing. No source rebuild is required for the included bitstream. Read the quick-start guide before programming. Target board: Digilent Basys 3 (XC7A35T-1CPG236).
+
+Controls:
+- btnL | Move left
+- btnR | Move right
+- btnC | Restart
+- SW13 | Brick mode
+- SW10 | Auto-play
+- SW15 | Pause
+
+Technologies:
+Verilog HDL, FPGA, Digilent Basys 3, Xilinx Artix-7, Vivado 2019.2, VGA, RTL Design, Digital Logic
+
+GitHub URL: https://github.com/SSW6421/basys3-vga-arcade
+Release URL: https://github.com/SSW6421/basys3-vga-arcade/releases/tag/v1.0.0
+Release Download URL: https://github.com/SSW6421/basys3-vga-arcade/releases/download/v1.0.0/basys3-vga-arcade-v1.0.0.zip
+Bitstream URL: https://github.com/SSW6421/basys3-vga-arcade/releases/download/v1.0.0/pong.bit
+Quick Start URL: https://github.com/SSW6421/basys3-vga-arcade/blob/main/docs/QUICK_START.md

@@ -1,0 +1,36 @@
+Title: FPGA VGA Arcade – Basys 3
+Category: FPGA & Digital Hardware Design
+Project Type: Digital Systems Development
+Featured: true
+Detail View: page
+Page URL: projects/fpga-vga-arcade/index.html
+
+Summary:
+A hardware-rendered arcade game built in Verilog on the Basys 3 FPGA, with VGA graphics, paddle and brick modes, and configurable visual effects.
+
+Overview:
+The FPGA VGA Arcade implements gameplay, graphics and peripheral control directly in hardware. The Basys 3 board generates a VGA signal without a CPU, operating system or frame buffer, while its buttons and slide switches control the game and visual settings.
+
+Technical Approach:
+A VGA timing module derives a 25 MHz pixel enable from the 100 MHz system clock. A game logic module updates the state during vertical blanking and generates RGB444 pixel colours from the current coordinates and game objects.
+
+Key Features:
+- Paddle and 40-brick gameplay modes.
+- 640 × 480 VGA output with 12-bit colour.
+- Sixteen switches for gameplay options and visual effects.
+- On-screen and seven-segment scoring.
+- Onboard button controls and optional sound.
+- Downloadable prebuilt bitstream for the Basys 3.
+
+Outcomes:
+The original implementation was demonstrated on a physical Basys 3 and VGA monitor. The supplied Vivado reports show 846 LUTs (4.07%), 250 flip-flops (0.60%) and setup slack of +0.546 ns at 100 MHz.
+
+Technologies:
+Verilog HDL, Digilent Basys 3, Artix-7, Vivado 2019.2, VGA Timing, RTL Design, Digital Logic
+
+Tags:
+Verilog, FPGA, VGA, Digital Design, Hardware Rendering
+
+GitHub URL: https://github.com/SSW6421/basys3-vga-arcade
+Project URL: https://github.com/SSW6421/basys3-vga-arcade/releases/tag/v1.0.0
+Demo URL:

@@ -1,0 +1,28 @@
+Title: Sobel Filter – Verilog-Based Image Edge Detection
+Category: Digital Systems & FPGA Design
+Project Type: Digital Hardware Design Project
+Featured: true
+GitHub URL: https://github.com/SSW6421/sobel-filter-verilog
+
+Summary:
+A Verilog-based implementation of the Sobel edge detection operator, progressing from automated Xilinx Vivado behavioural simulation to real-time split-screen VGA output on a Basys 3 FPGA.
+
+Overview:
+This project translates the Sobel edge detection operator into synthesizable Verilog HDL across two milestones: a **behavioural simulation pipeline** verified in Xilinx Vivado (`256 × 256` greyscale images via Python hex conversion) and a **real-time Basys 3 Artix-7 FPGA deployment** streaming a `640 × 480 @ 60 Hz` split-screen VGA display from Block RAM.
+
+Technical Approach:
+Both milestones implement the 3×3 horizontal (`Gx`) and vertical (`Gy`) Sobel convolution kernels using shift-left (`<< 1`) arithmetic instead of multipliers and approximate gradient magnitude via Manhattan distance (`|Gx| + |Gy|`, clamped to `255`). Milestone 2 adds an inferred Block RAM `image_rom`, a `320 × 480` `pixel_window` 3×3 sliding buffer, a pipelined 4-cycle `sobel_calc` core, an `output_row_buffer`, and a `25 MHz` `vga_controller`.
+
+Key Features:
+- Multiplier-free 3×3 Sobel convolution using bit-shift (`<< 1`) and signed arithmetic.
+- Hardware-efficient Manhattan magnitude approximation (`|Gx| + |Gy|`) clamped to 8-bit (`255`).
+- Automated Milestone 1 Vivado batch simulation pipeline (`Python` + `TCL` + `.bat`).
+- Pure Verilog `$readmemh` Block RAM (`153.6 KB`) fitting within Basys 3's `225 KB` BRAM limit.
+- Real-time `640 × 480 @ 60 Hz` VGA split-screen comparing original vs. hardware Sobel edges.
+- Dedicated `output_row_buffer` compensating for the 5-cycle sliding-window and Sobel pipeline delay.
+
+Technologies:
+Verilog HDL, Xilinx Vivado 2019.2, Basys 3 (Artix-7 FPGA), RTL Design, Digital Image Processing, Sobel Operator, VGA Timing (640×480 @ 60Hz), Python (OpenCV, NumPy, Matplotlib)
+
+Tags:
+Verilog, Digital Design, Image Processing, RTL Design

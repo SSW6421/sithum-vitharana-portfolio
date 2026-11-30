@@ -214,7 +214,7 @@ function parseTextFile(filePath) {
 function sync() {
   const entries = fs.readdirSync(projectsDir, { withFileTypes: true });
   const folders = entries.filter(
-    e => e.isDirectory() && !e.name.startsWith('_') && !e.name.toLowerCase().includes('template')
+    e => e.isDirectory() && !e.name.startsWith('_') && !e.name.toLowerCase().includes('template') && !e.name.toLowerCase().includes('package')
   );
 
   folders.sort((a, b) => {
@@ -289,7 +289,14 @@ function sync() {
             } : null,
             sections: Array.isArray(rawLayout.sections) ? rawLayout.sections.map(sec => ({
               ...sec,
-              images: Array.isArray(sec.images) ? sec.images.map(resolveImg) : []
+              images: Array.isArray(sec.images) ? sec.images.map(resolveImg) : [],
+              ...(sec.comparison ? {
+                comparison: {
+                  ...sec.comparison,
+                  before: resolveImg(sec.comparison.before),
+                  after: resolveImg(sec.comparison.after)
+                }
+              } : {})
             })) : [],
             captions: resolvedCaptions
           };

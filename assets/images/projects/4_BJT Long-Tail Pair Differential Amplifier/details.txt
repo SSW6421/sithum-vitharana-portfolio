@@ -1,0 +1,27 @@
+Title: BJT Long-Tail Pair – Differential Amplifier Design
+Category: Analogue Electronics & Circuit Design
+Project Type: Electronic Circuit Design Project
+Featured: true
+GitHub URL: https://github.com/SSW6421/bjt-long-tail-pair
+
+Summary:
+Design, QUCS simulation and KiCad PCB development of a BJT-based differential amplifier, exploring differential gain, common-mode rejection and frequency response.
+
+Overview:
+The BJT long-tail pair is a core analogue building block used in operational amplifiers and differential signal processing stages. This project designs a balanced differential amplifier using matched **SSM2212** dual NPN transistor pairs (`±5 V` rails), combining theoretical biasing calculations, **QUCS** DC/AC/transient simulations, and a **KiCad** two-layer PCB layout with an etched copper prototype.
+
+Technical Approach:
+A matched `SSM2212` current-mirror tail supplies `Itail = 1 mA` (`Ic = 0.5 mA` per branch, `Rref = 10 kΩ`) into matched `Rc = 500 Ω` collector loads for a target voltage gain of `10 V/V` (`20 dB`) and `1 V` maximum undistorted swing. Circuit behaviour was verified in QUCS across DC sweep, `200 Hz` transient waveforms, `1 Hz–100 MHz` differential/common-mode sweeps, and a `300 MHz` bandwidth sweep, then laid out in KiCad (`10.0.4`).
+
+Key Features:
+- Matched SSM2212 dual NPN differential pair and current-mirror tail source.
+- Theoretical DC biasing and gain derivation for Av = 10 (20 dB) and Vs = 1 V targets.
+- QUCS DC transfer, 200 Hz transient, and 1 Hz–300 MHz AC frequency simulations.
+- Point-by-point CMRR evaluation across 1 Hz–100 MHz (≈ 185 dB to ≈ 23 dB).
+- KiCad schematic capture, 2-layer PCB routing, 3D model, and etched copper board.
+
+Technologies:
+BJT, Analogue Electronics, Differential Amplifiers, Circuit Simulation, QUCS, KiCad, PCB Design, Frequency Response Analysis
+
+Tags:
+BJT, Analogue Electronics, Circuit Design, QUCS, PCB Design

@@ -1,0 +1,38 @@
+{
+  "view": "page",
+  "page": "projects/fpga-vga-arcade/index.html",
+  "hero": {
+    "src": "1.jpg",
+    "caption": "The Basys 3 arcade running on a physical VGA display"
+  },
+  "gallery": [
+    {
+      "src": "2.jpg",
+      "caption": "Gameplay demonstration \u2014 still from the supplied video"
+    },
+    {
+      "src": "3.jpg",
+      "caption": "Pause display \u2014 video still"
+    },
+    {
+      "src": "4.jpg",
+      "caption": "Playing the arcade using onboard FPGA controls"
+    }
+  ],
+  "video": {
+    "src": "demo.mp4",
+    "poster": "demo-poster.jpg",
+    "caption": "Real gameplay demonstration \u00b7 24 seconds"
+  },
+  "architecture": {
+    "src": "architecture.svg",
+    "caption": "Architecture diagram based on the supplied RTL"
+  },
+  "links": {
+    "github": "https://github.com/SSW6421/basys3-vga-arcade",
+    "release": "https://github.com/SSW6421/basys3-vga-arcade/releases/tag/v1.0.0",
+    "releaseDownload": "https://github.com/SSW6421/basys3-vga-arcade/releases/download/v1.0.0/basys3-vga-arcade-v1.0.0.zip",
+    "bitstream": "https://github.com/SSW6421/basys3-vga-arcade/releases/download/v1.0.0/pong.bit",
+    "quickStart": "https://github.com/SSW6421/basys3-vga-arcade/blob/main/docs/QUICK_START.md"
+  }
+}

@@ -90,38 +90,35 @@ const portfolioData = {
     departmentName: "Department of Electrical & Electronic Engineering",
     universityName: "University of Peradeniya",
     paragraphs: [
-      "I am a final-year Electrical and Electronic Engineering undergraduate at the University of Peradeniya with a strong passion for Electronics, Robotics, Embedded Systems, and Intelligent Product Development.",
-      "My practical and academic experience spans multidisciplinary engineering challenges—including biomedical signal processing, autonomous underwater robotics, IoT telemetry, and custom sensor instrumentation. I enjoy taking complex engineering systems from foundational circuit architecture and PCB design to real-time firmware execution and field testing.",
-      "As an active participant in national and international engineering competitions (such as SAUVC Singapore, UPAA USA, and SLIoT), I thrive in collaborative, high-stakes technical environments and aspire to gain international industrial research experience."
+      "I am a final-year Electrical and Electronic Engineering undergraduate at the University of Peradeniya, with a strong interest in electronics, robotics, embedded systems and intelligent product development.",
+      "My experience spans circuit and PCB design, firmware development, biomedical signal processing and autonomous robotics. Through national and international engineering competitions, I have developed a strong appreciation for practical innovation, collaborative engineering and research."
     ],
     education: [
       {
-        degree: "B.Sc. (Hons) in Electrical and Electronic Engineering",
-        institution: "University of Peradeniya, Sri Lanka",
+        degree: "B.Sc. Eng. (Hons.) in Electrical & Electronic Engineering",
+        institution: "University of Peradeniya",
         period: "June 2023 – August 2027 (Expected)",
         gpa: "Current GPA: 3.68 / 4.00",
         highlights: [
-          "Specialization in Embedded Systems, Control Systems, Signal Processing, Power Electronics, and Robotics.",
-          "Elected Secretary of the Electrical & Electronic Engineering Society (UoP) and 2nd Year Department Representative."
+          "Academic focus: Embedded Systems, Control Systems, Signal Processing, Power Electronics and Robotics."
         ]
       },
       {
-        degree: "G.C.E. Advanced Level (Physical Science Stream)",
-        institution: "Ananda College, Colombo 10",
+        degree: "G.C.E. Advanced Level — Physical Science",
+        institution: "Ananda College, Colombo",
         period: "2013 – 2022",
-        gpa: "3 As (Island z-score: 2.0306)",
+        gpa: "3 As | Z-score: 2.0306",
         highlights: [
-          "Distinctions in Combined Mathematics, Higher Physics, and Chemistry.",
-          "Vice President of the Ananda College Science Union and Physics Subject Coordinator."
+          "Combined Mathematics, Physics and Chemistry."
         ]
       }
     ],
     researchInterests: [
-      "Biomedical Signal Processing & Neural Interfaces (sEMG)",
-      "Autonomous Robotics & Computer Vision (AUV / ROV)",
-      "Embedded Systems & Real-Time Firmware (C/C++, Verilog)",
-      "IoT Telemetry, Smart Grid & Renewable Energy Management",
-      "Precision Non-Contact Electromagnetic Sensors & PCB EDA"
+      "Biomedical Signal Processing & Neural Interfaces",
+      "Autonomous Robotics & Computer Vision",
+      "Embedded Systems & Real-Time Firmware",
+      "IoT, Smart Grids & Renewable Energy",
+      "Electromagnetic Sensors & PCB Design"
     ]
   },
 
@@ -201,8 +198,8 @@ const portfolioData = {
         "status": "",
         "duration": "",
         "featured": true,
-        "customPageUrl": "",
-        "summary": "A smart, connected power socket that brings remote control, intelligent automation, and power management to everyday electrical appliances.",
+        "customPageUrl": "projects/node-1/index.html",
+        "summary": "An intelligent IoT-enabled power socket combining remote appliance control, smart scheduling, power interruption detection and weather-based alerts.",
         "image": "assets/images/projects/2_NODE 1 – Smart & Intelligent Power Socket/1.jpeg",
         "images": [
             "assets/images/projects/2_NODE 1 – Smart & Intelligent Power Socket/1.jpeg",
@@ -220,36 +217,37 @@ const portfolioData = {
             "Automation"
         ],
         "technologies": [
-            "ESP32",
-            "Embedded Systems",
-            "IoT Connectivity",
-            "PCB Design",
-            "Web Application Integration",
-            "Hardware Prototyping",
-            "Smart Energy Management"
+            "ESP32-C3",
+            "Embedded C++ (PlatformIO)",
+            "Custom PCB Design (EasyEDA)",
+            "React & Vite",
+            "MQTT (TLS / HiveMQ)",
+            "Firebase RTDB & Auth",
+            "WeatherAPI",
+            "Mechanical CAD"
         ],
         "team": [
             "Nodamic Engineering Team"
         ],
-        "projectUrl": "",
-        "githubUrl": "",
+        "projectUrl": "https://www.nodamic.com/nodamic",
+        "githubUrl": "https://github.com/its-thakshila/nodamic-smart-power-socket",
         "demoUrl": "",
         "documentationUrl": "",
         "linkedinUrl": "",
         "fullDetails": {
-            "overview": "NODE 1 is designed to make ordinary electrical appliances smarter, safer, and more accessible. It allows users to remotely control their devices, automate daily routines, and stay informed about power interruptions and changing weather conditions.\n\nWith its compact, plug-and-play design, NODE 1 brings smart home functionality to everyday appliances without requiring complex installation.",
-            "technicalApproach": "Built around an ESP32-based embedded system, NODE 1 integrates wireless connectivity, intelligent power management, and a web-based control interface within a compact device.\n\nThe development process combines custom PCB design, embedded firmware development, web application integration, enclosure design, and hardware prototyping.",
+            "overview": "NODE 1 is designed to make ordinary electrical appliances smarter and more controllable. Combining custom embedded hardware built around an ESP32-C3 SuperMini, wireless MQTT and Firebase integration, and a responsive web dashboard, it enables remote switching, automated schedules, power-cut logging, and weather-based alerts.\n\nInitially showcased as a V1 prototype at EngEx 2025 (University of Peradeniya), NODE 1 progressed into a custom V2 hardware revision featuring a two-layer PCB with an integrated central socket cutout, glossy laser-etched acrylic faceplate, and compact enclosure.",
+            "technicalApproach": "Built around an ESP32-C3 embedded controller with isolated 5 V AC-DC conversion, relay switching, mains-sense monitoring, and battery-backed continuity support, NODE 1 communicates over TLS-secured MQTT and Firebase Realtime Database with a React and Vite web application.",
             "keyFocusAreas": [],
             "keyFeatures": [
-                "Remote appliance control from anywhere.",
-                "Smart scheduling for automated power management.",
-                "Power cut detection and notifications.",
-                "Weather-based alerts for environmental awareness.",
-                "Web-based control and monitoring interface.",
-                "Compact, plug-and-play product design."
+                "Remote appliance switching via the Nodamic web dashboard.",
+                "Automated daily and one-shot schedules stored locally in NVS.",
+                "Power interruption detection and durable offline/online outage logging.",
+                "Local weather hazard alerts powered by WeatherAPI.",
+                "Compact custom PCB with central cutout around the socket housing.",
+                "Plug-and-play Wi-Fi provisioning via captive portal."
             ],
             "myContributions": "",
-            "designAndDevelopment": "NODE 1 was developed from an initial concept into a physical smart socket prototype, combining custom-designed electronics, PCB fabrication, hardware assembly, and enclosure development. The design focuses on integrating functionality and usability into a compact, modern consumer product.",
+            "designAndDevelopment": "",
             "designAndManufacturing": "",
             "challengesAndSolutions": "",
             "resultsAndOutcomes": "",
@@ -306,6 +304,297 @@ const portfolioData = {
         }
     },
     {
+        "id": "project-bjt-long-tail-pair-differential-amplifier",
+        "title": "BJT Long-Tail Pair – Differential Amplifier Design",
+        "category": "Analogue Electronics & Circuit Design",
+        "badge": "",
+        "projectType": "Electronic Circuit Design Project",
+        "status": "",
+        "duration": "",
+        "featured": true,
+        "customPageUrl": "",
+        "summary": "Design, QUCS simulation and KiCad PCB development of a BJT-based differential amplifier, exploring differential gain, common-mode rejection and frequency response.",
+        "image": "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/1.jpg",
+        "images": [
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/1.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/2.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/3.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/4.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/5.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/6.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/7.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/8.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/9.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/10.jpg",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/11.jpg"
+        ],
+        "tags": [
+            "BJT",
+            "Analogue Electronics",
+            "Circuit Design",
+            "QUCS",
+            "PCB Design"
+        ],
+        "technologies": [
+            "BJT",
+            "Analogue Electronics",
+            "Differential Amplifiers",
+            "Circuit Simulation",
+            "QUCS",
+            "KiCad",
+            "PCB Design",
+            "Frequency Response Analysis"
+        ],
+        "imageCaptions": {
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/1.jpg": "KiCad schematic and 2-layer 3D PCB visualisation for the BJT Long-Tail Pair",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/2.jpg": "Complete KiCad circuit schematic using dual SSM2212 matched NPN pairs",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/3.jpg": "Simulated DC transfer characteristic (Vod vs Vin, −0.2 V to +0.2 V, ±10 mV markers)",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/4.jpg": "Time-domain 200 Hz 10 mV differential input (top) and amplified output waveform (bottom)",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/5.jpg": "Differential gain frequency response (1 Hz – 100 MHz, 18.71 dB midband)",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/6.jpg": "Common-mode output voltage (linear, left) and common-mode gain in dB (log, right)",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/7.jpg": "Simulated CMRR vs frequency across 1 Hz – 100 MHz (184.95 dB to 22.87 dB)",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/8.jpg": "Extended 1 Hz – 300 MHz frequency sweep showing −3 dB bandwidth at 102 MHz",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/9.jpg": "KiCad 2-layer PCB layout showing symmetric differential routing and power rails",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/10.jpg": "KiCad 3D PCB render with SOIC-8 footprints (Q1, Q2) and Rc1, Rc2, Rref1",
+            "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/11.jpg": "Etched single-sided copper PCB fabricated to solder-ready state"
+        },
+        "popupLayout": {
+            "variant": "expanded",
+            "hero": {
+                "image": "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/1.jpg",
+                "caption": "KiCad circuit schematic (SSM2212) and 2-layer PCB 3D visualisation of the BJT Long-Tail Pair",
+                "tagline": "From transistor theory to circuit design.",
+                "badges": [
+                    "BJT Differential Pair",
+                    "QUCS Simulation",
+                    "CMRR Analysis",
+                    "KiCad PCB Design"
+                ],
+                "showLinksInHeader": true,
+                "highlights": [
+                    {
+                        "value": "8.56 V/V",
+                        "label": "Simulated DC gain (18.7 dB vs 20 dB target)"
+                    },
+                    {
+                        "value": "102 MHz",
+                        "label": "Simulated -3 dB bandwidth (300 MHz sweep)"
+                    },
+                    {
+                        "value": "185 → 23 dB",
+                        "label": "Simulated CMRR across 1 Hz – 100 MHz"
+                    }
+                ]
+            },
+            "sections": [
+                {
+                    "id": "overview",
+                    "eyebrow": "01 / Overview",
+                    "title": "Designing for Differential Amplification",
+                    "layout": "split",
+                    "fit": "contain",
+                    "paragraphs": [
+                        "The **BJT long-tail pair** is a foundational analogue building block used in operational amplifiers and differential signal conditioning. This project investigates the design of a balanced differential amplifier meeting defined voltage gain and output swing targets under `±5 V` dual rails.",
+                        "Combining **analytical transistor biasing**, **QUCS** time- and frequency-domain simulations, and **KiCad** schematic and PCB layout, the work evaluates DC transfer linearity, `200 Hz` transient amplification, differential/common-mode gain, **CMRR**, and `-3 dB` bandwidth."
+                    ],
+                    "images": [
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/2.jpg"
+                    ]
+                },
+                {
+                    "id": "specs",
+                    "eyebrow": "02 / Design Targets",
+                    "title": "Design Targets & Biasing",
+                    "layout": "specs",
+                    "paragraphs": [
+                        "Using `Vdc1 = Vdc2 = ±5 V`, thermal voltage `VT = 25 mV`, and target specifications **Av = 10 V/V** (`20 dB`) and **Vs = 1 V**, analytical calculations yield **Itail = 1 mA** (`Ic = 0.5 mA` per transistor, `gm = 0.02 S`), **Rc1 = Rc2 = 500 Ω**, and **Rref = 10 kΩ**."
+                    ],
+                    "metrics": [
+                        {
+                            "value": "10 V/V",
+                            "label": "Target Voltage Gain (Av)"
+                        },
+                        {
+                            "value": "20 dB",
+                            "label": "Target Gain in Decibels"
+                        },
+                        {
+                            "value": "1 V",
+                            "label": "Target Undistorted Output Swing"
+                        },
+                        {
+                            "value": "200 Hz",
+                            "label": "Transient Test Frequency (10 mV)"
+                        }
+                    ],
+                    "images": []
+                },
+                {
+                    "id": "math",
+                    "eyebrow": "03 / Mathematical Foundation",
+                    "title": "Understanding the Transfer Characteristic",
+                    "layout": "math",
+                    "fit": "contain",
+                    "paragraphs": [
+                        "For an ideal matched BJT differential pair biased by a constant tail current `Itail`, the differential collector current follows the classic **S-shaped hyperbolic tangent** transfer characteristic:",
+                        "Here **Vid** is the differential input voltage, **VT** is thermal voltage (`≈ 25 mV`), and **Itail** is tail current (`1 mA`). Small differential inputs around zero produce a nearly linear response (`Vod` markers at `±10 mV` yield `∓0.0856 V`), whereas larger inputs steer nearly all tail current into one transistor (`±0.45 V` saturation)."
+                    ],
+                    "formula": "Ic1 − Ic2 = Itail × tanh( Vid / (2 · VT) )",
+                    "images": [
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/3.jpg"
+                    ]
+                },
+                {
+                    "id": "simulation",
+                    "eyebrow": "04 / Simulation & Performance Analysis",
+                    "title": "Evaluating the Circuit Behaviour",
+                    "layout": "gallery",
+                    "fit": "contain",
+                    "paragraphs": [
+                        "All circuit simulations were executed in **QUCS** across DC sweep (`-0.2 V` to `+0.2 V`), transient (`200 Hz`, `10 mV` sinusoidal differential input), AC differential & common-mode sweeps (`1 Hz` to `100 MHz`), and an extended `300 MHz` bandwidth sweep. **CMRR(dB) = Ad(dB) − Acm(dB)** falls smoothly from `184.95 dB` at `1 Hz` to `22.87 dB` at `100 MHz` as tail parasitic capacitance reduces tail impedance at high frequencies."
+                    ],
+                    "images": [
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/4.jpg",
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/5.jpg",
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/6.jpg",
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/7.jpg",
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/8.jpg"
+                    ]
+                },
+                {
+                    "id": "results",
+                    "eyebrow": "05 / Design Results",
+                    "title": "Performance at a Glance",
+                    "layout": "specs",
+                    "paragraphs": [
+                        "Comparison between analytical design targets and **QUCS** simulation results. Note that an etched single-sided PCB was fabricated, but physical bench measurements could not be completed due to unavailability of the **SSM2212** IC in the laboratory."
+                    ],
+                    "table": {
+                        "columns": [
+                            "Parameter",
+                            "Design Target",
+                            "QUCS Simulated Result"
+                        ],
+                        "rows": [
+                            [
+                                "DC Voltage Gain (Av)",
+                                "10 V/V (20 dB)",
+                                "8.56 V/V (≈ 18.7 dB)"
+                            ],
+                            [
+                                "Max Undistorted Output Swing",
+                                "1.0 V",
+                                "0.9 V (+0.45 V to −0.45 V)"
+                            ],
+                            [
+                                "Differential Gain (1 Hz – 1 MHz)",
+                                "20 dB",
+                                "18.71 dB (15.61 dB @ 100 MHz)"
+                            ],
+                            [
+                                "Common-Mode Gain (1 Hz → 100 MHz)",
+                                "Low",
+                                "−166.24 dB → −7.26 dB"
+                            ],
+                            [
+                                "CMRR (1 Hz → 100 MHz)",
+                                "High",
+                                "184.95 dB → 22.87 dB"
+                            ],
+                            [
+                                "−3 dB Bandwidth (300 MHz sweep)",
+                                "Wideband",
+                                "102 MHz"
+                            ]
+                        ]
+                    },
+                    "images": []
+                },
+                {
+                    "id": "pcb",
+                    "eyebrow": "06 / PCB Design & Fabrication",
+                    "title": "From Schematic to PCB",
+                    "layout": "gallery",
+                    "fit": "contain",
+                    "paragraphs": [
+                        "The differential pair (`Q1`), current-mirror tail (`Q2`, **SSM2212** SOIC-8), and `Rc1`, `Rc2`, `Rref1` load/reference resistors were captured and routed symmetrically in **KiCad (10.0.4)**. A single-sided copper-clad PCB was etched to solder-ready state, awaiting **SSM2212** IC availability for final population and hardware testing."
+                    ],
+                    "images": [
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/9.jpg",
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/10.jpg",
+                        "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/11.jpg"
+                    ]
+                },
+                {
+                    "id": "highlights",
+                    "eyebrow": "07 / Key Highlights",
+                    "title": "Summary of Engineering Work",
+                    "layout": "highlights",
+                    "items": [
+                        "Matched **SSM2212** BJT differential pair and current-mirror tail design (`±5 V` supply).",
+                        "Analytical DC biasing and gain/swing derivations (`Itail = 1 mA`, `Rc = 500 Ω`, `Rref = 10 kΩ`).",
+                        "QUCS **DC transfer** (`8.56 V/V`, `0.9 V` swing) and **200 Hz transient** verification.",
+                        "Wideband **1 Hz–100 MHz** differential and common-mode AC analysis.",
+                        "Point-by-point **CMRR** (`184.95 dB → 22.87 dB`) and `102 MHz` **−3 dB bandwidth** extraction.",
+                        "**KiCad 10** schematic, 2-layer PCB layout, 3D model, and etched solder-ready board."
+                    ],
+                    "images": []
+                }
+            ],
+            "captions": {
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/1.jpg": "KiCad schematic and 2-layer 3D PCB visualisation for the BJT Long-Tail Pair",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/2.jpg": "Complete KiCad circuit schematic using dual SSM2212 matched NPN pairs",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/3.jpg": "Simulated DC transfer characteristic (Vod vs Vin, −0.2 V to +0.2 V, ±10 mV markers)",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/4.jpg": "Time-domain 200 Hz 10 mV differential input (top) and amplified output waveform (bottom)",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/5.jpg": "Differential gain frequency response (1 Hz – 100 MHz, 18.71 dB midband)",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/6.jpg": "Common-mode output voltage (linear, left) and common-mode gain in dB (log, right)",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/7.jpg": "Simulated CMRR vs frequency across 1 Hz – 100 MHz (184.95 dB to 22.87 dB)",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/8.jpg": "Extended 1 Hz – 300 MHz frequency sweep showing −3 dB bandwidth at 102 MHz",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/9.jpg": "KiCad 2-layer PCB layout showing symmetric differential routing and power rails",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/10.jpg": "KiCad 3D PCB render with SOIC-8 footprints (Q1, Q2) and Rc1, Rc2, Rref1",
+                "assets/images/projects/4_BJT Long-Tail Pair Differential Amplifier/11.jpg": "Etched single-sided copper PCB fabricated to solder-ready state"
+            },
+            "footer": {
+                "showTechnologies": true,
+                "showTeam": false,
+                "showProjectLinksWhenProvided": true,
+                "ctaTitle": "Explore the Complete Project",
+                "ctaText": "Explore the complete circuit design, theoretical derivations, QUCS simulation files, KiCad project files and full EE403 report on GitHub."
+            },
+            "presentation": {
+                "maxWidth": 1100,
+                "maxViewportHeight": "90vh"
+            }
+        },
+        "projectUrl": "",
+        "githubUrl": "https://github.com/SSW6421/bjt-long-tail-pair",
+        "demoUrl": "",
+        "documentationUrl": "",
+        "linkedinUrl": "",
+        "fullDetails": {
+            "overview": "The BJT long-tail pair is a core analogue building block used in operational amplifiers and differential signal processing stages. This project designs a balanced differential amplifier using matched **SSM2212** dual NPN transistor pairs (`±5 V` rails), combining theoretical biasing calculations, **QUCS** DC/AC/transient simulations, and a **KiCad** two-layer PCB layout with an etched copper prototype.",
+            "technicalApproach": "A matched `SSM2212` current-mirror tail supplies `Itail = 1 mA` (`Ic = 0.5 mA` per branch, `Rref = 10 kΩ`) into matched `Rc = 500 Ω` collector loads for a target voltage gain of `10 V/V` (`20 dB`) and `1 V` maximum undistorted swing. Circuit behaviour was verified in QUCS across DC sweep, `200 Hz` transient waveforms, `1 Hz–100 MHz` differential/common-mode sweeps, and a `300 MHz` bandwidth sweep, then laid out in KiCad (`10.0.4`).",
+            "keyFocusAreas": [],
+            "keyFeatures": [
+                "Matched SSM2212 dual NPN differential pair and current-mirror tail source.",
+                "Theoretical DC biasing and gain derivation for Av = 10 (20 dB) and Vs = 1 V targets.",
+                "QUCS DC transfer, 200 Hz transient, and 1 Hz–300 MHz AC frequency simulations.",
+                "Point-by-point CMRR evaluation across 1 Hz–100 MHz (≈ 185 dB to ≈ 23 dB).",
+                "KiCad schematic capture, 2-layer PCB routing, 3D model, and etched copper board."
+            ],
+            "myContributions": "",
+            "designAndDevelopment": "",
+            "designAndManufacturing": "",
+            "challengesAndSolutions": "",
+            "resultsAndOutcomes": "",
+            "achievements": "",
+            "currentProgress": "",
+            "futureDevelopment": "",
+            "problemStatement": "",
+            "architecture": ""
+        }
+    },
+    {
         "id": "project-autonomous-underwater-vehicle-auv-team-yathra",
         "title": "Autonomous Underwater Vehicle (AUV) – Team Yathra",
         "category": "Autonomous Robotics & Marine Systems",
@@ -316,11 +605,11 @@ const portfolioData = {
         "featured": true,
         "customPageUrl": "",
         "summary": "An autonomous underwater robotic vehicle developed for intelligent navigation and mission-based operations in underwater environments.",
-        "image": "assets/images/projects/4_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
+        "image": "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
         "images": [
-            "assets/images/projects/4_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
-            "assets/images/projects/4_Autonomous Underwater Vehicle (AUV) – Team Yathra/2.jpg",
-            "assets/images/projects/4_Autonomous Underwater Vehicle (AUV) – Team Yathra/3.jpg"
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/2.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/3.jpg"
         ],
         "tags": [
             "Robotics",
@@ -371,6 +660,300 @@ const portfolioData = {
         }
     },
     {
+        "id": "project-sobel-filter-verilog-edge-detection",
+        "title": "Sobel Filter – Verilog-Based Image Edge Detection",
+        "category": "Digital Systems & FPGA Design",
+        "badge": "",
+        "projectType": "Digital Hardware Design Project",
+        "status": "",
+        "duration": "",
+        "featured": true,
+        "customPageUrl": "",
+        "summary": "A Verilog-based implementation of the Sobel edge detection operator, progressing from automated Xilinx Vivado behavioural simulation to real-time split-screen VGA output on a Basys 3 FPGA.",
+        "image": "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/1.jpg",
+        "images": [
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/1.jpg",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/2_input_256.jpg",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/2.jpg",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/3.jpg",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/4.jpg",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/5.jpg"
+        ],
+        "tags": [
+            "Verilog",
+            "Digital Design",
+            "Image Processing",
+            "RTL Design"
+        ],
+        "technologies": [
+            "Verilog HDL",
+            "Xilinx Vivado 2019.2",
+            "Basys 3 (Artix-7 FPGA)",
+            "RTL Design",
+            "Digital Image Processing",
+            "Sobel Operator",
+            "VGA Timing (640×480 @ 60Hz)",
+            "Python (OpenCV",
+            "NumPy",
+            "Matplotlib)"
+        ],
+        "imageCaptions": {
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/1.jpg": "Side-by-side comparison: Original 256×256 input vs. Verilog Sobel simulation output",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/2.jpg": "Milestone 1 original test image (test_image.jpg, 736×1308 before 256×256 rescaling)",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/3.jpg": "Milestone 1 Verilog behavioural simulation output (output_image.jpg, 256×256)",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/4.jpg": "Milestone 2 source image (input_image.png, 240×320 / 320×480 BRAM target)",
+            "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/5.jpg": "Physical Basys 3 FPGA VGA split-screen output: live original (left) vs. Sobel edges (right)"
+        },
+        "popupLayout": {
+            "variant": "expanded",
+            "hero": {
+                "image": "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/1.jpg",
+                "caption": "Milestone 1 Vivado simulation: Original 256×256 input (left) vs. Verilog Sobel output (right)",
+                "tagline": "From pixels to hardware.",
+                "badges": [
+                    "Verilog HDL",
+                    "Xilinx Vivado 2019.2",
+                    "Basys 3 Artix-7 FPGA",
+                    "VGA 640×480 @ 60Hz"
+                ],
+                "showLinksInHeader": true,
+                "highlights": [
+                    {
+                        "value": "3 × 3",
+                        "label": "Multiplier-free Sobel kernels (<< 1)"
+                    },
+                    {
+                        "value": "256² & 320×480",
+                        "label": "M1 simulation & M2 FPGA BRAM resolution"
+                    },
+                    {
+                        "value": "25 MHz",
+                        "label": "Live split-screen VGA pixel clock"
+                    }
+                ]
+            },
+            "sections": [
+                {
+                    "id": "overview",
+                    "eyebrow": "01 / Overview",
+                    "title": "From Image Processing to Digital Hardware",
+                    "layout": "split",
+                    "paragraphs": [
+                        "This project explores **digital image edge detection** in **Verilog HDL**, translating the mathematical **Sobel convolution operator** into synthesizable RTL logic and validating it across both **behavioural simulation** and **physical FPGA hardware**.",
+                        "Developed in two milestones, **Milestone 1** automates image-to-hex conversion, headless **Xilinx Vivado** simulation, and output reconstruction on `256 × 256` images, while **Milestone 2** deploys a pipelined streaming architecture on a **Digilent Basys 3 (Artix-7)** board driving a live `640 × 480` split-screen **VGA** monitor."
+                    ],
+                    "images": [
+                        "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/5.jpg"
+                    ]
+                },
+                {
+                    "id": "results",
+                    "eyebrow": "02 / Visual Results",
+                    "title": "See the Difference",
+                    "layout": "comparison",
+                    "paragraphs": [
+                        "Both **behavioural simulation** (Milestone 1) and **on-board FPGA execution** (Milestone 2) produce sharp structural edges while preserving clean boundaries without ghosting. Drag the interactive slider below to compare the `256 × 256` input against the **Verilog Sobel output**, or inspect the full Milestone 1 & Milestone 2 results."
+                    ],
+                    "comparison": {
+                        "before": "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/2_input_256.jpg",
+                        "after": "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/3.jpg",
+                        "beforeLabel": "Original Input (256 × 256)",
+                        "afterLabel": "Verilog Sobel Output (|Gx| + |Gy|)",
+                        "meta": "Milestone 1 • Vivado Behavioural Simulation • 8-bit Grayscale (0–255)"
+                    },
+                    "images": [
+                        "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/2.jpg",
+                        "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/3.jpg",
+                        "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/4.jpg",
+                        "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/5.jpg"
+                    ]
+                },
+                {
+                    "id": "sobel-math",
+                    "eyebrow": "03 / The Sobel Operator",
+                    "title": "The Mathematics Behind Edge Detection",
+                    "layout": "matrices",
+                    "paragraphs": [
+                        "The **Sobel operator** estimates horizontal (**Gx**) and vertical (**Gy**) intensity gradients across a `3 × 3` pixel neighbourhood. Both `sobel_calc.v` modules use the exact standard signed kernels shown below, replacing multiplication by `2` with a hardware bit-shift (`<< 1`).",
+                        "Instead of computing the costly Euclidean square root **G = √(Gx² + Gy²)**, the Verilog core implements the hardware-friendly **Manhattan magnitude approximation** **G ≈ |Gx| + |Gy|** clamped to **8'd255** (`8'hFF`), preserving sharp edges with minimal LUT overhead."
+                    ],
+                    "kernels": [
+                        {
+                            "name": "Horizontal Kernel (Gx)",
+                            "rows": [
+                                [
+                                    -1,
+                                    0,
+                                    1
+                                ],
+                                [
+                                    -2,
+                                    0,
+                                    2
+                                ],
+                                [
+                                    -1,
+                                    0,
+                                    1
+                                ]
+                            ],
+                            "equation": "Gx = (p13 + 2·p23 + p33) − (p11 + 2·p21 + p31)"
+                        },
+                        {
+                            "name": "Vertical Kernel (Gy)",
+                            "rows": [
+                                [
+                                    -1,
+                                    -2,
+                                    -1
+                                ],
+                                [
+                                    0,
+                                    0,
+                                    0
+                                ],
+                                [
+                                    1,
+                                    2,
+                                    1
+                                ]
+                            ],
+                            "equation": "Gy = (p31 + 2·p32 + p33) − (p11 + 2·p12 + p13)"
+                        }
+                    ],
+                    "magnitudeFormula": {
+                        "theory": "G = √(Gx² + Gy²)",
+                        "hardware": "G ≈ |Gx| + |Gy|  (clamped to 255)"
+                    },
+                    "images": []
+                },
+                {
+                    "id": "architecture",
+                    "eyebrow": "04 / Hardware Architecture",
+                    "title": "Inside the Digital Design",
+                    "layout": "architecture",
+                    "paragraphs": [
+                        "In **Milestone 2** (`top_sobel_display.v`), a `100 MHz` board clock is divided to a `25 MHz` **VGA pixel clock**. Because the Basys 3 provides `225 KB` of Block RAM (less than the `307.2 KB` required for a full `640 × 480` 8-bit frame), the input image is stored at `320 × 480` (`153.6 KB`) in `image_rom.v` using `(* rom_style = \"block\" *)` and `$readmemh`.",
+                        "Streaming pixels enter `pixel_window.v` (two `320`-pixel shift rows forming the `3 × 3` window) and pass through the 4-stage pipelined `sobel_calc.v`. An `output_row_buffer.v` (`(* ram_style = \"distributed\" *)`) absorbs the **5-cycle pipeline delay** (`pixel_x >= 5`) so the left `320 px` displays the live original image and the right `320 px` displays the Sobel edge map."
+                    ],
+                    "flow": [
+                        {
+                            "title": "Image ROM",
+                            "detail": "320×480 8-bit BRAM via $readmemh",
+                            "module": "image_rom.v"
+                        },
+                        {
+                            "title": "3×3 Sliding Window",
+                            "detail": "2-row shift buffer (p11–p33)",
+                            "module": "pixel_window.v"
+                        },
+                        {
+                            "title": "Pipelined Sobel Core",
+                            "detail": "4-cycle Gx/Gy & |Gx|+|Gy|",
+                            "module": "sobel_calc.v"
+                        },
+                        {
+                            "title": "Split-Screen VGA",
+                            "detail": "Row buffer sync @ 640×480 60Hz",
+                            "module": "vga_controller.v"
+                        }
+                    ],
+                    "images": []
+                },
+                {
+                    "id": "verification",
+                    "eyebrow": "05 / Simulation & FPGA Deployment",
+                    "title": "Validating the Implementation",
+                    "layout": "steps",
+                    "paragraphs": [
+                        "**Milestone 1** validates the combinational Sobel core (`milestone-1/src/sobel_calc.v`) through `tb_sobel.v` in **Xilinx Vivado 2019.2** (`-mode batch` via `run_sim.tcl` and `FULL_AUTO.bat`). Border pixels (`r == 0 || r == 255 || c == 0 || c == 255`) are zero-padded (`00`) while interior `3 × 3` windows write `output_image.hex`, reconstructed to `output_image.jpg` via Python OpenCV.",
+                        "**Milestone 2** synthesizes and programs the complete streaming pipeline onto a **Basys 3 Artix-7 FPGA** (`Basys3_Master.xdc`: `clk_100MHz` on `W5`, `btnC` reset on `U18`, 12-bit VGA RGB + `h_sync`/`v_sync`), producing a distortion-free `640 × 480 @ 60 Hz` live split-screen display."
+                    ],
+                    "steps": [
+                        {
+                            "title": "Image → HEX",
+                            "detail": "Python OpenCV resizes to 256² (M1) or center-crops 320×480 (M2) into 8-bit hex."
+                        },
+                        {
+                            "title": "Vivado Simulation",
+                            "detail": "tb_sobel.v streams 65,536 windows in batch TCL mode and writes output_image.hex."
+                        },
+                        {
+                            "title": "HEX → Image",
+                            "detail": "generate_image.py & show_results.py reconstruct output_image.jpg for inspection."
+                        },
+                        {
+                            "title": "Basys 3 VGA",
+                            "detail": "Synthesised bitstream drives live 640×480 @ 60Hz split-screen on a physical monitor."
+                        }
+                    ],
+                    "images": []
+                },
+                {
+                    "id": "highlights",
+                    "eyebrow": "06 / Key Highlights",
+                    "title": "What This Project Demonstrates",
+                    "layout": "highlights",
+                    "items": [
+                        "Translating 2D **Sobel convolution** into multiplier-free **Verilog RTL** using bit-shifts.",
+                        "Implementing **Manhattan magnitude approximation** (`|Gx| + |Gy|`) with 8-bit saturation.",
+                        "Automated **Xilinx Vivado** headless batch simulation (`TCL` + `Python` OpenCV pipeline).",
+                        "Pure Verilog `$readmemh` **Block RAM** inference (`153.6 KB`) within Basys 3 `225 KB` limits.",
+                        "Synchronous **3 × 3 sliding window** and **distributed RAM row buffer** for 5-cycle alignment.",
+                        "Physical **Basys 3 Artix-7 FPGA** deployment driving real-time **640 × 480 @ 60 Hz VGA**."
+                    ],
+                    "images": []
+                }
+            ],
+            "captions": {
+                "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/1.jpg": "Side-by-side comparison: Original 256×256 input vs. Verilog Sobel simulation output",
+                "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/2.jpg": "Milestone 1 original test image (test_image.jpg, 736×1308 before 256×256 rescaling)",
+                "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/3.jpg": "Milestone 1 Verilog behavioural simulation output (output_image.jpg, 256×256)",
+                "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/4.jpg": "Milestone 2 source image (input_image.png, 240×320 / 320×480 BRAM target)",
+                "assets/images/projects/6_Sobel Filter – Verilog Edge Detection/5.jpg": "Physical Basys 3 FPGA VGA split-screen output: live original (left) vs. Sobel edges (right)"
+            },
+            "footer": {
+                "showTechnologies": true,
+                "showTeam": false,
+                "showProjectLinksWhenProvided": true,
+                "ctaTitle": "Explore the Complete Project",
+                "ctaText": "Explore the complete implementation, Verilog source code, Python scripts, Vivado batch pipeline and Milestone 2 report on GitHub."
+            },
+            "presentation": {
+                "maxWidth": 1100,
+                "maxViewportHeight": "90vh"
+            }
+        },
+        "projectUrl": "",
+        "githubUrl": "https://github.com/SSW6421/sobel-filter-verilog",
+        "demoUrl": "",
+        "documentationUrl": "",
+        "linkedinUrl": "",
+        "fullDetails": {
+            "overview": "This project translates the Sobel edge detection operator into synthesizable Verilog HDL across two milestones: a **behavioural simulation pipeline** verified in Xilinx Vivado (`256 × 256` greyscale images via Python hex conversion) and a **real-time Basys 3 Artix-7 FPGA deployment** streaming a `640 × 480 @ 60 Hz` split-screen VGA display from Block RAM.",
+            "technicalApproach": "Both milestones implement the 3×3 horizontal (`Gx`) and vertical (`Gy`) Sobel convolution kernels using shift-left (`<< 1`) arithmetic instead of multipliers and approximate gradient magnitude via Manhattan distance (`|Gx| + |Gy|`, clamped to `255`). Milestone 2 adds an inferred Block RAM `image_rom`, a `320 × 480` `pixel_window` 3×3 sliding buffer, a pipelined 4-cycle `sobel_calc` core, an `output_row_buffer`, and a `25 MHz` `vga_controller`.",
+            "keyFocusAreas": [],
+            "keyFeatures": [
+                "Multiplier-free 3×3 Sobel convolution using bit-shift (`<< 1`) and signed arithmetic.",
+                "Hardware-efficient Manhattan magnitude approximation (`|Gx| + |Gy|`) clamped to 8-bit (`255`).",
+                "Automated Milestone 1 Vivado batch simulation pipeline (`Python` + `TCL` + `.bat`).",
+                "Pure Verilog `$readmemh` Block RAM (`153.6 KB`) fitting within Basys 3's `225 KB` BRAM limit.",
+                "Real-time `640 × 480 @ 60 Hz` VGA split-screen comparing original vs. hardware Sobel edges.",
+                "Dedicated `output_row_buffer` compensating for the 5-cycle sliding-window and Sobel pipeline delay."
+            ],
+            "myContributions": "",
+            "designAndDevelopment": "",
+            "designAndManufacturing": "",
+            "challengesAndSolutions": "",
+            "resultsAndOutcomes": "",
+            "achievements": "",
+            "currentProgress": "",
+            "futureDevelopment": "",
+            "problemStatement": "",
+            "architecture": ""
+        }
+    },
+    {
         "id": "project-floodlink-real-time-flood-monitoring-prediction-system",
         "title": "FloodLink – Real-Time Flood Monitoring & Prediction System",
         "category": "IoT & Environmental Monitoring",
@@ -381,16 +964,16 @@ const portfolioData = {
         "featured": true,
         "customPageUrl": "",
         "summary": "A low-cost, IoT-based flood early warning system combining long-range wireless communication and machine learning to monitor river water levels and predict flood risks.",
-        "image": "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/1.jpg",
+        "image": "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/1.jpg",
         "images": [
-            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/1.jpg",
-            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/2.jpg",
-            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/3.jpg",
-            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/4.jpg",
-            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/5.jpg",
-            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/6.jpg",
-            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/7.jpg",
-            "assets/images/projects/5_FloodLink – Real-Time Flood Monitoring & Prediction System/8.jpg"
+            "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/1.jpg",
+            "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/2.jpg",
+            "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/3.jpg",
+            "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/4.jpg",
+            "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/5.jpg",
+            "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/6.jpg",
+            "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/7.jpg",
+            "assets/images/projects/7_FloodLink – Real-Time Flood Monitoring & Prediction System/8.jpg"
         ],
         "tags": [
             "IoT",
@@ -439,150 +1022,6 @@ const portfolioData = {
             "challengesAndSolutions": "",
             "resultsAndOutcomes": "",
             "achievements": "2nd Place at the inaugural Idea to Invention (I-to-I) 2025 competition for the UPAA-USA Innovation Award.",
-            "currentProgress": "",
-            "futureDevelopment": "",
-            "problemStatement": "",
-            "architecture": ""
-        }
-    },
-    {
-        "id": "project-smart-voice-based-attendance-system",
-        "title": "Smart Voice-Based Attendance System",
-        "category": "Digital Signal Processing & Machine Learning",
-        "badge": "",
-        "projectType": "Academic Team Project",
-        "status": "",
-        "duration": "Aug 2025 – Oct 2025",
-        "featured": true,
-        "customPageUrl": "",
-        "summary": "An intelligent attendance system that uses voice biometrics and speech signal processing to automatically identify individuals and record attendance.",
-        "image": "assets/images/projects/6_Smart Voice-Based Attendance System/1.jpg",
-        "images": [
-            "assets/images/projects/6_Smart Voice-Based Attendance System/1.jpg",
-            "assets/images/projects/6_Smart Voice-Based Attendance System/2.jpg",
-            "assets/images/projects/6_Smart Voice-Based Attendance System/3.jpg",
-            "assets/images/projects/6_Smart Voice-Based Attendance System/4.jpg"
-        ],
-        "tags": [
-            "Speech Processing",
-            "Machine Learning",
-            "MFCC",
-            "GMM",
-            "Voice Biometrics"
-        ],
-        "technologies": [
-            "Python",
-            "Digital Signal Processing",
-            "MFCC",
-            "Gaussian Mixture Models",
-            "Machine Learning",
-            "Pattern Recognition",
-            "Voice Biometrics"
-        ],
-        "team": [
-            "Shanan Adams",
-            "Sithum Sathsara",
-            "Buwaneka Thilakarathna",
-            "Olitha Induwara"
-        ],
-        "projectUrl": "",
-        "githubUrl": "",
-        "demoUrl": "",
-        "documentationUrl": "",
-        "linkedinUrl": "",
-        "fullDetails": {
-            "overview": "This project explores voice-based speaker identification as an alternative to conventional attendance systems. It aims to simplify attendance marking by identifying individuals through their unique vocal characteristics.\n\nThe system was developed and evaluated using multiple recognition approaches, with additional experiments on multilingual voice inputs.",
-            "technicalApproach": "Two parallel speaker recognition approaches were developed and evaluated using Mel-Frequency Cepstral Coefficients (MFCC) and Gaussian Mixture Models (GMM).\n\nEach speaker was enrolled using a standard English phrase, with recorded voice signals processed to extract distinctive vocal characteristics. The system was then evaluated using different sentences to assess its ability to identify speakers beyond the original enrolment phrase.",
-            "keyFocusAreas": [],
-            "keyFeatures": [
-                "Automatic speaker identification and attendance marking.",
-                "MFCC-based voice feature extraction.",
-                "Gaussian Mixture Model-based speaker recognition.",
-                "Comparative evaluation of two recognition approaches.",
-                "Multilingual testing with English, Sinhala, and Tamil.",
-                "Interactive voice identification interface."
-            ],
-            "myContributions": "",
-            "designAndDevelopment": "",
-            "designAndManufacturing": "",
-            "challengesAndSolutions": "",
-            "resultsAndOutcomes": "The system demonstrated reliable speaker identification across different test sentences and promising results with multilingual voice inputs. A working prototype was also presented through a live demonstration at the project exhibition.",
-            "achievements": "",
-            "currentProgress": "",
-            "futureDevelopment": "",
-            "problemStatement": "",
-            "architecture": ""
-        }
-    },
-    {
-        "id": "project-bottle-mate-v1-0-adaptive-hydration-monitoring-system",
-        "title": "Bottle Mate V1.0 – Adaptive Hydration Monitoring System",
-        "category": "Embedded Systems & Smart Consumer Electronics",
-        "badge": "",
-        "projectType": "Embedded Hardware Product Development",
-        "status": "V1.0 – Completed Prototype",
-        "duration": "",
-        "featured": true,
-        "customPageUrl": "",
-        "summary": "A smart water bottle base that monitors actual water consumption and delivers adaptive hydration reminders based on drinking behaviour and environmental conditions.",
-        "image": "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
-        "images": [
-            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
-            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/2.jpeg",
-            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/3.jpeg",
-            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/4.jpg",
-            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/5.jpeg",
-            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/6.jpeg",
-            "assets/images/projects/7_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/7.jpeg"
-        ],
-        "tags": [
-            "AVR Assembly",
-            "Embedded Systems",
-            "PCB Design",
-            "Low-Power Design",
-            "Product Development"
-        ],
-        "technologies": [
-            "ATmega328P",
-            "AVR Assembly",
-            "HX711",
-            "Embedded Systems",
-            "Signal Processing",
-            "PCB Design",
-            "Fusion 360",
-            "Low-Power Design",
-            "Laser Cutting",
-            "Acrylic Fabrication"
-        ],
-        "team": [
-            "S.L. Adams",
-            "H.A.O.I.A. Hettiarachchi",
-            "S.S. Vitharana"
-        ],
-        "projectUrl": "",
-        "githubUrl": "",
-        "demoUrl": "",
-        "documentationUrl": "",
-        "linkedinUrl": "",
-        "fullDetails": {
-            "overview": "Bottle Mate V1.0 is the first iteration of an intelligent hydration monitoring device. Unlike conventional timer-based reminders, it tracks actual water consumption and dynamically adjusts reminder intervals based on drinking habits and ambient temperature.\n\nDesigned as a compact desktop device, Bottle Mate brings together embedded intelligence, energy efficiency, and practical product design.",
-            "technicalApproach": "Built around an ATmega328P microcontroller, the system uses an HX711-based load cell interface to measure water consumption. The entire firmware is developed in AVR Assembly, enabling direct hardware control, efficient sensor processing, and low-power operation.\n\nThe system combines an adaptive reminder algorithm with interrupt-driven execution and deep-sleep power management.",
-            "keyFocusAreas": [],
-            "keyFeatures": [
-                "Real-time water consumption monitoring.",
-                "Adaptive hydration reminders.",
-                "Temperature-aware reminder scheduling.",
-                "Bare-metal firmware written entirely in AVR Assembly.",
-                "Deep-sleep and interrupt-driven operation.",
-                "Noise-filtered sensor processing.",
-                "Integrated LCD interface."
-            ],
-            "myContributions": "",
-            "designAndDevelopment": "",
-            "designAndManufacturing": "The development journey began with hand-drawn sketches, followed by 3D modelling in Fusion 360 and custom electronics design.\n\nA custom-shaped, two-layer PCB was designed and fabricated in-house to maximise the available internal space. The curved enclosure was manufactured using laser-cut and heat-formed acrylic, resulting in a compact and fully integrated physical prototype.",
-            "challengesAndSolutions": "",
-            "resultsAndOutcomes": "",
-            "achievements": "",
             "currentProgress": "",
             "futureDevelopment": "",
             "problemStatement": "",
@@ -778,6 +1217,215 @@ const portfolioData = {
         }
     },
     {
+        "id": "project-bottle-mate-v1-0-adaptive-hydration-monitoring-system",
+        "title": "Bottle Mate V1.0 – Adaptive Hydration Monitoring System",
+        "category": "Embedded Systems & Smart Consumer Electronics",
+        "badge": "",
+        "projectType": "Embedded Hardware Product Development",
+        "status": "V1.0 – Completed Prototype",
+        "duration": "",
+        "featured": true,
+        "customPageUrl": "",
+        "summary": "A smart water bottle base that monitors actual water consumption and delivers adaptive hydration reminders based on drinking behaviour and environmental conditions.",
+        "image": "assets/images/projects/9_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
+        "images": [
+            "assets/images/projects/9_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/1.jpeg",
+            "assets/images/projects/9_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/2.jpeg",
+            "assets/images/projects/9_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/3.jpeg",
+            "assets/images/projects/9_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/4.jpg",
+            "assets/images/projects/9_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/5.jpeg",
+            "assets/images/projects/9_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/6.jpeg",
+            "assets/images/projects/9_Bottle Mate V1.0 – Adaptive Hydration Monitoring System/7.jpeg"
+        ],
+        "tags": [
+            "AVR Assembly",
+            "Embedded Systems",
+            "PCB Design",
+            "Low-Power Design",
+            "Product Development"
+        ],
+        "technologies": [
+            "ATmega328P",
+            "AVR Assembly",
+            "HX711",
+            "Embedded Systems",
+            "Signal Processing",
+            "PCB Design",
+            "Fusion 360",
+            "Low-Power Design",
+            "Laser Cutting",
+            "Acrylic Fabrication"
+        ],
+        "team": [
+            "S.L. Adams",
+            "H.A.O.I.A. Hettiarachchi",
+            "S.S. Vitharana"
+        ],
+        "projectUrl": "",
+        "githubUrl": "",
+        "demoUrl": "",
+        "documentationUrl": "",
+        "linkedinUrl": "",
+        "fullDetails": {
+            "overview": "Bottle Mate V1.0 is the first iteration of an intelligent hydration monitoring device. Unlike conventional timer-based reminders, it tracks actual water consumption and dynamically adjusts reminder intervals based on drinking habits and ambient temperature.\n\nDesigned as a compact desktop device, Bottle Mate brings together embedded intelligence, energy efficiency, and practical product design.",
+            "technicalApproach": "Built around an ATmega328P microcontroller, the system uses an HX711-based load cell interface to measure water consumption. The entire firmware is developed in AVR Assembly, enabling direct hardware control, efficient sensor processing, and low-power operation.\n\nThe system combines an adaptive reminder algorithm with interrupt-driven execution and deep-sleep power management.",
+            "keyFocusAreas": [],
+            "keyFeatures": [
+                "Real-time water consumption monitoring.",
+                "Adaptive hydration reminders.",
+                "Temperature-aware reminder scheduling.",
+                "Bare-metal firmware written entirely in AVR Assembly.",
+                "Deep-sleep and interrupt-driven operation.",
+                "Noise-filtered sensor processing.",
+                "Integrated LCD interface."
+            ],
+            "myContributions": "",
+            "designAndDevelopment": "",
+            "designAndManufacturing": "The development journey began with hand-drawn sketches, followed by 3D modelling in Fusion 360 and custom electronics design.\n\nA custom-shaped, two-layer PCB was designed and fabricated in-house to maximise the available internal space. The curved enclosure was manufactured using laser-cut and heat-formed acrylic, resulting in a compact and fully integrated physical prototype.",
+            "challengesAndSolutions": "",
+            "resultsAndOutcomes": "",
+            "achievements": "",
+            "currentProgress": "",
+            "futureDevelopment": "",
+            "problemStatement": "",
+            "architecture": ""
+        }
+    },
+    {
+        "id": "project-fpga-vga-arcade-basys-3",
+        "title": "FPGA VGA Arcade – Basys 3",
+        "category": "FPGA & Digital Hardware Design",
+        "badge": "",
+        "projectType": "Digital Systems Development",
+        "status": "",
+        "duration": "",
+        "featured": true,
+        "customPageUrl": "projects/fpga-vga-arcade/index.html",
+        "summary": "A hardware-rendered arcade game built in Verilog on the Basys 3 FPGA, with VGA graphics, paddle and brick modes, and configurable visual effects.",
+        "image": "assets/images/projects/10_FPGA VGA Arcade – Basys 3/1.jpg",
+        "images": [
+            "assets/images/projects/10_FPGA VGA Arcade – Basys 3/1.jpg",
+            "assets/images/projects/10_FPGA VGA Arcade – Basys 3/2.jpg",
+            "assets/images/projects/10_FPGA VGA Arcade – Basys 3/3.jpg",
+            "assets/images/projects/10_FPGA VGA Arcade – Basys 3/4.jpg",
+            "assets/images/projects/10_FPGA VGA Arcade – Basys 3/architecture.svg",
+            "assets/images/projects/10_FPGA VGA Arcade – Basys 3/demo-poster.jpg"
+        ],
+        "tags": [
+            "Verilog",
+            "FPGA",
+            "VGA",
+            "Digital Design",
+            "Hardware Rendering"
+        ],
+        "technologies": [
+            "Verilog HDL",
+            "Digilent Basys 3",
+            "Artix-7",
+            "Vivado 2019.2",
+            "VGA Timing",
+            "RTL Design",
+            "Digital Logic"
+        ],
+        "projectUrl": "https://github.com/SSW6421/basys3-vga-arcade/releases/tag/v1.0.0",
+        "githubUrl": "https://github.com/SSW6421/basys3-vga-arcade",
+        "demoUrl": "",
+        "documentationUrl": "",
+        "linkedinUrl": "",
+        "fullDetails": {
+            "overview": "The FPGA VGA Arcade implements gameplay, graphics and peripheral control directly in hardware. The Basys 3 board generates a VGA signal without a CPU, operating system or frame buffer, while its buttons and slide switches control the game and visual settings.",
+            "technicalApproach": "A VGA timing module derives a 25 MHz pixel enable from the 100 MHz system clock. A game logic module updates the state during vertical blanking and generates RGB444 pixel colours from the current coordinates and game objects.",
+            "keyFocusAreas": [],
+            "keyFeatures": [
+                "Paddle and 40-brick gameplay modes.",
+                "640 × 480 VGA output with 12-bit colour.",
+                "Sixteen switches for gameplay options and visual effects.",
+                "On-screen and seven-segment scoring.",
+                "Onboard button controls and optional sound.",
+                "Downloadable prebuilt bitstream for the Basys 3."
+            ],
+            "myContributions": "",
+            "designAndDevelopment": "",
+            "designAndManufacturing": "",
+            "challengesAndSolutions": "",
+            "resultsAndOutcomes": "The original implementation was demonstrated on a physical Basys 3 and VGA monitor. The supplied Vivado reports show 846 LUTs (4.07%), 250 flip-flops (0.60%) and setup slack of +0.546 ns at 100 MHz.",
+            "achievements": "",
+            "currentProgress": "",
+            "futureDevelopment": "",
+            "problemStatement": "",
+            "architecture": ""
+        }
+    },
+    {
+        "id": "project-smart-voice-based-attendance-system",
+        "title": "Smart Voice-Based Attendance System",
+        "category": "Digital Signal Processing & Machine Learning",
+        "badge": "",
+        "projectType": "Academic Team Project",
+        "status": "",
+        "duration": "Aug 2025 – Oct 2025",
+        "featured": true,
+        "customPageUrl": "",
+        "summary": "An intelligent attendance system that uses voice biometrics and speech signal processing to automatically identify individuals and record attendance.",
+        "image": "assets/images/projects/11_Smart Voice-Based Attendance System/1.jpg",
+        "images": [
+            "assets/images/projects/11_Smart Voice-Based Attendance System/1.jpg",
+            "assets/images/projects/11_Smart Voice-Based Attendance System/2.jpg",
+            "assets/images/projects/11_Smart Voice-Based Attendance System/3.jpg",
+            "assets/images/projects/11_Smart Voice-Based Attendance System/4.jpg"
+        ],
+        "tags": [
+            "Speech Processing",
+            "Machine Learning",
+            "MFCC",
+            "GMM",
+            "Voice Biometrics"
+        ],
+        "technologies": [
+            "Python",
+            "Digital Signal Processing",
+            "MFCC",
+            "Gaussian Mixture Models",
+            "Machine Learning",
+            "Pattern Recognition",
+            "Voice Biometrics"
+        ],
+        "team": [
+            "Shanan Adams",
+            "Sithum Sathsara",
+            "Buwaneka Thilakarathna",
+            "Olitha Induwara"
+        ],
+        "projectUrl": "",
+        "githubUrl": "",
+        "demoUrl": "",
+        "documentationUrl": "",
+        "linkedinUrl": "",
+        "fullDetails": {
+            "overview": "This project explores voice-based speaker identification as an alternative to conventional attendance systems. It aims to simplify attendance marking by identifying individuals through their unique vocal characteristics.\n\nThe system was developed and evaluated using multiple recognition approaches, with additional experiments on multilingual voice inputs.",
+            "technicalApproach": "Two parallel speaker recognition approaches were developed and evaluated using Mel-Frequency Cepstral Coefficients (MFCC) and Gaussian Mixture Models (GMM).\n\nEach speaker was enrolled using a standard English phrase, with recorded voice signals processed to extract distinctive vocal characteristics. The system was then evaluated using different sentences to assess its ability to identify speakers beyond the original enrolment phrase.",
+            "keyFocusAreas": [],
+            "keyFeatures": [
+                "Automatic speaker identification and attendance marking.",
+                "MFCC-based voice feature extraction.",
+                "Gaussian Mixture Model-based speaker recognition.",
+                "Comparative evaluation of two recognition approaches.",
+                "Multilingual testing with English, Sinhala, and Tamil.",
+                "Interactive voice identification interface."
+            ],
+            "myContributions": "",
+            "designAndDevelopment": "",
+            "designAndManufacturing": "",
+            "challengesAndSolutions": "",
+            "resultsAndOutcomes": "The system demonstrated reliable speaker identification across different test sentences and promising results with multilingual voice inputs. A working prototype was also presented through a live demonstration at the project exhibition.",
+            "achievements": "",
+            "currentProgress": "",
+            "futureDevelopment": "",
+            "problemStatement": "",
+            "architecture": ""
+        }
+    },
+    {
         "id": "project-rpm-induction-sensor-electromagnetic-speed-measurement-system",
         "title": "RPM Induction Sensor – Electromagnetic Speed Measurement System",
         "category": "Instrumentation & Sensor Design",
@@ -788,14 +1436,14 @@ const portfolioData = {
         "featured": true,
         "customPageUrl": "",
         "summary": "A non-contact rotational speed measurement system using electromagnetic induction and experimental calibration to convert rotational speed into measurable voltage signals.",
-        "image": "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/1.jpg",
+        "image": "assets/images/projects/12_RPM Induction Sensor – Electromagnetic Speed Measurement System/1.jpg",
         "images": [
-            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/1.jpg",
-            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/2.jpg",
-            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/3.jpg",
-            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/4.jpg",
-            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/5.jpg",
-            "assets/images/projects/9_RPM Induction Sensor – Electromagnetic Speed Measurement System/6.jpg"
+            "assets/images/projects/12_RPM Induction Sensor – Electromagnetic Speed Measurement System/1.jpg",
+            "assets/images/projects/12_RPM Induction Sensor – Electromagnetic Speed Measurement System/2.jpg",
+            "assets/images/projects/12_RPM Induction Sensor – Electromagnetic Speed Measurement System/3.jpg",
+            "assets/images/projects/12_RPM Induction Sensor – Electromagnetic Speed Measurement System/4.jpg",
+            "assets/images/projects/12_RPM Induction Sensor – Electromagnetic Speed Measurement System/5.jpg",
+            "assets/images/projects/12_RPM Induction Sensor – Electromagnetic Speed Measurement System/6.jpg"
         ],
         "tags": [
             "Sensor Design",
@@ -857,13 +1505,13 @@ const portfolioData = {
         "featured": true,
         "customPageUrl": "",
         "summary": "An IoT-enabled solar energy management system designed to optimise power utilisation through intelligent communication and coordination between multiple inverters.",
-        "image": "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/1.jpeg",
+        "image": "assets/images/projects/13_Smart Solar Inverter – Intelligent Energy Management System/1.jpeg",
         "images": [
-            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/1.jpeg",
-            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/2.jpeg",
-            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/3.jpeg",
-            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/4.jpeg",
-            "assets/images/projects/10_Smart Solar Inverter – Intelligent Energy Management System/5.jpeg"
+            "assets/images/projects/13_Smart Solar Inverter – Intelligent Energy Management System/1.jpeg",
+            "assets/images/projects/13_Smart Solar Inverter – Intelligent Energy Management System/2.jpeg",
+            "assets/images/projects/13_Smart Solar Inverter – Intelligent Energy Management System/3.jpeg",
+            "assets/images/projects/13_Smart Solar Inverter – Intelligent Energy Management System/4.jpeg",
+            "assets/images/projects/13_Smart Solar Inverter – Intelligent Energy Management System/5.jpeg"
         ],
         "tags": [
             "Power Electronics",
@@ -916,109 +1564,587 @@ const portfolioData = {
   // ----------------------------------------------------------------------------
   engagements: [
     {
-        "id": "1-sauvc-2025",
-        "title": "Singapore AUV Challenge (SAUVC 2025)",
-        "year": "2025",
-        "location": "Singapore",
-        "subtitle": "International Autonomous Marine Robotics Competition",
-        "role": "Participant",
-        "coverImage": "assets/images/events/1_SAUVC 2025/1.svg",
-        "summary": "Representing Sri Lanka on the global stage, competing with an Autonomous Underwater Vehicle against international universities.",
-        "description": "The Singapore Autonomous Underwater Vehicle Challenge (SAUVC) tests student engineering teams worldwide in designing and executing an AUV capable of navigating complex subsea obstacle courses, acoustic localization, underwater docking, and object manipulation with zero human intervention or tether.",
-        "involvement": "Led the subsea computer vision pipeline, microcontroller communication architecture, and mission telemetry testing during the trial and competition rounds in Singapore.",
-        "whatIGained": [
-            "Autonomous systems validation in high-pressure competition environments",
-            "Cross-border technical exchange with international robotics teams",
-            "Subsea embedded vision and acoustic localization experience",
-            "High-stakes team coordination across rapid mission turnaround cycles"
-        ],
-        "highlights": [
-            "Achieved Top 5 Global Finalist among international university robotics teams",
-            "Successfully executed autonomous acoustic pinger tracking and vision-guided gate navigation",
-            "Validated custom waterproof electronics hull with zero leakage across all pressurized pool runs"
-        ],
+        "id": "01-engex-2025",
+        "title": "EngEx 2025",
+        "coverImage": "assets/images/engagements/01_EngEx 2025/1.jpg",
+        "summary": "",
+        "description": "Presented NODE 1 – Smart & Intelligent Power Socket at EngEx 2025, the engineering exhibition celebrating the 75th anniversary of the Faculty of Engineering, University of Peradeniya. Also contributed to departmental exhibition activities.",
+        "eventUrl": "",
         "photos": [
             {
-                "src": "assets/images/events/1_SAUVC 2025/1.svg",
-                "alt": "Singapore AUV Challenge (SAUVC 2025) - Photo 1",
-                "caption": "Singapore AUV Challenge (SAUVC 2025) • Official Showcase"
+                "src": "assets/images/engagements/01_EngEx 2025/1.jpg",
+                "alt": "EngEx 2025 - Photo 1",
+                "caption": "EngEx 2025 • Official Showcase"
             },
             {
-                "src": "assets/images/events/1_SAUVC 2025/2.svg",
-                "alt": "Singapore AUV Challenge (SAUVC 2025) - Photo 2",
-                "caption": "Singapore AUV Challenge (SAUVC 2025) • Photograph 2"
+                "src": "assets/images/engagements/01_EngEx 2025/2.jpg",
+                "alt": "EngEx 2025 - Photo 2",
+                "caption": "EngEx 2025 • Photograph 2"
             },
             {
-                "src": "assets/images/events/1_SAUVC 2025/3.svg",
-                "alt": "Singapore AUV Challenge (SAUVC 2025) - Photo 3",
-                "caption": "Singapore AUV Challenge (SAUVC 2025) • Photograph 3"
+                "src": "assets/images/engagements/01_EngEx 2025/3.jpg",
+                "alt": "EngEx 2025 - Photo 3",
+                "caption": "EngEx 2025 • Photograph 3"
             },
             {
-                "src": "assets/images/events/1_SAUVC 2025/4.svg",
-                "alt": "Singapore AUV Challenge (SAUVC 2025) - Photo 4",
-                "caption": "Singapore AUV Challenge (SAUVC 2025) • Photograph 4"
+                "src": "assets/images/engagements/01_EngEx 2025/4.jpg",
+                "alt": "EngEx 2025 - Photo 4",
+                "caption": "EngEx 2025 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/01_EngEx 2025/5.jpg",
+                "alt": "EngEx 2025 - Photo 5",
+                "caption": "EngEx 2025 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/01_EngEx 2025/6.jpg",
+                "alt": "EngEx 2025 - Photo 6",
+                "caption": "EngEx 2025 • Photograph 6"
+            },
+            {
+                "src": "assets/images/engagements/01_EngEx 2025/7.jpg",
+                "alt": "EngEx 2025 - Photo 7",
+                "caption": "EngEx 2025 • Photograph 7"
+            },
+            {
+                "src": "assets/images/engagements/01_EngEx 2025/8.jpg",
+                "alt": "EngEx 2025 - Photo 8",
+                "caption": "EngEx 2025 • Photograph 8"
             }
         ],
-        "links": [
-            {
-                "label": "SAUVC Official Portal",
-                "url": "https://sauvc.org"
-            },
-            {
-                "label": "Project Technical Overview",
-                "url": "https://sites.google.com/view/sithumvitharana-fyp/"
-            }
-        ]
+        "links": []
     },
     {
-        "id": "2-round-table-conference-2026",
-        "title": "Round Table Conference 2026 (RTC '26)",
-        "year": "2026",
-        "location": "University of Moratuwa",
-        "subtitle": "Powering Sri Lanka's Clean Energy Transition",
-        "role": "Attendee",
-        "coverImage": "assets/images/events/2_Round Table Conference 2026/1.svg",
-        "summary": "Attended high-level discussions on powering Sri Lanka's clean energy transition, grid modernization, and distributed renewable integration.",
-        "description": "RTC '26 brought together policymakers, utility leaders from CEB, academic researchers, and energy sector innovators to address challenges and opportunities in accelerating Sri Lanka's renewable energy targets.",
-        "involvement": "Engaged in policy panel discussions, explored grid-scale battery storage deployments, and interacted with industry power systems engineers.",
-        "whatIGained": [
-            "Exposure to national clean energy policy, renewable grid integration, and power systems challenges",
-            "Technical insights into micro-grid stability and renewable tariff frameworks",
-            "Industry connections across utility providers and green energy developers"
-        ],
-        "highlights": [
-            "Gained deep insights into national grid stability challenges under high renewable penetration",
-            "Interacted with distinguished energy sector speakers and utility engineers",
-            "Explored integration architectures for IoT-based smart metering and demand response"
-        ],
+        "id": "02-luminex-eees-night",
+        "title": "Luminex – EEES Night",
+        "coverImage": "assets/images/engagements/02_Luminex EEES Night/1.0jpg.jpg",
+        "summary": "",
+        "description": "Delivered a speech on the future vision of EEES as the Secretary of the Electrical and Electronic Engineering Society, while contributing to the organisation of this networking and celebration event.",
+        "eventUrl": "",
         "photos": [
             {
-                "src": "assets/images/events/2_Round Table Conference 2026/1.svg",
-                "alt": "Round Table Conference 2026 (RTC '26) - Photo 1",
-                "caption": "Round Table Conference 2026 (RTC '26) • Official Showcase"
+                "src": "assets/images/engagements/02_Luminex EEES Night/1.0jpg.jpg",
+                "alt": "Luminex – EEES Night - Photo 1",
+                "caption": "Luminex – EEES Night • Official Showcase"
             },
             {
-                "src": "assets/images/events/2_Round Table Conference 2026/2.svg",
-                "alt": "Round Table Conference 2026 (RTC '26) - Photo 2",
-                "caption": "Round Table Conference 2026 (RTC '26) • Photograph 2"
+                "src": "assets/images/engagements/02_Luminex EEES Night/1.jpg",
+                "alt": "Luminex – EEES Night - Photo 2",
+                "caption": "Luminex – EEES Night • Photograph 2"
             },
             {
-                "src": "assets/images/events/2_Round Table Conference 2026/3.svg",
-                "alt": "Round Table Conference 2026 (RTC '26) - Photo 3",
-                "caption": "Round Table Conference 2026 (RTC '26) • Photograph 3"
+                "src": "assets/images/engagements/02_Luminex EEES Night/2.jpg",
+                "alt": "Luminex – EEES Night - Photo 3",
+                "caption": "Luminex – EEES Night • Photograph 3"
             },
             {
-                "src": "assets/images/events/2_Round Table Conference 2026/4.svg",
-                "alt": "Round Table Conference 2026 (RTC '26) - Photo 4",
-                "caption": "Round Table Conference 2026 (RTC '26) • Photograph 4"
+                "src": "assets/images/engagements/02_Luminex EEES Night/3.jpg",
+                "alt": "Luminex – EEES Night - Photo 4",
+                "caption": "Luminex – EEES Night • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/02_Luminex EEES Night/4.jpg",
+                "alt": "Luminex – EEES Night - Photo 5",
+                "caption": "Luminex – EEES Night • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/02_Luminex EEES Night/5.jpg",
+                "alt": "Luminex – EEES Night - Photo 6",
+                "caption": "Luminex – EEES Night • Photograph 6"
+            },
+            {
+                "src": "assets/images/engagements/02_Luminex EEES Night/6.jpg",
+                "alt": "Luminex – EEES Night - Photo 7",
+                "caption": "Luminex – EEES Night • Photograph 7"
             }
         ],
-        "links": [
+        "links": []
+    },
+    {
+        "id": "03-ieee-iceeet-2026",
+        "title": "IEEE ICEEET 2026",
+        "coverImage": "assets/images/engagements/03_IEEE ICEEET 2026/1.jpg",
+        "summary": "",
+        "description": "Contributed as a volunteer at the IEEE International Conference on Electrical Engineering and Emerging Technologies, hosted by the Faculty of Engineering, University of Peradeniya.",
+        "eventUrl": "",
+        "photos": [
             {
-                "label": "University of Moratuwa RTC Details",
-                "url": "https://uom.lk"
+                "src": "assets/images/engagements/03_IEEE ICEEET 2026/1.jpg",
+                "alt": "IEEE ICEEET 2026 - Photo 1",
+                "caption": "IEEE ICEEET 2026 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/03_IEEE ICEEET 2026/2.jpg",
+                "alt": "IEEE ICEEET 2026 - Photo 2",
+                "caption": "IEEE ICEEET 2026 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/03_IEEE ICEEET 2026/3.jpg",
+                "alt": "IEEE ICEEET 2026 - Photo 3",
+                "caption": "IEEE ICEEET 2026 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/03_IEEE ICEEET 2026/4.jpg",
+                "alt": "IEEE ICEEET 2026 - Photo 4",
+                "caption": "IEEE ICEEET 2026 • Photograph 4"
             }
-        ]
+        ],
+        "links": []
+    },
+    {
+        "id": "04-icpc-sri-lanka-2025-26",
+        "title": "ICPC Sri Lanka 2025/26",
+        "coverImage": "assets/images/engagements/04_ICPC Sri Lanka 2025-26/1.0jpg.jpg",
+        "summary": "",
+        "description": "Served as a volunteer and organising committee member of the Sri Lankan regional edition of the International Collegiate Programming Contest, hosted by the University of Peradeniya.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/04_ICPC Sri Lanka 2025-26/1.0jpg.jpg",
+                "alt": "ICPC Sri Lanka 2025/26 - Photo 1",
+                "caption": "ICPC Sri Lanka 2025/26 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/04_ICPC Sri Lanka 2025-26/1.jpg",
+                "alt": "ICPC Sri Lanka 2025/26 - Photo 2",
+                "caption": "ICPC Sri Lanka 2025/26 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/04_ICPC Sri Lanka 2025-26/2.jpg",
+                "alt": "ICPC Sri Lanka 2025/26 - Photo 3",
+                "caption": "ICPC Sri Lanka 2025/26 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/04_ICPC Sri Lanka 2025-26/3.jpg",
+                "alt": "ICPC Sri Lanka 2025/26 - Photo 4",
+                "caption": "ICPC Sri Lanka 2025/26 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/04_ICPC Sri Lanka 2025-26/4.jpg",
+                "alt": "ICPC Sri Lanka 2025/26 - Photo 5",
+                "caption": "ICPC Sri Lanka 2025/26 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/04_ICPC Sri Lanka 2025-26/5.jpg",
+                "alt": "ICPC Sri Lanka 2025/26 - Photo 6",
+                "caption": "ICPC Sri Lanka 2025/26 • Photograph 6"
+            },
+            {
+                "src": "assets/images/engagements/04_ICPC Sri Lanka 2025-26/6.jpg",
+                "alt": "ICPC Sri Lanka 2025/26 - Photo 7",
+                "caption": "ICPC Sri Lanka 2025/26 • Photograph 7"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "05-perabots-2025",
+        "title": "PeraBots 2025",
+        "coverImage": "assets/images/engagements/05_PeraBots 2025/1.jpg",
+        "summary": "",
+        "description": "Contributed as a key organising committee member of PeraBots 2025, a national robotics competition organised by EEES, University of Peradeniya, bringing together young innovators from across Sri Lanka.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/05_PeraBots 2025/1.jpg",
+                "alt": "PeraBots 2025 - Photo 1",
+                "caption": "PeraBots 2025 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/05_PeraBots 2025/2.jpg",
+                "alt": "PeraBots 2025 - Photo 2",
+                "caption": "PeraBots 2025 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/05_PeraBots 2025/3.jpg",
+                "alt": "PeraBots 2025 - Photo 3",
+                "caption": "PeraBots 2025 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/05_PeraBots 2025/4.jpg",
+                "alt": "PeraBots 2025 - Photo 4",
+                "caption": "PeraBots 2025 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/05_PeraBots 2025/5.jpg",
+                "alt": "PeraBots 2025 - Photo 5",
+                "caption": "PeraBots 2025 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/05_PeraBots 2025/6.jpg",
+                "alt": "PeraBots 2025 - Photo 6",
+                "caption": "PeraBots 2025 • Photograph 6"
+            },
+            {
+                "src": "assets/images/engagements/05_PeraBots 2025/7.jpg",
+                "alt": "PeraBots 2025 - Photo 7",
+                "caption": "PeraBots 2025 • Photograph 7"
+            },
+            {
+                "src": "assets/images/engagements/05_PeraBots 2025/8.jpg",
+                "alt": "PeraBots 2025 - Photo 8",
+                "caption": "PeraBots 2025 • Photograph 8"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "06-sauvc-2025",
+        "title": "Singapore AUV Challenge – SAUVC 2025",
+        "coverImage": "assets/images/engagements/06_SAUVC 2025/1.jpg",
+        "summary": "",
+        "description": "Represented the University of Peradeniya as a member of Team Yathra at the Singapore Autonomous Underwater Vehicle Challenge, securing 5th place in the international robotics competition.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/1.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 1",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/2.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 2",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/3.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 3",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/4.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 4",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/5.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 5",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/6.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 6",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 6"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/7.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 7",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 7"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/8.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 8",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 8"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/9.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 9",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 9"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/10.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 10",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 10"
+            },
+            {
+                "src": "assets/images/engagements/06_SAUVC 2025/11.jpg",
+                "alt": "Singapore AUV Challenge – SAUVC 2025 - Photo 11",
+                "caption": "Singapore AUV Challenge – SAUVC 2025 • Photograph 11"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "07-techno-2026",
+        "title": "Techno 2026",
+        "coverImage": "assets/images/engagements/07_Techno 2026/1.jpg",
+        "summary": "",
+        "description": "Represented the Faculty of Engineering, University of Peradeniya, as an exhibitor at Techno 2026, showcasing our EMG-based prosthetic hand control research project.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/07_Techno 2026/1.jpg",
+                "alt": "Techno 2026 - Photo 1",
+                "caption": "Techno 2026 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/07_Techno 2026/2.jpg",
+                "alt": "Techno 2026 - Photo 2",
+                "caption": "Techno 2026 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/07_Techno 2026/3.jpg",
+                "alt": "Techno 2026 - Photo 3",
+                "caption": "Techno 2026 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/07_Techno 2026/4.jpg",
+                "alt": "Techno 2026 - Photo 4",
+                "caption": "Techno 2026 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/07_Techno 2026/5.jpg",
+                "alt": "Techno 2026 - Photo 5",
+                "caption": "Techno 2026 • Photograph 5"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "08-eeeraps-2025-and-career-fair",
+        "title": "EEERaPS 2025 & Career Fair",
+        "coverImage": "assets/images/engagements/08_EEERaPS 2025 and Career Fair/1.jpg",
+        "summary": "",
+        "description": "Contributed to the organising committee of the Electrical and Electronic Engineering Research and Project Symposium and Career Fair, held at the Sri Lanka Foundation Institute, Colombo, representing EEES as its Secretary.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/08_EEERaPS 2025 and Career Fair/1.jpg",
+                "alt": "EEERaPS 2025 & Career Fair - Photo 1",
+                "caption": "EEERaPS 2025 & Career Fair • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/08_EEERaPS 2025 and Career Fair/2.jpg",
+                "alt": "EEERaPS 2025 & Career Fair - Photo 2",
+                "caption": "EEERaPS 2025 & Career Fair • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/08_EEERaPS 2025 and Career Fair/3.jpg",
+                "alt": "EEERaPS 2025 & Career Fair - Photo 3",
+                "caption": "EEERaPS 2025 & Career Fair • Photograph 3"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "09-dharawa-25",
+        "title": "Dharawa '25 – ධාරාව '25",
+        "coverImage": "assets/images/engagements/09_Dharawa 25/1.0jpg.jpg",
+        "summary": "",
+        "description": "Contributed to the organisation and served as a compère at Dharawa '25, the annual talent and entertainment showcase celebrating creativity within the Department of Electrical and Electronic Engineering.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/09_Dharawa 25/1.0jpg.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 1",
+                "caption": "Dharawa '25 – ධාරාව '25 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/09_Dharawa 25/1.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 2",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/09_Dharawa 25/2.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 3",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/09_Dharawa 25/3.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 4",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/09_Dharawa 25/4.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 5",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/09_Dharawa 25/5.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 6",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 6"
+            },
+            {
+                "src": "assets/images/engagements/09_Dharawa 25/6.jpg",
+                "alt": "Dharawa '25 – ධාරාව '25 - Photo 7",
+                "caption": "Dharawa '25 – ධාරාව '25 • Photograph 7"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "10-electrolizer-25",
+        "title": "ELECTROLIZER 25",
+        "coverImage": "assets/images/engagements/10_Electrolizer 25/1.0jpg.jpg",
+        "summary": "",
+        "description": "Contributed to organising the departmental induction programme and delivered a speech welcoming the E22 undergraduate batch to the Department of Electrical and Electronic Engineering.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/10_Electrolizer 25/1.0jpg.jpg",
+                "alt": "ELECTROLIZER 25 - Photo 1",
+                "caption": "ELECTROLIZER 25 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/10_Electrolizer 25/1.jpg",
+                "alt": "ELECTROLIZER 25 - Photo 2",
+                "caption": "ELECTROLIZER 25 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/10_Electrolizer 25/2.jpg",
+                "alt": "ELECTROLIZER 25 - Photo 3",
+                "caption": "ELECTROLIZER 25 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/10_Electrolizer 25/3.jpg",
+                "alt": "ELECTROLIZER 25 - Photo 4",
+                "caption": "ELECTROLIZER 25 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/10_Electrolizer 25/4.jpg",
+                "alt": "ELECTROLIZER 25 - Photo 5",
+                "caption": "ELECTROLIZER 25 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/10_Electrolizer 25/5.jpg",
+                "alt": "ELECTROLIZER 25 - Photo 6",
+                "caption": "ELECTROLIZER 25 • Photograph 6"
+            },
+            {
+                "src": "assets/images/engagements/10_Electrolizer 25/6.jpg",
+                "alt": "ELECTROLIZER 25 - Photo 7",
+                "caption": "ELECTROLIZER 25 • Photograph 7"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "11-supremesat-field-visit",
+        "title": "Field Visit – SupremeSAT",
+        "coverImage": "assets/images/engagements/11_SupremeSAT Field Visit/1.jpg",
+        "summary": "",
+        "description": "Visited the SupremeSAT teleport facility in Pallekele, gaining industry exposure to satellite communication systems, ground station infrastructure and telecommunications technology.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/11_SupremeSAT Field Visit/1.jpg",
+                "alt": "Field Visit – SupremeSAT - Photo 1",
+                "caption": "Field Visit – SupremeSAT • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/11_SupremeSAT Field Visit/2.jpg",
+                "alt": "Field Visit – SupremeSAT - Photo 2",
+                "caption": "Field Visit – SupremeSAT • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/11_SupremeSAT Field Visit/3.jpg",
+                "alt": "Field Visit – SupremeSAT - Photo 3",
+                "caption": "Field Visit – SupremeSAT • Photograph 3"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "12-dharawa-26",
+        "title": "Dharawa '26 – ධාරාව '26",
+        "coverImage": "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811749378.jpg",
+        "summary": "",
+        "description": "Contributed to organising Dharawa '26, the annual talent and entertainment showcase organised by the Electrical and Electronic Engineering Society (EEES), University of Peradeniya, celebrating creativity and artistic talent within the department.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811749378.jpg",
+                "alt": "Dharawa '26 – ධාරාව '26 - Photo 1",
+                "caption": "Dharawa '26 – ධාරාව '26 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811753048.jpg",
+                "alt": "Dharawa '26 – ධාරාව '26 - Photo 2",
+                "caption": "Dharawa '26 – ධාරාව '26 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811801017.jpg",
+                "alt": "Dharawa '26 – ධාරාව '26 - Photo 3",
+                "caption": "Dharawa '26 – ධාරාව '26 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811805604.jpg",
+                "alt": "Dharawa '26 – ධාරාව '26 - Photo 4",
+                "caption": "Dharawa '26 – ධාරාව '26 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811823573.jpg",
+                "alt": "Dharawa '26 – ධාරාව '26 - Photo 5",
+                "caption": "Dharawa '26 – ධාරාව '26 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811858737.jpg",
+                "alt": "Dharawa '26 – ධාරාව '26 - Photo 6",
+                "caption": "Dharawa '26 – ධාරාව '26 • Photograph 6"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "13-ieee-iciis-2025",
+        "title": "IEEE ICIIS 2025",
+        "coverImage": "assets/images/engagements/13_IEEE ICIIS 2025/1.jpg",
+        "summary": "",
+        "description": "Participated in the 19th IEEE International Conference on Industrial and Information Systems, hosted by the Faculty of Engineering, University of Peradeniya, bringing together researchers, academics and engineering professionals.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/13_IEEE ICIIS 2025/1.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 1",
+                "caption": "IEEE ICIIS 2025 • Official Showcase"
+            },
+            {
+                "src": "assets/images/engagements/13_IEEE ICIIS 2025/2.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 2",
+                "caption": "IEEE ICIIS 2025 • Photograph 2"
+            },
+            {
+                "src": "assets/images/engagements/13_IEEE ICIIS 2025/IMG-20260117-WA0108.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 3",
+                "caption": "IEEE ICIIS 2025 • Photograph 3"
+            },
+            {
+                "src": "assets/images/engagements/13_IEEE ICIIS 2025/IMG-20260126-WA0134.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 4",
+                "caption": "IEEE ICIIS 2025 • Photograph 4"
+            },
+            {
+                "src": "assets/images/engagements/13_IEEE ICIIS 2025/IMG-20260126-WA0135.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 5",
+                "caption": "IEEE ICIIS 2025 • Photograph 5"
+            },
+            {
+                "src": "assets/images/engagements/13_IEEE ICIIS 2025/IMG-20260126-WA0136.jpg",
+                "alt": "IEEE ICIIS 2025 - Photo 6",
+                "caption": "IEEE ICIIS 2025 • Photograph 6"
+            }
+        ],
+        "links": []
+    },
+    {
+        "id": "14-oaeg-congregation",
+        "title": "OAEG Congregation",
+        "coverImage": "",
+        "summary": "",
+        "description": "Participated in and contributed to organising Congregation, the annual networking and welcoming event of the Old Anandian Engineers' Guild, connecting engineering undergraduates with experienced Anandian engineers.",
+        "eventUrl": "",
+        "photos": [],
+        "links": []
+    },
+    {
+        "id": "15-oaeg-agm-2024",
+        "title": "OAEG Annual General Meeting 2024",
+        "coverImage": "",
+        "summary": "",
+        "description": "Attended the Annual General Meeting of the Old Anandian Engineers' Guild, held at Ananda College, Colombo, bringing together members of the Anandian engineering community.",
+        "eventUrl": "",
+        "photos": [],
+        "links": []
+    },
+    {
+        "id": "16-ieee-student-branch-agm-2024-25",
+        "title": "IEEE Student Branch AGM 2024/25",
+        "coverImage": "",
+        "summary": "",
+        "description": "Participated in the Annual General Meeting of the IEEE Student Branch, University of Peradeniya, connecting with fellow IEEE members and the university's engineering community.",
+        "eventUrl": "",
+        "photos": [],
+        "links": []
     }
 ],
 
@@ -1033,10 +2159,14 @@ const portfolioData = {
         "description": "Awarded for 'FloodLink'—a low-cost, LoRa-based real-time flood monitoring and prediction system combining IoT sensing and ML for disaster preparedness.",
         "badge": "1st Runner-Up",
         "certificateUrl": "#",
-        "coverImage": "assets/images/achievements/1_UPAA USA 2026/1.svg",
+        "coverImage": "assets/images/achievements/1_UPAA USA 2026/1.jpg",
         "photos": [
-            "assets/images/achievements/1_UPAA USA 2026/1.svg",
-            "assets/images/achievements/1_UPAA USA 2026/2.svg"
+            "assets/images/achievements/1_UPAA USA 2026/1.jpg",
+            "assets/images/achievements/1_UPAA USA 2026/2.01.jpg",
+            "assets/images/achievements/1_UPAA USA 2026/2.jpg",
+            "assets/images/achievements/1_UPAA USA 2026/3.jpg",
+            "assets/images/achievements/1_UPAA USA 2026/4.jpg",
+            "assets/images/achievements/1_UPAA USA 2026/IMG_20260117_200652_696.webp"
         ]
     },
     {
@@ -1047,10 +2177,11 @@ const portfolioData = {
         "description": "Engineered an Autonomous Underwater Vehicle capable of computer vision navigation, embedded control, and mission planning, competing against international universities.",
         "badge": "Top 5 Global Finalist",
         "certificateUrl": "#",
-        "coverImage": "assets/images/achievements/2_SAUVC 2025/1.svg",
+        "coverImage": "assets/images/achievements/2_SAUVC 2025/1.jpg",
         "photos": [
-            "assets/images/achievements/2_SAUVC 2025/1.svg",
-            "assets/images/achievements/2_SAUVC 2025/2.svg"
+            "assets/images/achievements/2_SAUVC 2025/1.jpg",
+            "assets/images/achievements/2_SAUVC 2025/2.jpg",
+            "assets/images/achievements/2_SAUVC 2025/6.jpg"
         ]
     },
     {
@@ -1061,10 +2192,12 @@ const portfolioData = {
         "description": "Selected to exhibit 'NODE 1 Smart Power Socket'—an IoT energy management and power-cut safety hardware system at the national engineering exhibition.",
         "badge": "Prototype Showcase",
         "certificateUrl": "#",
-        "coverImage": "assets/images/achievements/3_EngEx 2025/1.svg",
+        "coverImage": "assets/images/achievements/3_EngEx 2025/3.jpg",
         "photos": [
-            "assets/images/achievements/3_EngEx 2025/1.svg",
-            "assets/images/achievements/3_EngEx 2025/2.svg"
+            "assets/images/achievements/3_EngEx 2025/3.jpg",
+            "assets/images/achievements/3_EngEx 2025/4.jpg",
+            "assets/images/achievements/3_EngEx 2025/6.jpg",
+            "assets/images/achievements/3_EngEx 2025/8.jpg"
         ]
     },
     {
@@ -1075,24 +2208,11 @@ const portfolioData = {
         "description": "Awarded for developing 'Smart Solar Inverter', an IoT-enabled distributed energy management platform for interconnected renewable solar micro-grids.",
         "badge": "1st Runner-Up",
         "certificateUrl": "#",
-        "coverImage": "assets/images/achievements/4_SLIoT 2022/1.svg",
+        "coverImage": "assets/images/achievements/4_SLIoT 2022/2.jpeg",
         "photos": [
-            "assets/images/achievements/4_SLIoT 2022/1.svg",
-            "assets/images/achievements/4_SLIoT 2022/2.svg"
-        ]
-    },
-    {
-        "id": "ach-ils-surf-lifeguard-2020",
-        "year": "2020",
-        "title": "ILS Surf Lifeguard & Surf Bronze Medalist",
-        "issuer": "International Life Saving Federation (ILS) / Sri Lanka Life Saving",
-        "description": "Successfully completed ILS Surf Lifeguard examination. Full member affiliated with Royal Life Saving (Commonwealth) and International Maritime Rescue Federation (IMRF - UK).",
-        "badge": "Bronze Medalist",
-        "certificateUrl": "#",
-        "coverImage": "assets/images/achievements/5_ILS Surf Lifeguard 2020/1.svg",
-        "photos": [
-            "assets/images/achievements/5_ILS Surf Lifeguard 2020/1.svg",
-            "assets/images/achievements/5_ILS Surf Lifeguard 2020/2.svg"
+            "assets/images/achievements/4_SLIoT 2022/2.jpeg",
+            "assets/images/achievements/4_SLIoT 2022/4.jpeg",
+            "assets/images/achievements/4_SLIoT 2022/5.jpeg"
         ]
     }
 ],
