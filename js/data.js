@@ -56,9 +56,9 @@ const portfolioData = {
       },
       {
         platform: "GitHub",
-        url: "https://github.com",
+        url: "https://github.com/SSW6421",
         icon: "github",
-        ariaLabel: "View GitHub Repository"
+        ariaLabel: "View GitHub Profile (SSW6421)"
       },
       {
         platform: "Research Portfolio",
@@ -132,6 +132,7 @@ const portfolioData = {
         "cardTitle": "sEMG-Based Prosthetic Hand Control System",
         "category": "Biomedical Engineering & Robotics",
         "cardCategory": "BIOMEDICAL · ROBOTICS",
+        "filterCategories": ["Embedded Systems", "Robotics", "Signal Processing"],
         "badge": "",
         "cardBadge": "FINAL YEAR PROJECT",
         "projectType": "Final Year Research Project",
@@ -203,7 +204,9 @@ const portfolioData = {
         "cardTitle": "NODE 1 — Smart Power Socket",
         "category": "IoT & Smart Consumer Electronics",
         "cardCategory": "IoT · CONSUMER ELECTRONICS",
+        "filterCategories": ["IoT", "Embedded Systems", "Electronics"],
         "badge": "",
+        "cardBadge": "PRODUCT DESIGN",
         "projectType": "Hardware Product Development",
         "status": "",
         "duration": "",
@@ -278,8 +281,9 @@ const portfolioData = {
         "cardTitle": "BottleMate V2.0 — Smart Hydration",
         "category": "Embedded Systems & Product Development",
         "cardCategory": "ELECTRONIC PRODUCT DESIGN",
+        "filterCategories": ["Embedded Systems", "IoT", "Electronics"],
         "badge": "V2.0",
-        "cardBadge": "V2.0",
+        "cardBadge": "VERSION 2.0",
         "projectType": "",
         "status": "",
         "duration": "",
@@ -330,6 +334,7 @@ const portfolioData = {
         "cardTitle": "BJT Long-Tail Pair — Differential Amplifier",
         "category": "Analogue Electronics & Circuit Design",
         "cardCategory": "ANALOG ELECTRONICS · PCB DESIGN",
+        "filterCategories": ["Electronics"],
         "badge": "",
         "projectType": "Electronic Circuit Design Project",
         "status": "",
@@ -627,6 +632,7 @@ const portfolioData = {
         "cardTitle": "Autonomous Underwater Vehicle (AUV)",
         "category": "Autonomous Robotics & Marine Systems",
         "cardCategory": "ROBOTICS · AUTONOMOUS SYSTEMS",
+        "filterCategories": ["Robotics", "Embedded Systems"],
         "badge": "",
         "projectType": "International Robotics Competition",
         "status": "",
@@ -698,6 +704,7 @@ const portfolioData = {
         "cardTitle": "Sobel Filter — Verilog Edge Detection",
         "category": "Digital Systems & FPGA Design",
         "cardCategory": "DIGITAL SYSTEM DESIGN · FPGA",
+        "filterCategories": ["FPGA", "Signal Processing"],
         "badge": "",
         "projectType": "Digital Hardware Design Project",
         "status": "",
@@ -998,6 +1005,7 @@ const portfolioData = {
         "cardTitle": "FloodLink — Flood Prediction System",
         "category": "IoT & Environmental Monitoring",
         "cardCategory": "IoT · MONITORING",
+        "filterCategories": ["IoT", "Embedded Systems"],
         "badge": "",
         "cardBadge": "AWARD WINNING",
         "projectType": "Team Innovation Project",
@@ -1081,6 +1089,7 @@ const portfolioData = {
         "cardTitle": "Quiz Buzzer System — FinLit Expo",
         "category": "Electronics & Hardware Systems",
         "cardCategory": "ELECTRONICS · HARDWARE LOGIC",
+        "filterCategories": ["Electronics"],
         "badge": "",
         "projectType": "Event-based Team Project",
         "status": "",
@@ -1275,6 +1284,7 @@ const portfolioData = {
         "cardTitle": "Bottle Mate V1.0 — Adaptive Hydration",
         "category": "Embedded Systems & Smart Consumer Electronics",
         "cardCategory": "EMBEDDED SYSTEMS · AVR",
+        "filterCategories": ["Embedded Systems", "Electronics"],
         "badge": "",
         "projectType": "Embedded Hardware Product Development",
         "status": "V1.0 – Completed Prototype",
@@ -1356,6 +1366,7 @@ const portfolioData = {
         "cardTitle": "FPGA VGA Arcade — Basys 3",
         "category": "FPGA & Digital Hardware Design",
         "cardCategory": "DIGITAL SYSTEM DESIGN · FPGA",
+        "filterCategories": ["FPGA", "Electronics"],
         "badge": "",
         "projectType": "Digital Systems Development",
         "status": "",
@@ -1427,6 +1438,7 @@ const portfolioData = {
         "cardTitle": "Smart Voice Attendance System",
         "category": "Digital Signal Processing & Machine Learning",
         "cardCategory": "SIGNAL PROCESSING · ML",
+        "filterCategories": ["Signal Processing"],
         "badge": "",
         "projectType": "Academic Team Project",
         "status": "",
@@ -1503,6 +1515,7 @@ const portfolioData = {
         "cardTitle": "RPM Induction Speed Sensor",
         "category": "Instrumentation & Sensor Design",
         "cardCategory": "INSTRUMENTATION · SENSORS",
+        "filterCategories": ["Electronics", "Signal Processing"],
         "badge": "",
         "projectType": "Academic Team Project",
         "status": "",
@@ -1579,6 +1592,7 @@ const portfolioData = {
         "cardTitle": "Smart Solar Inverter System",
         "category": "Power Electronics & Smart Energy Systems",
         "cardCategory": "POWER ELECTRONICS · SMART GRID",
+        "filterCategories": ["Electronics", "IoT", "Embedded Systems"],
         "badge": "",
         "projectType": "Engineering Innovation Project",
         "status": "",
@@ -2283,12 +2297,12 @@ const portfolioData = {
         "badge": "1st Runner-Up",
         "certificateUrl": "#",
         "coverImage": "assets/images/achievements/1_UPAA USA 2026/1.jpg",
+        "coverPosition": "center 22%",
         "photos": [
             "assets/images/achievements/1_UPAA USA 2026/1.jpg",
             "assets/images/achievements/1_UPAA USA 2026/2.01.jpg",
             "assets/images/achievements/1_UPAA USA 2026/2.jpg",
             "assets/images/achievements/1_UPAA USA 2026/3.jpg",
-            "assets/images/achievements/1_UPAA USA 2026/4.jpg",
             "assets/images/achievements/1_UPAA USA 2026/IMG_20260117_200652_696.webp"
         ]
     },
@@ -2300,10 +2314,11 @@ const portfolioData = {
         "description": "Engineered an Autonomous Underwater Vehicle capable of computer vision navigation, embedded control, and mission planning, competing against international universities.",
         "badge": "Top 5 Global Finalist",
         "certificateUrl": "#",
-        "coverImage": "assets/images/achievements/2_SAUVC 2025/1.jpg",
+        "coverImage": "assets/images/achievements/2_SAUVC 2025/2.jpg",
+        "coverPosition": "center 35%",
         "photos": [
-            "assets/images/achievements/2_SAUVC 2025/1.jpg",
             "assets/images/achievements/2_SAUVC 2025/2.jpg",
+            "assets/images/achievements/2_SAUVC 2025/1.jpg",
             "assets/images/achievements/2_SAUVC 2025/6.jpg"
         ]
     },
@@ -2315,10 +2330,11 @@ const portfolioData = {
         "description": "Selected to exhibit 'NODE 1 Smart Power Socket'—an IoT energy management and power-cut safety hardware system at the national engineering exhibition.",
         "badge": "Prototype Showcase",
         "certificateUrl": "#",
-        "coverImage": "assets/images/achievements/3_EngEx 2025/3.jpg",
+        "coverImage": "assets/images/achievements/3_EngEx 2025/4.jpg",
+        "coverPosition": "center 35%",
         "photos": [
-            "assets/images/achievements/3_EngEx 2025/3.jpg",
             "assets/images/achievements/3_EngEx 2025/4.jpg",
+            "assets/images/achievements/3_EngEx 2025/3.jpg",
             "assets/images/achievements/3_EngEx 2025/6.jpg",
             "assets/images/achievements/3_EngEx 2025/8.jpg"
         ]
@@ -2331,11 +2347,12 @@ const portfolioData = {
         "description": "Awarded for developing 'Smart Solar Inverter', an IoT-enabled distributed energy management platform for interconnected renewable solar micro-grids.",
         "badge": "1st Runner-Up",
         "certificateUrl": "#",
-        "coverImage": "assets/images/achievements/4_SLIoT 2022/2.jpeg",
+        "coverImage": "assets/images/achievements/4_SLIoT 2022/4.jpeg",
+        "coverPosition": "center 26%",
         "photos": [
-            "assets/images/achievements/4_SLIoT 2022/2.jpeg",
             "assets/images/achievements/4_SLIoT 2022/4.jpeg",
-            "assets/images/achievements/4_SLIoT 2022/5.jpeg"
+            "assets/images/achievements/4_SLIoT 2022/5.jpeg",
+            "assets/images/achievements/4_SLIoT 2022/2.jpeg"
         ]
     }
 ],

@@ -119,21 +119,41 @@ function initTechMeshCanvas() {
 
   function initParticles() {
     particles = [];
-    // Restrained atmospheric density so content and photography take visual priority
-    const particleCount = Math.floor((width * height) / 26000);
-    const count = Math.min(Math.max(particleCount, 22), 54);
+    // Restrained atmospheric density, reduced on mobile screens
+    const isMobile = width < 768;
+    const particleCount = Math.floor((width * height) / (isMobile ? 36000 : 28000));
+    const count = isMobile
+      ? Math.min(Math.max(particleCount, 14), 24)
+      : Math.min(Math.max(particleCount, 22), 48);
 
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
-        radius: Math.random() * 1.4 + 0.75,
-        pulseSpeed: Math.random() * 0.016 + 0.006,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        radius: Math.random() * 1.3 + 0.7,
+        pulseSpeed: Math.random() * 0.014 + 0.005,
         pulsePhase: Math.random() * Math.PI * 2,
         depth: Math.random() * 0.45 + 0.45
       });
+    }
+  }
+
+  function updateSectionOpacity() {
+    const viewMid = window.scrollY + height * 0.45;
+    const volEl = document.getElementById("volunteering");
+    const engEl = document.getElementById("engagements");
+    const projEl = document.getElementById("projects");
+
+    const inSection = (el) => el && viewMid >= el.offsetTop && viewMid <= el.offsetTop + el.offsetHeight;
+
+    if (inSection(volEl) || inSection(engEl)) {
+      canvas.style.opacity = "0.22";
+    } else if (inSection(projEl)) {
+      canvas.style.opacity = "0.42";
+    } else {
+      canvas.style.opacity = "0.85";
     }
   }
 
@@ -146,46 +166,34 @@ function initTechMeshCanvas() {
     scrollVelocity *= 0.88;
 
     const isDark = document.documentElement.classList.contains("dark");
-    const nodeBase = isDark ? "rgba(66, 214, 197," : "rgba(8, 127, 117,";
-    const lineBase = isDark ? "rgba(66, 214, 197," : "rgba(8, 127, 117,";
-    const maxDistance = 135;
+    const nodeBase = isDark ? "rgba(87, 207, 194," : "rgba(8, 124, 114,";
+    const lineBase = isDark ? "rgba(87, 207, 194," : "rgba(8, 124, 114,";
+    const maxDistance = 130;
 
     // Update & draw particles
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
 
       p.x += p.vx;
-      p.y += p.vy - scrollVelocity * 0.14 * p.depth;
+      p.y += p.vy - scrollVelocity * 0.12 * p.depth;
 
       // Wrap vertically when scrolling, bounce horizontally
       if (p.x < 0 || p.x > width) p.vx *= -1;
       if (p.y < -10) p.y = height + 10;
       else if (p.y > height + 10) p.y = -10;
 
-      // Smooth mouse repulsion/parallax
-      if (mouse.x !== null && mouse.y !== null) {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist > 0 && dist < mouse.radius) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          p.x -= (dx / dist) * force * 0.9;
-          p.y -= (dy / dist) * force * 0.9;
-        }
-      }
-
       // Draw particle node with subtle pulse
       p.pulsePhase += p.pulseSpeed;
       const pulse = Math.sin(p.pulsePhase);
-      const currentRadius = Math.max(p.radius + pulse * 0.35, 0.65);
-      const nodeAlpha = (isDark ? 0.30 : 0.24) + pulse * 0.08;
+      const currentRadius = Math.max(p.radius + pulse * 0.3, 0.65);
+      const nodeAlpha = (isDark ? 0.34 : 0.24) + pulse * 0.07;
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
       ctx.fillStyle = `${nodeBase} ${nodeAlpha})`;
       ctx.fill();
 
-      // Connect particle to neighboring nodes
+      // Connect particle to neighboring nodes (faint thin lines)
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dx = p.x - p2.x;
@@ -193,28 +201,12 @@ function initTechMeshCanvas() {
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         if (dist < maxDistance) {
-          const alpha = (1 - dist / maxDistance) * (isDark ? 0.095 : 0.075);
+          const alpha = (1 - dist / maxDistance) * (isDark ? 0.09 : 0.07);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
           ctx.strokeStyle = `${lineBase} ${alpha})`;
-          ctx.lineWidth = 0.65;
-          ctx.stroke();
-        }
-      }
-
-      // Connect to mouse cursor if nearby
-      if (mouse.x !== null && mouse.y !== null) {
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
-          const alpha = (1 - dist / mouse.radius) * (isDark ? 0.18 : 0.14);
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `${lineBase} ${alpha})`;
-          ctx.lineWidth = 0.85;
+          ctx.lineWidth = 0.6;
           ctx.stroke();
         }
       }
@@ -223,21 +215,11 @@ function initTechMeshCanvas() {
     animationFrameId = requestAnimationFrame(renderMesh);
   }
 
-  // Global mouse interactivity across all sections
-  window.addEventListener("mousemove", (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  }, { passive: true });
-
-  document.addEventListener("mouseleave", () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
   window.addEventListener("scroll", () => {
     const curY = window.scrollY;
     scrollVelocity = Math.max(Math.min(curY - lastScrollY, 35), -35);
     lastScrollY = curY;
+    updateSectionOpacity();
   }, { passive: true });
 
   // Pause animation only when browser tab is hidden
@@ -483,15 +465,118 @@ function renderAbout(about, personal) {
   `;
 }
 
-// --- 3.3 Projects Section (Refined Editorial Cards) ---
+// --- 3.3 Projects Section (Refined Editorial Cards, Filtering & Spotlight) ---
+const PROJECT_FILTER_CATEGORIES = [
+  "All",
+  "Embedded Systems",
+  "Robotics",
+  "Electronics",
+  "IoT",
+  "FPGA",
+  "Signal Processing"
+];
+
+let activeProjectFilter = "All";
+
+function renderProjectFilters(projects) {
+  const filterContainer = document.getElementById("project-filters");
+  if (!filterContainer) return;
+
+  filterContainer.innerHTML = PROJECT_FILTER_CATEGORIES.map((category) => {
+    const isSelected = activeProjectFilter === category;
+    const count = category === "All"
+      ? projects.length
+      : projects.filter((p) => Array.isArray(p.filterCategories) && p.filterCategories.includes(category)).length;
+
+    return `
+      <button type="button"
+              role="tab"
+              aria-selected="${isSelected ? "true" : "false"}"
+              data-filter-category="${escapeHtml(category)}"
+              class="project-filter-btn ${isSelected ? "is-active" : ""}">
+        <span>${escapeHtml(category)}</span>
+        <span class="text-[10px] opacity-75">(${count})</span>
+      </button>
+    `;
+  }).join("");
+
+  if (!filterContainer.dataset.bound) {
+    filterContainer.dataset.bound = "true";
+
+    filterContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-filter-category]");
+      if (!btn) return;
+      const nextCategory = btn.getAttribute("data-filter-category");
+      if (nextCategory === activeProjectFilter) return;
+      activeProjectFilter = nextCategory;
+      renderProjects(portfolioData.projects);
+    });
+
+    filterContainer.addEventListener("keydown", (e) => {
+      const tabs = Array.from(filterContainer.querySelectorAll("[data-filter-category]"));
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
+
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        tabs[(idx + 1) % tabs.length].focus();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        tabs[(idx - 1 + tabs.length) % tabs.length].focus();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        tabs[0].focus();
+      } else if (e.key === "End") {
+        e.preventDefault();
+        tabs[tabs.length - 1].focus();
+      }
+    });
+  }
+}
+
+function bindProjectCardSpotlights(container) {
+  if (!container) return;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!finePointer || reducedMotion || container.dataset.spotlightBound) return;
+
+  container.dataset.spotlightBound = "true";
+  container.addEventListener("mousemove", (e) => {
+    const card = e.target.closest(".project-card-editorial");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+    card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+  }, { passive: true });
+}
+
 function renderProjects(projects) {
   const container = document.getElementById("projects-grid");
   if (!container) return;
 
-  container.innerHTML = projects
+  renderProjectFilters(projects);
+
+  const filteredProjects = activeProjectFilter === "All"
+    ? projects
+    : projects.filter((p) => Array.isArray(p.filterCategories) && p.filterCategories.includes(activeProjectFilter));
+
+  if (!filteredProjects.length) {
+    container.innerHTML = `
+      <div class="col-span-full card-static p-8 text-center space-y-3">
+        <p class="text-base font-heading font-semibold text-[var(--text-primary)]">No projects match this filter yet.</p>
+        <p class="text-sm text-[var(--text-secondary)]">Select another category or view all engineering projects.</p>
+        <button type="button" onclick="activeProjectFilter='All'; renderProjects(portfolioData.projects);"
+                class="project-filter-btn is-active">Show All Projects</button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filteredProjects
     .map((project) => {
       const coverSrc = project.cardImage || project.image;
-      const imageFit = project.imageFit === "contain" ? "object-contain" : "object-cover";
+      const isContain = project.imageFit === "contain";
+      const imageFit = isContain ? "object-contain" : "object-cover";
       const imagePosition = project.imagePosition || "center center";
       const categoryLabel = project.cardCategory || project.category || "";
       const badgeLabel = project.cardBadge || project.badge || "";
@@ -512,9 +597,10 @@ function renderProjects(projects) {
                  aria-label="${hasCustomPage ? 'Explore project' : 'View project details'}: ${escapeHtml(project.title)}"
                  onclick="if(!event.target.closest('a,button')) ${cardAction}"
                  onkeydown="if(event.key==='Enter'||event.key===' '){if(!event.target.closest('a,button')){event.preventDefault(); ${cardAction};}}">
-          <!-- Framed Cover Photograph (16:10, zero blurred sidebars, clean inner padding) -->
+          <!-- Framed Cover Photograph (16:10 consistent frame) -->
           <div class="project-thumb-outer">
             <div class="project-thumb-wrap">
+              ${isContain ? `<img src="${escapeHtml(coverSrc)}" alt="" aria-hidden="true" class="project-thumb-bg-blur" />` : ''}
               <img src="${escapeHtml(coverSrc)}"
                    alt="${escapeHtml(project.title)}"
                    loading="lazy"
@@ -524,7 +610,7 @@ function renderProjects(projects) {
           </div>
 
           <!-- Editorial Card Body -->
-          <div class="p-5 flex-1 flex flex-col justify-between">
+          <div class="p-5 flex-1 flex flex-col justify-between relative z-10">
             <div>
               <div class="flex items-center justify-between gap-2 min-h-[24px] mb-2">
                 <span class="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[var(--accent-primary)] leading-tight">
@@ -571,12 +657,14 @@ function renderProjects(projects) {
                   ${project.githubUrl ? `
                     <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer"
                        class="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--accent-primary)] transition-colors"
+                       aria-label="View ${escapeHtml(titleText)} source on GitHub"
                        title="View Source on GitHub">
                       ${getIconSvg("github", "w-4 h-4")}
                     </a>` : ''}
                   ${project.demoUrl ? `
                     <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer"
                        class="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--accent-primary)] transition-colors"
+                       aria-label="View live demonstration for ${escapeHtml(titleText)}"
                        title="Live Demonstration">
                       ${getIconSvg("external-link", "w-4 h-4")}
                     </a>` : ''}
@@ -588,9 +676,30 @@ function renderProjects(projects) {
       `;
     })
     .join("");
+
+  bindProjectCardSpotlights(container);
 }
 
 // --- 3.3b Engagements Section (Compact Photography Gallery) ---
+const ENGAGEMENT_CROP_MAP = {
+  "01-engex-2025": "center 24%",
+  "02-luminex-eees-night": "center 22%",
+  "03-ieee-iceeet-2026": "center 25%",
+  "04-icpc-sri-lanka-2025-26": "center 28%",
+  "05-perabots-2025": "center 32%",
+  "06-sauvc-2025": "center 32%",
+  "07-techno-2026": "center 45%",
+  "08-eeeraps-2025-and-career-fair": "center 24%",
+  "09-oaeg-agm-2024": "center 22%",
+  "10-electrolizer-25": "center 20%",
+  "11-ieee-iciis-2025": "center 35%",
+  "12-dharawa-26": "center 35%",
+  "13-supremesat-field-visit": "center 36%",
+  "14-oaeg-congregation": "center 30%",
+  "15-dharawa-25": "center 18%",
+  "16-ieee-student-branch-agm-2024-25": "center 22%"
+};
+
 function renderEngagements(engagements) {
   const container = document.getElementById("engagements-grid");
   if (!container || !Array.isArray(engagements)) return;
@@ -600,9 +709,10 @@ function renderEngagements(engagements) {
       const coverSrc = event.coverImage || (event.photos && event.photos[0] ? event.photos[0].src : "");
       const photoCount = event.photos && event.photos.length ? event.photos.length : 0;
       const countLabel = `${String(photoCount).padStart(2, "0")} Photo${photoCount === 1 ? "" : "s"}`;
+      const cropPos = event.coverPosition || ENGAGEMENT_CROP_MAP[event.id] || "center 30%";
 
       return `
-        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer border border-[var(--border-color)] hover:border-[var(--accent-primary)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+        <article class="card-glass overflow-hidden flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
                  data-engagement-id="${escapeHtml(event.id)}"
                  tabindex="0"
                  role="button"
@@ -610,12 +720,13 @@ function renderEngagements(engagements) {
                  aria-label="Open gallery: ${escapeHtml(event.title)}"
                  onclick="openEngagementModal('${event.id}')"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openEngagementModal('${event.id}');}">
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-[var(--bg-elevated)] border-b border-[var(--border-color)] flex items-center justify-center">
+          <div class="relative w-full aspect-[16/10] overflow-hidden bg-[var(--bg-secondary)] border-b border-[var(--border-color)] flex items-center justify-center">
             ${coverSrc ? `
               <img src="${coverSrc}"
                    alt="${escapeHtml(event.title)}"
                    loading="lazy"
-                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                   style="object-position: ${escapeHtml(cropPos)};"
+                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                    onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');" />
               <div class="hidden flex-col items-center justify-center gap-1.5 text-[var(--text-muted)]">
                 <svg class="w-7 h-7 text-[var(--accent-primary)]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -648,7 +759,7 @@ function renderExperiences(experiences) {
   renderEngagements(experiences);
 }
 
-// --- 3.4 Achievements Section (Clickable Photo-First Card Grid) ---
+// --- 3.4 Achievements Section (Balanced 2x2 Milestones Grid) ---
 function renderAchievements(achievements) {
   const container = document.getElementById("achievements-timeline");
   if (!container) return;
@@ -659,70 +770,61 @@ function renderAchievements(achievements) {
         ? item.photos
         : (item.coverImage ? [item.coverImage] : []);
       const coverSrc = item.coverImage || photos[0] || "assets/images/project-robotics.svg";
+      const cropPos = item.coverPosition || "center 30%";
       const photoCount = photos.length;
 
       return `
-        <article class="project-card-interactive overflow-hidden flex flex-col group cursor-pointer"
+        <article class="achievement-card group cursor-pointer"
                  tabindex="0"
                  role="button"
                  aria-haspopup="dialog"
                  aria-label="View award photos: ${escapeHtml(item.title)}"
                  onclick="openAchievementModal(${index})"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openAchievementModal(${index});}">
-          <!-- Cover Image (object-contain + ambient blur fill) -->
-          <div class="relative w-full aspect-[16/10] overflow-hidden bg-slate-950 border-b border-[var(--border-color)] flex items-center justify-center">
-            <img
-              src="${coverSrc}"
-              alt=""
-              aria-hidden="true"
-              class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-75 brightness-75 pointer-events-none select-none"
-            />
+          <!-- Landscape Cover Photo Frame -->
+          <div class="achievement-photo-frame">
             <img
               src="${coverSrc}"
               alt="${escapeHtml(item.title)}"
               loading="lazy"
-              class="relative z-10 w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+              style="object-position: ${escapeHtml(cropPos)};"
               onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';"
             />
-            <!-- Badge + Year overlay -->
-            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-20">
-              <span class="px-2.5 py-1 rounded-md bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-highlight)] text-xs font-mono text-[var(--accent-primary)] font-semibold leading-tight shadow-sm">
+            <!-- Scrimmed Ranking Badge (Top Left, High Contrast) -->
+            <div class="absolute top-3 left-3 z-20">
+              <span class="achievement-badge-scrim">
                 ${escapeHtml(item.badge)}
               </span>
-              ${item.year ? `
-                <span class="px-2.5 py-1 rounded-md bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--text-muted)] leading-tight shadow-sm">
-                  ${escapeHtml(item.year)}
-                </span>` : ''}
             </div>
 
             ${photoCount > 0 ? `
-              <div class="absolute bottom-3 right-3 z-20 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1">
-                <svg class="w-3 h-3 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <div class="achievement-badge-scrim absolute bottom-3 right-3 z-20 !px-2.5 !py-1 !text-[11px] !border-white/15">
+                <svg class="w-3.5 h-3.5 text-[var(--accent-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span>${photoCount} photo${photoCount > 1 ? 's' : ''}</span>
               </div>` : ''}
           </div>
 
-          <!-- Compact Card Body -->
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3 text-left">
+          <!-- Editorial Milestone Content -->
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4 text-left">
             <div>
-              ${item.issuer ? `
-                <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] leading-snug mb-1">
-                  ${escapeHtml(item.issuer)}
-                </p>` : ''}
-              <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
+              <h3 class="text-lg sm:text-[19px] font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
                 ${escapeHtml(item.title)}
               </h3>
+              ${item.issuer ? `
+                <p class="text-xs font-medium text-[var(--accent-primary)] mt-1.5 leading-snug">
+                  ${escapeHtml(item.issuer)}
+                </p>` : ''}
               ${item.description ? `
-                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 leading-relaxed line-clamp-2">
+                <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed">
                   ${escapeHtml(item.description)}
                 </p>` : ''}
             </div>
 
-            <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono">
-              <span class="text-[var(--text-muted)]">${escapeHtml(item.year || 'Award')}</span>
-              <span class="text-[var(--accent-primary)] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            <div class="pt-3.5 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono">
+              <span class="text-[var(--text-muted)] font-semibold">${escapeHtml(item.year || 'Award')}</span>
+              <span class="text-[var(--accent-primary)] font-semibold font-body inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
                 <span>View Photos</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                <span aria-hidden="true">&rarr;</span>
               </span>
             </div>
           </div>
@@ -732,66 +834,95 @@ function renderAchievements(achievements) {
     .join("");
 }
 
-// --- 3.5 Experience & Leadership Section ---
+// --- 3.5 Experience & Leadership Section (Vertical Professional Timeline) ---
+function getOrgIconName(type) {
+  const t = (type || "").toLowerCase();
+  if (t.includes("executive") || t.includes("society")) return "zap";
+  if (t.includes("academic")) return "book-open";
+  if (t.includes("engineering")) return "cpu";
+  return "layers";
+}
+
 function renderExperience(experience) {
   const container = document.getElementById("experience-list");
   if (!container) return;
 
   container.innerHTML = experience
     .map((exp) => {
-      const skillsHtml = exp.skills
-        .map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`)
+      const skillsHtml = (exp.skills || [])
+        .map((s) => `<span class="skill-chip-refined">${escapeHtml(s)}</span>`)
         .join("");
 
+      const iconName = getOrgIconName(exp.type);
+
       return `
-        <div class="card-static p-6 sm:p-7 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border-color)] pb-4">
-            <div class="space-y-1">
-              <span class="inline-block px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)] mb-1">
-                ${escapeHtml(exp.type)}
+        <article class="exp-timeline-item">
+          <span class="exp-timeline-marker" aria-hidden="true"></span>
+
+          <div class="card-static p-5 sm:p-6 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="exp-org-badge">
+                    <span class="text-[var(--accent-primary)]">${getIconSvg(iconName, "w-3.5 h-3.5")}</span>
+                    <span>${escapeHtml(exp.type)}</span>
+                  </span>
+                </div>
+                <h3 class="text-lg sm:text-[19px] font-bold font-heading text-[var(--text-primary)] leading-snug">
+                  ${escapeHtml(exp.role)}
+                </h3>
+                <p class="text-sm font-semibold text-[var(--accent-primary)]">
+                  ${escapeHtml(exp.organization)}
+                  <span class="text-[var(--text-muted)] font-normal">&middot; ${escapeHtml(exp.location)}</span>
+                </p>
+              </div>
+
+              <span class="text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] w-fit shrink-0">
+                ${escapeHtml(exp.period)}
               </span>
-              <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)] leading-snug">
-                ${escapeHtml(exp.role)}
-              </h3>
-              <p class="text-sm font-semibold text-[var(--accent-primary)]">
-                ${escapeHtml(exp.organization)} <span class="text-[var(--text-muted)] font-normal">&bull; ${escapeHtml(exp.location)}</span>
-              </p>
             </div>
-            <span class="text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded bg-[var(--bg-elevated)] border border-[var(--border-color)] w-fit shrink-0">
-              ${escapeHtml(exp.period)}
-            </span>
+
+            <p class="text-sm text-[var(--text-secondary)] max-w-[74ch] leading-relaxed">
+              ${escapeHtml(exp.description)}
+            </p>
+
+            ${Array.isArray(exp.points) && exp.points.length ? `
+              <ul class="space-y-1.5 text-xs sm:text-[13.5px] text-[var(--text-secondary)] max-w-[74ch] leading-relaxed">
+                ${exp.points.slice(0, 3).map((pt) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[var(--accent-primary)] mt-1 text-[10px]" aria-hidden="true">&#9670;</span>
+                    <span>${escapeHtml(pt)}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            ` : ''}
+
+            ${skillsHtml ? `
+              <div class="exp-skills-row pt-1">
+                ${skillsHtml}
+              </div>
+            ` : ''}
           </div>
-
-          <p class="text-sm sm:text-[15px] font-normal text-[var(--text-secondary)] max-w-[70ch] leading-relaxed">
-            ${escapeHtml(exp.description)}
-          </p>
-
-          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm font-normal text-[var(--text-secondary)] max-w-[70ch] leading-relaxed">
-            ${exp.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
-          </ul>
-
-          <div class="pt-2">
-            <p class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">Technologies &amp; Competencies</p>
-            <div class="flex flex-wrap gap-1.5">
-              ${skillsHtml}
-            </div>
-          </div>
-        </div>
+        </article>
       `;
     })
     .join("");
 }
 
-// --- 3.6 Volunteering Section (Editorial Feature Cards) ---
+// --- 3.6 Volunteering Section (Alternating Editorial Feature Cards) ---
 function renderVolunteering(volunteering) {
   const container = document.getElementById("volunteering-grid");
   if (!container) return;
 
   container.innerHTML = volunteering
-    .map((item) => {
+    .map((item, index) => {
       const kicker = item.number
         ? `${escapeHtml(item.number)} — ${escapeHtml(item.category || "")}`
         : escapeHtml(item.category || "");
+
+      const flipOnDesktop = index % 2 === 1;
+      const imageOrderClass = flipOnDesktop ? "order-1 lg:order-2" : "order-1 lg:order-1";
+      const textOrderClass = flipOnDesktop ? "order-2 lg:order-1" : "order-2 lg:order-2";
 
       const textContent = `
         <span class="text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--accent-primary)] font-semibold mb-3">
@@ -811,7 +942,7 @@ function renderVolunteering(volunteering) {
         <div>
           <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold group-hover:bg-[var(--accent-primary)] group-hover:text-slate-950 transition-all">
             <span>${escapeHtml(item.ctaLabel || 'Explore My Journey')}</span>
-            <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+            <span aria-hidden="true" class="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
           </span>
         </div>
       `;
@@ -831,7 +962,7 @@ function renderVolunteering(volunteering) {
         <a href="${escapeHtml(item.href || '#')}"
            class="group block card-glass overflow-hidden border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-all duration-300">
           <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div class="lg:col-span-6 relative overflow-hidden bg-[var(--bg-elevated)] h-[240px] sm:h-[290px] lg:h-[330px]">
+            <div class="lg:col-span-6 ${imageOrderClass} relative overflow-hidden bg-[var(--bg-secondary)] h-[240px] sm:h-[290px] lg:h-[340px]">
               <img src="${escapeHtml(item.coverImage)}"
                    alt="${escapeHtml(item.coverAlt || item.title)}"
                    loading="lazy"
@@ -839,7 +970,7 @@ function renderVolunteering(volunteering) {
                    class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
             </div>
 
-            <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
+            <div class="lg:col-span-6 ${textOrderClass} p-7 sm:p-10 flex flex-col justify-center">
               ${textContent}
             </div>
           </div>
@@ -849,7 +980,31 @@ function renderVolunteering(volunteering) {
     .join("");
 }
 
-// --- 3.7 Skills & Memberships Section (Grouped Chips & Professional Affiliations) ---
+// --- 3.7 Skills & Memberships Section (Refined Tool Chips & Affiliations) ---
+function getToolBadgeHtml(skillName) {
+  const s = (skillName || "").toLowerCase();
+  const badges = [
+    { match: "kicad", code: "Ki", color: "#314CB0" },
+    { match: "altium", code: "AD", color: "#A5915F" },
+    { match: "matlab", code: "ML", color: "#E16737" },
+    { match: "fusion 360", code: "F3", color: "#E06B26" },
+    { match: "python", code: "Py", color: "#3776AB" },
+    { match: "vivado", code: "Vi", color: "#C83E4D" },
+    { match: "verilog", code: "HDL", color: "#0D9488" },
+    { match: "embedded c", code: "C", color: "#4B6EAF" },
+    { match: "c++", code: "C++", color: "#00599C" },
+    { match: "git", code: "Git", color: "#F05032" },
+    { match: "linux", code: "Sh", color: "#64748B" },
+    { match: "autocad", code: "CAD", color: "#E51937" },
+    { match: "proteus", code: "Pr", color: "#2563EB" }
+  ];
+  const found = badges.find((b) => s.includes(b.match));
+  if (found) {
+    return `<span class="inline-flex items-center justify-center min-w-[1.25rem] h-[1.15rem] px-1 rounded text-[9px] font-mono font-bold text-white shrink-0" style="background:${found.color};">${found.code}</span>`;
+  }
+  return `<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] shrink-0" aria-hidden="true"></span>`;
+}
+
 function renderSkills(skills) {
   const container = document.getElementById("skills-grid");
   if (!container) return;
@@ -858,8 +1013,8 @@ function renderSkills(skills) {
     .map((group) => {
       const chipsHtml = group.items
         .map((skill) => `
-          <span class="skill-chip">
-            <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]"></span>
+          <span class="skill-chip-refined">
+            ${getToolBadgeHtml(skill)}
             <span>${escapeHtml(skill)}</span>
           </span>
         `)
@@ -868,12 +1023,12 @@ function renderSkills(skills) {
       return `
         <div class="card-glass p-6 space-y-4">
           <div class="flex items-center gap-3 border-b border-[var(--border-color)] pb-3">
-            <div class="p-2.5 rounded-lg bg-[var(--accent-subtle)] text-[var(--accent-primary)]">
-              ${getIconSvg(group.icon, "w-5 h-5")}
+            <div class="p-2 rounded-lg bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+              ${getIconSvg(group.icon, "w-4 h-4")}
             </div>
             <div>
-              <h3 class="text-lg font-bold font-heading text-[var(--text-primary)]">${escapeHtml(group.category)}</h3>
-              <p class="text-xs text-[var(--text-muted)]">${escapeHtml(group.description)}</p>
+              <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] leading-snug">${escapeHtml(group.category)}</h3>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">${escapeHtml(group.description)}</p>
             </div>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
@@ -1073,21 +1228,13 @@ function renderFooter(personal) {
   const container = document.getElementById("footer-content");
   if (!container) return;
 
-  const currentYear = new Date().getFullYear();
-
   container.innerHTML = `
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-muted)]">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)]"></span>
-        <span>&copy; ${currentYear} ${escapeHtml(personal.fullName || personal.name)}. All Engineering Rights Reserved.</span>
-      </div>
-      <div class="flex items-center gap-6">
-        <span>Static GitHub Pages Architecture</span>
-        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-[var(--accent-primary)] hover:underline flex items-center gap-1">
-          <span>Back to top</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-        </button>
-      </div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-body text-[var(--text-muted)]">
+      <span>&copy; 2026 Sithum Vitharana. All rights reserved.</span>
+      <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1.5 font-medium">
+        <span>Back to top</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+      </button>
     </div>
   `;
 }
@@ -2689,17 +2836,46 @@ function initNavbarAndScrollSpy() {
   const mobileMenu = document.getElementById("mobile-menu");
   const navLinks = document.querySelectorAll(".nav-link");
   const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+  const indicator = document.getElementById("nav-active-indicator");
+  const progressBar = document.getElementById("scroll-progress-bar");
   const sections = document.querySelectorAll("section[id]");
+  let currentActiveId = "hero";
 
-  // Sticky Navbar blur on scroll
+  function moveNavIndicator(activeLink) {
+    if (!indicator) return;
+    if (!activeLink || !activeLink.offsetParent) {
+      indicator.style.opacity = "0";
+      return;
+    }
+    indicator.style.opacity = "1";
+    indicator.style.width = `${activeLink.offsetWidth}px`;
+    indicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+  }
+
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    progressBar.style.width = `${pct.toFixed(2)}%`;
+  }
+
+  // Sticky Navbar frosted glass + scroll progress bar
+  let ticking = false;
   window.addEventListener("scroll", () => {
-    if (window.scrollY > 30) {
-      navbar.classList.add("shadow-md", "bg-[var(--navbar-bg)]", "backdrop-blur-md");
+    if (window.scrollY > 24) {
+      navbar.classList.add("shadow-sm", "bg-[var(--navbar-bg)]", "backdrop-blur-md");
       navbar.classList.remove("bg-transparent");
     } else {
-      navbar.classList.remove("shadow-md");
+      navbar.classList.remove("shadow-sm");
     }
-  });
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateScrollProgress();
+        ticking = false;
+      });
+    }
+  }, { passive: true });
 
   // Mobile Menu Toggle
   if (mobileToggle && mobileMenu) {
@@ -2719,7 +2895,7 @@ function initNavbarAndScrollSpy() {
   // Active Section ScrollSpy using IntersectionObserver
   const observerOptions = {
     root: null,
-    rootMargin: "-20% 0px -70% 0px",
+    rootMargin: "-22% 0px -65% 0px",
     threshold: 0
   };
 
@@ -2727,6 +2903,7 @@ function initNavbarAndScrollSpy() {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const activeId = entry.target.getAttribute("id");
+        currentActiveId = activeId;
         updateActiveNavLinks(activeId);
       }
     });
@@ -2734,16 +2911,37 @@ function initNavbarAndScrollSpy() {
 
   sections.forEach((sec) => spyObserver.observe(sec));
 
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetId = (link.getAttribute("href") || "").replace("#", "");
+      if (targetId) {
+        currentActiveId = targetId;
+        updateActiveNavLinks(targetId);
+      }
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    const activeLink = Array.from(navLinks).find(
+      (link) => link.getAttribute("href") === `#${currentActiveId}`
+    );
+    moveNavIndicator(activeLink);
+    updateScrollProgress();
+  });
+
   function updateActiveNavLinks(id) {
+    let matchedLink = null;
     navLinks.forEach((link) => {
       if (link.getAttribute("href") === `#${id}`) {
-        link.classList.add("text-[var(--accent-primary)]", "font-semibold");
+        link.classList.add("is-active", "text-[var(--accent-primary)]", "font-semibold");
         link.classList.remove("text-[var(--text-secondary)]");
+        matchedLink = link;
       } else {
-        link.classList.remove("text-[var(--accent-primary)]", "font-semibold");
+        link.classList.remove("is-active", "text-[var(--accent-primary)]", "font-semibold");
         link.classList.add("text-[var(--text-secondary)]");
       }
     });
+    moveNavIndicator(matchedLink);
 
     mobileNavLinks.forEach((link) => {
       if (link.getAttribute("href") === `#${id}`) {
@@ -2755,6 +2953,8 @@ function initNavbarAndScrollSpy() {
       }
     });
   }
+
+  updateScrollProgress();
 }
 
 /* ==============================================================================
@@ -2773,7 +2973,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
   );
 
   elements.forEach((el) => revealObserver.observe(el));
