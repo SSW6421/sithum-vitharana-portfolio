@@ -1,0 +1,61 @@
+{
+  "cover": "photos/01.jpg",
+  "hero": "photos/01.jpg",
+  "photos": [
+    {
+      "file": "photos/01.jpg",
+      "original_filename": "WhatsApp Image 2026-12-01 at 07.17.59 (1).jpeg",
+      "original_upload_order": 4,
+      "placement": "Hero and volunteering feature cover",
+      "alt": "Ananda College lifesaving uniform overlooking a reservoir.",
+      "caption": "Watching over the water.",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "0737c4a4f4a8bf8d6a12d1de669e5c879c7a6df9b116f59837792c39ad4a58ca"
+    },
+    {
+      "file": "photos/02.jpg",
+      "original_filename": "WhatsApp Image 2026-12-01 at 07.17.58 (1).jpeg",
+      "original_upload_order": 2,
+      "placement": "Surf lifesaving and coastal service",
+      "alt": "Two surf lifesavers in yellow uniforms holding red rescue floats.",
+      "caption": "Surf lifesaving — prepared to serve.",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "5da620d2ef7e4b93ee23150f93e7c7df79f7670719368856563c63a220c9be81"
+    },
+    {
+      "file": "photos/03.jpg",
+      "original_filename": "WhatsApp Image 2026-12-01 at 07.17.59.jpeg",
+      "original_upload_order": 5,
+      "placement": "Poson programme — featured wide image",
+      "alt": "Lifesaving volunteers overlooking a busy bathing area.",
+      "caption": "Looking out for the community during Poson.",
+      "width": 770,
+      "height": 415,
+      "sha256": "e69ae3433c79dcd064bdb25354e71d98ee5d1ec9b15144adc5740dc5e2bd2fa9"
+    },
+    {
+      "file": "photos/04.jpg",
+      "original_filename": "WhatsApp Image 2026-12-01 at 07.17.57.jpeg",
+      "original_upload_order": 1,
+      "placement": "Poson programme — supporting image",
+      "alt": "Two red-uniformed volunteers watching people in the water, with a yellow rescue float.",
+      "caption": "Vigilance along the water’s edge.",
+      "width": 583,
+      "height": 343,
+      "sha256": "7e238d03684d16a88394985a403ed1d1b0400a8fc0d269ad21a34798ce038014"
+    },
+    {
+      "file": "photos/05.jpg",
+      "original_filename": "WhatsApp Image 2026-12-01 at 07.17.58.jpeg",
+      "original_upload_order": 3,
+      "placement": "Poson programme — supporting collage",
+      "alt": "Two-panel image showing police and Sri Lanka Life Saving volunteers monitoring bathing areas.",
+      "caption": "A shared commitment to public water safety.",
+      "width": 770,
+      "height": 659,
+      "sha256": "1bd90410040dd321a42b3a9e6c3cd4ae398a3cc319bef874cc47c55529c22b0b"
+    }
+  ]
+}

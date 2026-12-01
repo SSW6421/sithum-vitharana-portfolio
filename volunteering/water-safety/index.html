@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serving to Save Lives | Lifesaving &amp; Water Safety | Sithum Vitharana</title>
+  <meta name="description" content="Three years of surf lifesaving, Coast Guard duties, Poson Safety Programme service in Anuradhapura, and ILS lifesaving qualifications." />
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../stem-outreach/stem.css" />
+  <link rel="stylesheet" href="water-safety.css" />
+  <script>document.documentElement.classList.add('stem-doc-page');</script>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+
+<body class="stem-page ws-page">
+
+  <!-- Interactive Tech Mesh Canvas Background -->
+  <canvas id="tech-mesh-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Main Portfolio Navigation -->
+  <header id="main-navbar">
+    <div>
+      <a href="../../index.html#hero" aria-label="Sithum Vitharana Portfolio Home">
+        <div class="stem-brand-mark">SV</div>
+        <span class="stem-brand">SITHUM VITHARANA</span>
+      </a>
+
+      <nav class="stem-nav-links" aria-label="Main Navigation">
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#achievements">Achievements</a>
+        <a href="../../index.html#experience">Experience</a>
+        <a href="../../index.html#volunteering" class="is-active">Volunteering</a>
+        <a href="../../index.html#engagements">Engagements</a>
+        <a href="../../index.html#skills">Skills</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+
+      <div class="stem-nav-actions">
+        <button type="button" class="theme-toggle stem-icon-btn" aria-label="Toggle theme">
+          <span class="theme-icon flex items-center justify-center"></span>
+        </button>
+
+        <a href="../../assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" rel="noopener noreferrer" class="stem-cv-btn">
+          <span>CV.PDF</span>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </a>
+
+        <button type="button" id="mobile-menu-toggle" class="stem-icon-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden">
+      <nav aria-label="Mobile Navigation">
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#achievements">Achievements</a>
+        <a href="../../index.html#experience">Experience</a>
+        <a href="../../index.html#volunteering" class="is-active">Volunteering</a>
+        <a href="../../index.html#engagements">Engagements</a>
+        <a href="../../index.html#skills">Skills</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Compact Sticky Chapter Navigation -->
+  <nav class="stem-subnav" aria-label="Story Sections">
+    <div class="stem-subnav-inner">
+      <div class="stem-subnav-links">
+        <a href="#coastal-service">01 Coastal Service</a>
+        <a href="#poson-programme">02 Poson</a>
+        <a href="#qualifications">03 Qualifications</a>
+        <a href="#reflection">04 Reflection</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =======================================================================
+         COMPACT PHOTOGRAPHIC HERO
+         ======================================================================= -->
+    <section class="stem-hero">
+      <div class="stem-wrap">
+        <a href="../../index.html#volunteering" class="stem-back-link">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Volunteering</span>
+        </a>
+
+        <div class="stem-hero-grid">
+          <div>
+            <p class="stem-kicker">SERVING THE COMMUNITY / LIFESAVING &amp; WATER SAFETY</p>
+            <h1>Serving to <span class="stem-accent">Save Lives.</span></h1>
+
+            <div class="stem-prose">
+              <p>
+                Some of the most meaningful responsibilities I have taken on have had nothing to do with engineering. For three years, I served as a surf lifesaver, carrying out Coast Guard duties and supporting community water safety. Those experiences taught me that being there for someone, especially when they need help the most, can be one of the most meaningful ways to serve.
+              </p>
+            </div>
+          </div>
+
+          <div class="stem-photo-frame ws-hero-photo" data-photo-file="01.jpg" tabindex="0" role="button" aria-label="Open photograph: Watching over the water">
+            <img src="../../assets/images/volunteering/water-safety/photos/01.jpg" width="1254" height="1254" alt="Ananda College lifesaving uniform overlooking a reservoir." />
+            <span class="stem-photo-caption-hover">Watching over the water.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         THREE ACHIEVEMENT HIGHLIGHTS
+         ======================================================================= -->
+    <section class="stem-highlights" aria-label="Lifesaving Highlights">
+      <div class="stem-wrap">
+        <div class="stem-highlights-grid">
+          <div class="stem-highlight-item stem-reveal">
+            <div class="stem-highlight-value">3 years</div>
+            <div class="stem-highlight-label">Surf lifesaving service</div>
+          </div>
+          <div class="stem-highlight-item stem-reveal">
+            <div class="stem-highlight-value">10+ lives</div>
+            <div class="stem-highlight-label">Saved together with my team</div>
+          </div>
+          <div class="stem-highlight-item stem-reveal">
+            <div class="stem-highlight-value">4 qualifications</div>
+            <div class="stem-highlight-label">Lifesaving certifications completed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         01 / COASTAL SERVICE
+         ======================================================================= -->
+    <section id="coastal-service" class="stem-chapter">
+      <div class="stem-wrap">
+        <div class="ws-coastal-grid">
+          <div class="stem-reveal">
+            <div class="stem-chapter-head">
+              <p class="stem-eyebrow">01 / COASTAL SERVICE</p>
+              <h2>Ready When It Matters</h2>
+            </div>
+
+            <div class="stem-prose">
+              <p>
+                My time in surf lifesaving taught me to remain alert, disciplined and calm under pressure. Working alongside fellow lifesavers, I learned the importance of preparedness, trust and shared responsibility. During my years of duty, I was part of teams that <strong>helped save more than ten lives</strong>.
+              </p>
+              <p>
+                Each rescue was a reminder that no one serves alone. Behind every successful response are people who train together, trust one another and are ready to act when needed.
+              </p>
+            </div>
+          </div>
+
+          <figure class="ws-figure stem-reveal">
+            <div class="stem-photo-frame" data-photo-file="02.jpg" tabindex="0" role="button" aria-label="Open photograph: Surf lifesaving — prepared to serve">
+              <img src="../../assets/images/volunteering/water-safety/photos/02.jpg" width="1448" height="1086" loading="lazy" alt="Two surf lifesavers in yellow uniforms holding red rescue floats." />
+              <span class="stem-photo-caption-hover">Surf lifesaving &mdash; prepared to serve.</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         02 / COMMUNITY WATER SAFETY — POSON SAFETY PROGRAMME
+         ======================================================================= -->
+    <section id="poson-programme" class="stem-chapter">
+      <div class="stem-wrap">
+        <div class="stem-reveal">
+          <div class="stem-chapter-head">
+            <p class="stem-eyebrow">02 / COMMUNITY WATER SAFETY</p>
+            <h2>Poson Safety Programme &mdash; Anuradhapura</h2>
+          </div>
+
+          <div class="stem-prose">
+            <p>
+              I volunteered at the <strong>AIA Poson Safety Programme</strong> in collaboration with <strong>Sri Lanka Life Saving</strong>, supporting the safety of pilgrims visiting Anuradhapura during the Poson festival. Lifesaving teams monitor lakes and reservoirs where large numbers of visitors gather to bathe, helping to prevent drowning incidents and support those in difficulty.
+            </p>
+            <p>
+              Being part of this collective effort helped me appreciate the importance of community service on a much wider scale. It was a responsibility made possible by the dedication of many volunteers and partner organisations.
+            </p>
+          </div>
+
+          <a href="https://www.aialife.com.lk/en/about-us/aia-poson-safety-programme" target="_blank" rel="noopener noreferrer" class="ws-poson-link">
+            <span>About AIA Poson Safety Programme</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+
+        <div class="ws-poson-gallery stem-reveal">
+          <button type="button" class="ws-poson-tile" data-photo-file="03.jpg" aria-label="Open photograph: Looking out for the community during Poson">
+            <img src="../../assets/images/volunteering/water-safety/photos/03.jpg" width="770" height="415" loading="lazy" alt="Lifesaving volunteers overlooking a busy bathing area." />
+            <span class="stem-photo-caption-hover">Looking out for the community during Poson.</span>
+          </button>
+
+          <div class="ws-poson-pair">
+            <button type="button" class="ws-poson-tile" style="flex: 1.6997 1 0%;" data-photo-file="04.jpg" aria-label="Open photograph: Vigilance along the water’s edge">
+              <img src="../../assets/images/volunteering/water-safety/photos/04.jpg" width="583" height="343" loading="lazy" alt="Two red-uniformed volunteers watching people in the water, with a yellow rescue float." />
+              <span class="stem-photo-caption-hover">Vigilance along the water&rsquo;s edge.</span>
+            </button>
+
+            <button type="button" class="ws-poson-tile ws-poson-tile-contain" style="flex: 1.1684 1 0%;" data-photo-file="05.jpg" aria-label="Open photograph: A shared commitment to public water safety">
+              <img src="../../assets/images/volunteering/water-safety/photos/05.jpg" width="770" height="659" loading="lazy" alt="Two-panel image showing police and Sri Lanka Life Saving volunteers monitoring bathing areas." />
+              <span class="stem-photo-caption-hover">A shared commitment to public water safety.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         03 / TRAINING & QUALIFICATIONS
+         ======================================================================= -->
+    <section id="qualifications" class="stem-chapter">
+      <div class="stem-wrap">
+        <div class="stem-reveal">
+          <div class="stem-chapter-head">
+            <p class="stem-eyebrow">03 / TRAINING &amp; QUALIFICATIONS</p>
+            <h2>Trained to Serve</h2>
+          </div>
+
+          <div class="stem-prose">
+            <p>
+              My journey in lifesaving was built on both theoretical knowledge and practical skills. I completed four qualifications under the <strong>International Life Saving Federation (ILS)</strong> certification framework, undertaking written examinations, swimming and practical lifesaving assessments, and first-aid training.
+            </p>
+          </div>
+
+          <div class="ws-qual-grid">
+            <div class="ws-qual-item">
+              <h3 class="ws-qual-name">ILS Junior Lifesaver Certificate</h3>
+              <div class="ws-qual-level">Junior Lifesaver</div>
+            </div>
+            <div class="ws-qual-item">
+              <h3 class="ws-qual-name">ILS Lifesaver Certificate</h3>
+              <div class="ws-qual-level">Intermediate Lifesaver</div>
+            </div>
+            <div class="ws-qual-item">
+              <h3 class="ws-qual-name">ILS Pool Lifeguard Certificate</h3>
+              <div class="ws-qual-level">Pool Bronze Medalist</div>
+            </div>
+            <div class="ws-qual-item">
+              <h3 class="ws-qual-name">ILS Surf Lifeguard Certificate</h3>
+              <div class="ws-qual-level">Bronze Medalist</div>
+            </div>
+          </div>
+
+          <div class="ws-beyond-training">
+            <h3>Beyond training</h3>
+            <p>
+              I also represented Ananda College at lifesaving meets, competing in the 800 m run, relay events and beach flags. These experiences strengthened my endurance, discipline and appreciation of teamwork.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         04 / REFLECTION
+         ======================================================================= -->
+    <section id="reflection" class="stem-chapter">
+      <div class="stem-wrap">
+        <div class="stem-reveal">
+          <div class="stem-chapter-head">
+            <p class="stem-eyebrow">04 / REFLECTION</p>
+            <h2>The Responsibility of Being There</h2>
+          </div>
+
+          <div class="stem-prose">
+            <p>
+              Lifesaving taught me that strength is not only measured by physical ability, but also by the willingness to take responsibility for someone else&rsquo;s wellbeing. The moments I shared with my team remain some of the most meaningful experiences of my life.
+            </p>
+          </div>
+
+          <blockquote class="ws-reflection-quote">
+            &ldquo;Service is not always about being seen. Sometimes it is about being present, prepared and willing to help.&rdquo;
+          </blockquote>
+
+          <div class="stem-bottom-nav">
+            <a href="../../index.html#volunteering" class="stem-back-link" style="margin-bottom:0;">
+              <span aria-hidden="true">&larr;</span>
+              <span>Back to Volunteering</span>
+            </a>
+
+            <a href="../stem-outreach/index.html" class="ws-next-link">
+              <span>Explore STEM Outreach</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="stem-footer">
+    <div class="stem-wrap">
+      &copy; Sithum Vitharana &middot; Serving to Save Lives
+    </div>
+  </footer>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div id="stem-lightbox" class="stem-lightbox hidden" role="dialog" aria-modal="true" aria-label="Photograph Viewer">
+    <div class="stem-lightbox-top">
+      <span id="stem-lightbox-counter" class="stem-lightbox-counter">01 / 05</span>
+      <button type="button" id="stem-lightbox-close" class="stem-lightbox-close" aria-label="Close photograph viewer">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="stem-lightbox-stage">
+      <button type="button" id="stem-lightbox-prev" class="stem-lightbox-arrow stem-lightbox-prev" aria-label="Previous photograph">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <img id="stem-lightbox-img" src="" alt="" />
+      <button type="button" id="stem-lightbox-next" class="stem-lightbox-arrow stem-lightbox-next" aria-label="Next photograph">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div id="stem-lightbox-caption" class="stem-lightbox-caption"></div>
+  </div>
+
+  <script src="manifest.js"></script>
+  <script src="../stem-outreach/page.js"></script>
+</body>
+</html>

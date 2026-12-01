@@ -5,60 +5,66 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-/* --- Theme CSS Variables (01 Mineral Teal) --- */
+/* --- Theme CSS Variables (Refined Mineral Charcoal & Teal) --- */
 :root {
   --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Accent Colors (Two-shade Teal: Deep Teal for readable links/text, Bright Turquoise for underlines/signal lines) */
-  --accent-primary: #006B63;
-  --accent-hover: #00544D;
-  --accent-line: #14B8A6;
-  --accent-subtle: rgba(0, 107, 99, 0.09);
-  --accent-glow: rgba(0, 107, 99, 0.18);
-  --accent-bar: #14B8A6;
-  
-  /* Light Mode Palette (Mist Grey / Soft Pearl / Ink / Deep Slate) */
-  --bg-main: #E6EBED;
-  --bg-card: #F2F5F5;
-  --bg-card-hover: #DCE4E7;
-  --bg-elevated: #DCE4E7;
-  --text-primary: #172429;
-  --text-secondary: #405159;
-  --text-muted: #5F7078;
-  --border-color: rgba(23, 36, 41, 0.10);
-  --border-highlight: rgba(0, 107, 99, 0.50);
-  --grid-color: rgba(23, 36, 41, 0.035);
-  --shadow-soft: 0 4px 20px -2px rgba(23, 36, 41, 0.06);
-  --navbar-bg: rgba(230, 235, 237, 0.88);
-  --canvas-particle: rgba(0, 107, 99, 0.35);
-  --canvas-line: rgba(23, 36, 41, 0.08);
+  /* Accent Colors */
+  --accent-primary: #087F75;
+  --accent-hover: #066961;
+  --accent-line: #087F75;
+  --accent-subtle: rgba(8, 127, 117, 0.08);
+  --accent-glow: rgba(8, 127, 117, 0.14);
+  --accent-bar: #087F75;
+
+  /* Light Mode Palette (Warm Editorial Neutral) */
+  --bg-main: #F2F4F3;
+  --bg-secondary: #E9EEEC;
+  --bg-card: #FFFFFF;
+  --bg-card-end: #F8FAF9;
+  --bg-card-hover: #F4F7F6;
+  --bg-elevated: #E9EEEC;
+  --text-primary: #182824;
+  --text-secondary: #536760;
+  --text-muted: #6B7F77;
+  --border-color: rgba(24, 40, 36, 0.10);
+  --border-highlight: rgba(8, 127, 117, 0.34);
+  --grid-color: rgba(24, 40, 36, 0.03);
+  --shadow-soft: 0 4px 20px -6px rgba(24, 40, 36, 0.07);
+  --card-gradient: linear-gradient(145deg, #FFFFFF 0%, #F7FAF9 100%);
+  --navbar-bg: rgba(242, 244, 243, 0.88);
+  --canvas-particle: rgba(8, 127, 117, 0.28);
+  --canvas-line: rgba(24, 40, 36, 0.06);
 }
 
-/* --- Dark Mode (Default Palette - Graphite & Slate) --- */
+/* --- Dark Mode (Layered Charcoal & Refined Teal) --- */
 html.dark {
-  --accent-primary: #62D8C9;
-  --accent-hover: #45C7B6;
-  --accent-line: #2DD4BF;
-  --accent-subtle: rgba(98, 216, 201, 0.11);
-  --accent-glow: rgba(98, 216, 201, 0.22);
-  --accent-bar: #2DD4BF;
+  --accent-primary: #42D6C5;
+  --accent-hover: #2AB5A7;
+  --accent-line: #2AB5A7;
+  --accent-subtle: rgba(66, 214, 197, 0.07);
+  --accent-glow: rgba(66, 214, 197, 0.16);
+  --accent-bar: #42D6C5;
 
-  --bg-main: #171C1E;
-  --bg-card: #202729;
-  --bg-card-hover: #262F32;
-  --bg-elevated: #283134;
-  --text-primary: #EFF3F2;
-  --text-secondary: #BECACD;
-  --text-muted: #829498;
-  --border-color: rgba(239, 243, 242, 0.09);
-  --border-highlight: rgba(98, 216, 201, 0.48);
-  --grid-color: rgba(239, 243, 242, 0.025);
-  --shadow-soft: 0 8px 32px -4px rgba(0, 0, 0, 0.35);
-  --navbar-bg: rgba(23, 28, 30, 0.88);
-  --canvas-particle: rgba(98, 216, 201, 0.60);
-  --canvas-line: rgba(98, 216, 201, 0.12);
+  --bg-main: #101517;
+  --bg-secondary: #141A1D;
+  --bg-card: #1A2023;
+  --bg-card-end: #151B1E;
+  --bg-card-hover: #1E262A;
+  --bg-elevated: #22292D;
+  --text-primary: #F1F5F4;
+  --text-secondary: #A7B4BA;
+  --text-muted: #7F9098;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(66, 214, 197, 0.28);
+  --grid-color: rgba(255, 255, 255, 0.02);
+  --shadow-soft: 0 8px 28px -10px rgba(0, 0, 0, 0.42);
+  --card-gradient: linear-gradient(145deg, #1C2326 0%, #151B1E 100%);
+  --navbar-bg: rgba(18, 23, 25, 0.88);
+  --canvas-particle: rgba(66, 214, 197, 0.36);
+  --canvas-line: rgba(66, 214, 197, 0.09);
 }
 
 /* --- Base & Reset --- */
@@ -91,7 +97,11 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Section Heading CV Style Underline */
+/* Section Heading (Refined Editorial Hierarchy) */
+.section-ambient {
+  background-image: radial-gradient(ellipse 52% 36% at 88% 0%, var(--accent-subtle), transparent 72%);
+}
+
 .section-title-wrap {
   display: inline-flex;
   flex-direction: column;
@@ -101,32 +111,25 @@ body {
 
 .section-title {
   font-family: var(--font-heading);
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  font-weight: 800;
-  font-size: 1.5rem;
-  line-height: 1.2;
-}
-
-@media (min-width: 768px) {
-  .section-title {
-    font-size: 1.875rem;
-  }
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  font-size: clamp(1.6875rem, 2.5vw, 2.375rem);
+  line-height: 1.18;
 }
 
 .section-title::after {
   content: '';
   display: block;
-  width: 48px;
-  height: 3px;
+  width: 38px;
+  height: 2.5px;
   background-color: var(--accent-line);
   margin-top: 0.65rem;
   border-radius: 2px;
-  transition: width 0.3s ease;
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .section-title-wrap:hover .section-title::after {
-  width: 80px;
+  width: 58px;
 }
 
 /* --- Full-Site Canvas Mesh Tech Animated Background --- */
@@ -279,48 +282,121 @@ body {
   box-shadow: 0 4px 16px -2px var(--accent-glow);
 }
 
-/* --- Glassmorphic / Matte Cards --- */
+/* --- Subtle Layered Surface Cards --- */
 .card-glass {
-  background-color: var(--bg-card);
+  background: var(--card-gradient, var(--bg-card));
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-radius: 1rem;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.25s ease, 
-              box-shadow 0.25s ease,
-              background-color 0.25s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease,
+              box-shadow 0.24s ease,
+              background-color 0.24s ease;
 }
 
 .card-glass:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--border-highlight);
-  box-shadow: 0 12px 30px -8px var(--accent-glow);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border-highlight);
 }
 
 /* Static card with no hover lift (for résumé / experience entries) */
 .card-static {
-  background-color: var(--bg-card);
+  background: var(--card-gradient, var(--bg-card));
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-soft);
   border-radius: 1rem;
 }
 
-/* Clickable project card: 160ms soft teal border highlight on hover or keyboard focus */
-.project-card-interactive {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-soft);
-  border-radius: 1rem;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+/* Projects Responsive Editorial Grid (1 / 2 / 3 / 4 columns) */
+.projects-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
 }
 
-.project-card-interactive:hover,
-.project-card-interactive:focus-visible {
+@media (min-width: 640px) {
+  .projects-grid-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-grid-layout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 26px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .projects-grid-layout {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 26px;
+  }
+}
+
+/* Refined Editorial Project Card */
+.project-card-editorial {
+  background: var(--card-gradient, var(--bg-card));
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 240ms ease,
+              box-shadow 240ms ease;
+}
+
+.project-card-editorial:hover {
+  transform: translateY(-4px);
   border-color: var(--border-highlight);
-  box-shadow: 0 0 0 1px var(--border-highlight), 0 10px 26px -10px var(--accent-glow);
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.38), 0 0 0 1px var(--border-highlight);
+}
+
+.project-card-editorial:focus-visible {
+  border-color: var(--border-highlight);
+  box-shadow: 0 0 0 2px var(--accent-primary), var(--shadow-soft);
   outline: none;
+}
+
+.project-thumb-outer {
+  padding: 10px 10px 0;
+}
+
+.project-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--bg-secondary, var(--bg-elevated));
+  border: 1px solid var(--border-color);
+}
+
+.project-thumb-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card-editorial:hover .project-thumb-img {
+  transform: scale(1.03);
+}
+
+.project-card-arrow {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card-editorial:hover .project-card-arrow {
+  transform: translateX(3.5px);
 }
 
 /* 05 Signal Line detail on selected project headings (drawn left-to-right over 600ms on scroll) */
@@ -466,6 +542,9 @@ textarea:focus-visible {
     transition: none !important;
   }
   .card-glass:hover,
+  .project-card-editorial:hover,
+  .project-card-editorial:hover .project-thumb-img,
+  .project-card-editorial:hover .project-card-arrow,
   .timeline-node:hover,
   .skill-chip:hover,
   .hero-portrait-frame:hover .hero-portrait-img {
@@ -474,7 +553,9 @@ textarea:focus-visible {
   .modal-backdrop,
   .modal-content-box,
   .project-gallery-img,
-  .project-card-interactive,
+  .project-card-editorial,
+  .project-thumb-img,
+  .project-card-arrow,
   .signal-line-path {
     transition: none !important;
   }

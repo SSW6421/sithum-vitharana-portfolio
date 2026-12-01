@@ -119,20 +119,20 @@ function initTechMeshCanvas() {
 
   function initParticles() {
     particles = [];
-    // Balanced density across full viewport
-    const particleCount = Math.floor((width * height) / 17000);
-    const count = Math.min(Math.max(particleCount, 30), 75);
+    // Restrained atmospheric density so content and photography take visual priority
+    const particleCount = Math.floor((width * height) / 26000);
+    const count = Math.min(Math.max(particleCount, 22), 54);
 
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        radius: Math.random() * 1.8 + 1.0,
-        pulseSpeed: Math.random() * 0.02 + 0.008,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        radius: Math.random() * 1.4 + 0.75,
+        pulseSpeed: Math.random() * 0.016 + 0.006,
         pulsePhase: Math.random() * Math.PI * 2,
-        depth: Math.random() * 0.5 + 0.5
+        depth: Math.random() * 0.45 + 0.45
       });
     }
   }
@@ -146,16 +146,16 @@ function initTechMeshCanvas() {
     scrollVelocity *= 0.88;
 
     const isDark = document.documentElement.classList.contains("dark");
-    const nodeBase = isDark ? "rgba(98, 216, 201," : "rgba(0, 107, 99,";
-    const lineBase = isDark ? "rgba(98, 216, 201," : "rgba(0, 107, 99,";
-    const maxDistance = 145;
+    const nodeBase = isDark ? "rgba(66, 214, 197," : "rgba(8, 127, 117,";
+    const lineBase = isDark ? "rgba(66, 214, 197," : "rgba(8, 127, 117,";
+    const maxDistance = 135;
 
     // Update & draw particles
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
 
       p.x += p.vx;
-      p.y += p.vy - scrollVelocity * 0.18 * p.depth;
+      p.y += p.vy - scrollVelocity * 0.14 * p.depth;
 
       // Wrap vertically when scrolling, bounce horizontally
       if (p.x < 0 || p.x > width) p.vx *= -1;
@@ -169,16 +169,16 @@ function initTechMeshCanvas() {
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist > 0 && dist < mouse.radius) {
           const force = (mouse.radius - dist) / mouse.radius;
-          p.x -= (dx / dist) * force * 1.15;
-          p.y -= (dy / dist) * force * 1.15;
+          p.x -= (dx / dist) * force * 0.9;
+          p.y -= (dy / dist) * force * 0.9;
         }
       }
 
       // Draw particle node with subtle pulse
       p.pulsePhase += p.pulseSpeed;
       const pulse = Math.sin(p.pulsePhase);
-      const currentRadius = Math.max(p.radius + pulse * 0.45, 0.75);
-      const nodeAlpha = (isDark ? 0.52 : 0.42) + pulse * 0.12;
+      const currentRadius = Math.max(p.radius + pulse * 0.35, 0.65);
+      const nodeAlpha = (isDark ? 0.30 : 0.24) + pulse * 0.08;
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
@@ -193,12 +193,12 @@ function initTechMeshCanvas() {
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         if (dist < maxDistance) {
-          const alpha = (1 - dist / maxDistance) * (isDark ? 0.19 : 0.13);
+          const alpha = (1 - dist / maxDistance) * (isDark ? 0.095 : 0.075);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
           ctx.strokeStyle = `${lineBase} ${alpha})`;
-          ctx.lineWidth = 0.9;
+          ctx.lineWidth = 0.65;
           ctx.stroke();
         }
       }
@@ -209,12 +209,12 @@ function initTechMeshCanvas() {
         const dy = p.y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < mouse.radius) {
-          const alpha = (1 - dist / mouse.radius) * (isDark ? 0.34 : 0.24);
+          const alpha = (1 - dist / mouse.radius) * (isDark ? 0.18 : 0.14);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.strokeStyle = `${lineBase} ${alpha})`;
-          ctx.lineWidth = 1.15;
+          ctx.lineWidth = 0.85;
           ctx.stroke();
         }
       }
@@ -483,21 +483,22 @@ function renderAbout(about, personal) {
   `;
 }
 
-// --- 3.3 Projects Section ---
+// --- 3.3 Projects Section (Refined Editorial Cards) ---
 function renderProjects(projects) {
   const container = document.getElementById("projects-grid");
   if (!container) return;
 
   container.innerHTML = projects
     .map((project) => {
-      const tagsHtml = project.tags
-        .slice(0, 4)
-        .map((tag) => `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-color)]">${escapeHtml(tag)}</span>`)
-        .join("");
-
-      const signalLineHtml = `<svg class="signal-line-svg" viewBox="0 0 220 14" aria-hidden="true">
-             <path class="signal-line-path" d="M0 9 L66 9 L72 9 L76 4 L81 12 L86 2 L91 11 L95 7 L99 9 L220 9" />
-           </svg>`;
+      const coverSrc = project.cardImage || project.image;
+      const imageFit = project.imageFit === "contain" ? "object-contain" : "object-cover";
+      const imagePosition = project.imagePosition || "center center";
+      const categoryLabel = project.cardCategory || project.category || "";
+      const badgeLabel = project.cardBadge || project.badge || "";
+      const titleText = project.cardTitle || project.title || "";
+      const summaryText = project.cardSummary || project.summary || "";
+      const highlightsText =
+        project.cardHighlights || (Array.isArray(project.tags) ? project.tags.slice(0, 3).join(" · ") : "");
 
       const hasCustomPage = Boolean(project.customPageUrl && project.customPageUrl.trim());
       const customUrl = hasCustomPage ? escapeHtml(project.customPageUrl.trim()) : "";
@@ -506,68 +507,76 @@ function renderProjects(projects) {
         : `openProjectModal('${project.id}')`;
 
       return `
-        <article class="project-card-interactive overflow-hidden flex flex-col group cursor-pointer" data-project-id="${project.id}"
+        <article class="project-card-editorial group cursor-pointer" data-project-id="${project.id}"
                  tabindex="0"
-                 aria-label="${hasCustomPage ? 'Open project page' : 'View project details'}: ${escapeHtml(project.title)}"
+                 aria-label="${hasCustomPage ? 'Explore project' : 'View project details'}: ${escapeHtml(project.title)}"
                  onclick="if(!event.target.closest('a,button')) ${cardAction}"
                  onkeydown="if(event.key==='Enter'||event.key===' '){if(!event.target.closest('a,button')){event.preventDefault(); ${cardAction};}}">
-          <!-- Project Preview Image Container (object-contain + ambient blur fill) -->
-          <div class="relative w-full aspect-video overflow-hidden border-b border-[var(--border-color)] bg-slate-950 flex items-center justify-center">
-            <img src="${project.image}" alt="" aria-hidden="true"
-                 class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-75 brightness-75 pointer-events-none select-none" />
-            <img src="${project.image}" alt="${escapeHtml(project.title)}" 
-                 class="relative z-10 w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
-            <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-color)] text-xs font-mono text-[var(--accent-primary)] shadow-sm">
-              ${escapeHtml(project.category)}
+          <!-- Framed Cover Photograph (16:10, zero blurred sidebars, clean inner padding) -->
+          <div class="project-thumb-outer">
+            <div class="project-thumb-wrap">
+              <img src="${escapeHtml(coverSrc)}"
+                   alt="${escapeHtml(project.title)}"
+                   loading="lazy"
+                   style="object-position: ${escapeHtml(imagePosition)};"
+                   class="project-thumb-img ${imageFit}" />
             </div>
-            ${project.badge ? `
-              <div class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-[var(--bg-card)]/90 backdrop-blur-md border border-[var(--border-highlight)] text-xs font-mono font-semibold text-[var(--accent-primary)] shadow-sm">
-                ${escapeHtml(project.badge)}
-              </div>` : ''}
           </div>
 
-          <!-- Card Content -->
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+          <!-- Editorial Card Body -->
+          <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-                ${escapeHtml(project.title)}
+              <div class="flex items-center justify-between gap-2 min-h-[24px] mb-2">
+                <span class="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[var(--accent-primary)] leading-tight">
+                  ${escapeHtml(categoryLabel)}
+                </span>
+                ${badgeLabel ? `
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[9.5px] font-mono font-semibold tracking-wide bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+                    ${escapeHtml(badgeLabel)}
+                  </span>` : ''}
+              </div>
+
+              <h3 class="text-[19px] sm:text-[20px] font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-[1.28] mb-2.5">
+                ${escapeHtml(titleText)}
               </h3>
-              ${signalLineHtml}
-              <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-3">
-                ${escapeHtml(project.summary)}
+
+              <p class="text-[14px] text-[var(--text-secondary)] leading-[1.6]">
+                ${escapeHtml(summaryText)}
               </p>
             </div>
 
-            <div class="space-y-4 pt-2">
-              <div class="flex flex-wrap gap-1.5">
-                ${tagsHtml}
-              </div>
+            <div class="mt-5">
+              ${highlightsText ? `
+                <p class="text-[12px] font-medium text-[var(--text-muted)] tracking-[0.01em] mb-3.5">
+                  ${escapeHtml(highlightsText)}
+                </p>
+              ` : ''}
 
               <div class="flex items-center justify-between pt-3 border-t border-[var(--border-color)]">
                 ${hasCustomPage ? `
                   <a href="${customUrl}"
-                     class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent-primary)] hover:underline">
-                    <span>View Project</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                     class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-primary)]">
+                    <span>Explore Project</span>
+                    <span aria-hidden="true" class="project-card-arrow">&rarr;</span>
                   </a>
                 ` : `
-                  <button type="button" onclick="openProjectModal('${project.id}')" 
-                          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent-primary)] hover:underline">
+                  <button type="button" onclick="openProjectModal('${project.id}')"
+                          class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-primary)]">
                     <span>View Details</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    <span aria-hidden="true" class="project-card-arrow">&rarr;</span>
                   </button>
                 `}
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5">
                   ${project.githubUrl ? `
-                    <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" 
-                       class="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors" 
+                    <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer"
+                       class="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--accent-primary)] transition-colors"
                        title="View Source on GitHub">
                       ${getIconSvg("github", "w-4 h-4")}
                     </a>` : ''}
                   ${project.demoUrl ? `
-                    <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" 
-                       class="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors" 
+                    <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer"
+                       class="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--accent-primary)] transition-colors"
                        title="Live Demonstration">
                       ${getIconSvg("external-link", "w-4 h-4")}
                     </a>` : ''}
@@ -773,58 +782,68 @@ function renderExperience(experience) {
     .join("");
 }
 
-// --- 3.6 Volunteering Section ---
+// --- 3.6 Volunteering Section (Editorial Feature Cards) ---
 function renderVolunteering(volunteering) {
   const container = document.getElementById("volunteering-grid");
   if (!container) return;
 
   container.innerHTML = volunteering
     .map((item) => {
-      const galleryThumbnails = (item.gallery || [])
-        .map((img, i) => `
-          <div class="relative group/thumb cursor-pointer overflow-hidden rounded border border-[var(--border-color)] aspect-video bg-slate-900"
-               onclick="openGalleryModal('${item.id}', ${i})">
-            <img src="${img.image}" alt="${escapeHtml(img.title)}" class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-200" />
-            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center text-white transition-opacity">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+      const kicker = item.number
+        ? `${escapeHtml(item.number)} — ${escapeHtml(item.category || "")}`
+        : escapeHtml(item.category || "");
+
+      const textContent = `
+        <span class="text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--accent-primary)] font-semibold mb-3">
+          ${kicker}
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-tight mb-3">
+          ${escapeHtml(item.title)}
+        </h3>
+        ${item.subtitle ? `
+          <p class="text-sm sm:text-base font-medium text-[var(--text-primary)] opacity-90 mb-3 leading-relaxed">
+            ${escapeHtml(item.subtitle)}
+          </p>
+        ` : ''}
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-7">
+          ${escapeHtml(item.summary)}
+        </p>
+        <div>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold group-hover:bg-[var(--accent-primary)] group-hover:text-slate-950 transition-all">
+            <span>${escapeHtml(item.ctaLabel || 'Explore My Journey')}</span>
+            <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+          </span>
+        </div>
+      `;
+
+      if (!item.coverImage) {
+        return `
+          <a href="${escapeHtml(item.href || '#')}"
+             class="group block card-glass overflow-hidden border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-all duration-300">
+            <div class="p-7 sm:p-10 max-w-3xl flex flex-col justify-center">
+              ${textContent}
             </div>
-          </div>
-        `)
-        .join("");
+          </a>
+        `;
+      }
 
       return `
-        <div class="card-glass p-6 flex flex-col justify-between space-y-4">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] mb-2">
-              <span class="text-[var(--accent-primary)] font-semibold">${escapeHtml(item.organization)}</span>
-              <span>${escapeHtml(item.period)}</span>
+        <a href="${escapeHtml(item.href || '#')}"
+           class="group block card-glass overflow-hidden border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-all duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div class="lg:col-span-6 relative overflow-hidden bg-[var(--bg-elevated)] h-[240px] sm:h-[290px] lg:h-[330px]">
+              <img src="${escapeHtml(item.coverImage)}"
+                   alt="${escapeHtml(item.coverAlt || item.title)}"
+                   loading="lazy"
+                   style="${item.coverPosition ? `object-position: ${escapeHtml(item.coverPosition)};` : ''}"
+                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
             </div>
-            <h3 class="text-lg font-bold font-heading text-[var(--text-primary)]">
-              ${escapeHtml(item.title)}
-            </h3>
-            <p class="text-xs font-medium text-[var(--text-muted)] mt-0.5 mb-3">${escapeHtml(item.role)}</p>
-            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-              ${escapeHtml(item.description)}
-            </p>
-          </div>
 
-          <div class="space-y-3 pt-3 border-t border-[var(--border-color)]">
-            ${item.impact ? `
-              <div class="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] text-xs text-[var(--text-secondary)]">
-                <span class="font-bold text-[var(--text-primary)]">Key Impact:</span> ${escapeHtml(item.impact)}
-              </div>
-            ` : ''}
-
-            ${galleryThumbnails ? `
-              <div>
-                <p class="text-xs font-mono text-[var(--text-muted)] mb-1.5">Activity Photo Gallery</p>
-                <div class="grid grid-cols-2 gap-2">
-                  ${galleryThumbnails}
-                </div>
-              </div>
-            ` : ''}
+            <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
+              ${textContent}
+            </div>
           </div>
-        </div>
+        </a>
       `;
     })
     .join("");

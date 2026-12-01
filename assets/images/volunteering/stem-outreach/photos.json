@@ -1,0 +1,218 @@
+[
+  {
+    "file": "01.jpg",
+    "original": "IMG_20230126_170835.jpg",
+    "caption": "Learning beyond the classroom",
+    "group": "outdoor",
+    "section": "hero",
+    "width": 3000,
+    "height": 2000
+  },
+  {
+    "file": "03.jpg",
+    "original": "IMG-20230514-WA0013.jpg",
+    "caption": "A shared moment of learning and encouragement outdoors",
+    "group": "outdoor",
+    "section": "beyond-walls",
+    "width": 1600,
+    "height": 1505
+  },
+  {
+    "file": "02.jpg",
+    "original": "DSC_0261.jpg",
+    "caption": "Working through a mathematics question together beneath the trees",
+    "group": "teaching",
+    "section": "small-classrooms",
+    "width": 6000,
+    "height": 4000
+  },
+  {
+    "file": "04.jpg",
+    "original": "IMG-20230327-WA0037.jpg",
+    "caption": "A small classroom with students gathered around the board",
+    "group": "teaching",
+    "section": "small-classrooms",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "file": "05.jpg",
+    "original": "FB_IMG_1796021932380.jpg",
+    "caption": "Individual guidance beside a student’s desk",
+    "group": "teaching",
+    "section": "small-classrooms",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "file": "06.jpg",
+    "original": "FB_IMG_1796021907250.jpg",
+    "caption": "Working alongside students during a classroom exercise",
+    "group": "teaching",
+    "section": "small-classrooms",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "file": "07.jpg",
+    "original": "IMG-20230308-WA0008.jpg",
+    "caption": "A lesson in an open-sided school classroom",
+    "group": "teaching",
+    "section": "small-classrooms",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "file": "08.jpg",
+    "original": "IMG-20230517-WA0035.jpg",
+    "caption": "Explaining a problem at the classroom blackboard",
+    "group": "teaching",
+    "section": "small-classrooms",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "file": "09.jpg",
+    "original": "IMG-20230223-WA0009.jpg",
+    "caption": "Working through a problem on the whiteboard",
+    "group": "teaching",
+    "section": "small-classrooms",
+    "width": 1156,
+    "height": 867
+  },
+  {
+    "file": "10.jpg",
+    "original": "IMG-20221126-WA0000.jpg",
+    "caption": "An explanation at the front of a classroom",
+    "group": "teaching",
+    "section": "small-classrooms",
+    "width": 1040,
+    "height": 780
+  },
+  {
+    "file": "11.jpg",
+    "original": "IMG-20230227-WA0040.jpg",
+    "caption": "Exploring a mathematics concept at the blackboard",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 768,
+    "height": 1024
+  },
+  {
+    "file": "13.jpg",
+    "original": "IMG-20230227-WA0046.jpg",
+    "caption": "A wider view of the blackboard teaching session",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 1024,
+    "height": 768
+  },
+  {
+    "file": "14.jpg",
+    "original": "IMG_20230330_093704.jpg",
+    "caption": "Students following a lesson at the whiteboard",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "file": "15.jpg",
+    "original": "IMG_20230427_005457_943.jpg",
+    "caption": "Explaining a concept to a classroom group",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "16.jpg",
+    "original": "IMG-20230111-WA0076.jpg",
+    "caption": "A classroom seminar with a larger group of students",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "file": "17.jpg",
+    "original": "IMG-20230111-WA0089.jpg",
+    "caption": "A different perspective of the classroom seminar",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "file": "18.jpg",
+    "original": "IMG_20230518_180449.jpg",
+    "caption": "A teaching session in a classroom with blue walls",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "file": "19.jpg",
+    "original": "IMG_20230518_180704.jpg",
+    "caption": "A second moment from the same classroom session",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "file": "20.jpg",
+    "original": "IMG-20230510-WA0048.jpg",
+    "caption": "A seminar in a spacious school classroom",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "file": "21.jpg",
+    "original": "IMG-20230424-WA0074.jpg",
+    "caption": "A wide view of a seminar in a school hall",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "file": "22.jpg",
+    "original": "IMG-20230424-WA0139.jpg",
+    "caption": "Engaging with students during the school-hall seminar",
+    "group": "teaching",
+    "section": "larger-classrooms",
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "file": "23.jpg",
+    "original": "IMG-20230214-WA0025.jpg",
+    "caption": "Students, teachers and volunteers after a school programme",
+    "group": "community",
+    "section": "reflection",
+    "width": 1024,
+    "height": 768
+  },
+  {
+    "file": "24.jpg",
+    "original": "IMG-20230327-WA0044.jpg",
+    "caption": "A shared moment with students and volunteers",
+    "group": "community",
+    "section": "reflection",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "file": "25.jpg",
+    "original": "IMG-20230517-WA0163.jpg",
+    "caption": "A group photograph following a seminar",
+    "group": "community",
+    "section": "reflection",
+    "width": 1600,
+    "height": 1200
+  }
+]

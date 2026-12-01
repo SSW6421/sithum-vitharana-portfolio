@@ -85,7 +85,7 @@
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-xs font-mono tracking-wider uppercase" aria-label="Main Navigation">
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-body font-medium tracking-normal" aria-label="Main Navigation">
         <a href="#about" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">About</a>
         <a href="#projects" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Projects</a>
         <a href="#achievements" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Achievements</a>
@@ -97,15 +97,15 @@
       </nav>
 
       <!-- Right Action Controls (Theme Toggle & CTA) -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
         <!-- Theme Toggle Button -->
-        <button type="button" class="theme-toggle p-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all" aria-label="Switch to light mode">
+        <button type="button" class="theme-toggle p-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--border-highlight)] transition-all" aria-label="Switch to light mode">
           <div class="theme-icon flex items-center justify-center"></div>
         </button>
 
         <!-- CV Direct Button (Desktop) -->
-        <a href="assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-all">
-          <span>CV.PDF</span>
+        <a href="assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-body text-xs font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-all">
+          <span>CV.pdf</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
         </a>
 
@@ -174,18 +174,21 @@
     <!-- =======================================================================
          SECTION 3: PROJECTS
          ======================================================================= -->
-    <section id="projects" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <section id="projects" class="section-ambient py-16 sm:py-20 border-b border-[var(--border-color)]">
+      <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9">
           <div class="section-title-wrap mb-0">
-            <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">02 // Technical Portfolio</span>
+            <span class="text-xs font-mono tracking-wider text-[var(--accent-primary)] mb-1.5">02 / TECHNICAL PORTFOLIO</span>
             <h2 class="section-title text-[var(--text-primary)]">Featured Engineering Projects</h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl mt-3 leading-relaxed">
+              A selection of projects exploring embedded systems, electronics, intelligent sensing and real-world engineering solutions.
+            </p>
           </div>
-          <p class="text-xs font-mono text-[var(--text-muted)] max-w-md">
-            Click any project card to inspect circuit architecture, firmware pipelines, and validation metrics.
+          <p class="text-xs sm:text-[13px] text-[var(--text-muted)] max-w-sm lg:text-right leading-relaxed">
+            Explore each project to discover its development, engineering approach and outcomes.
           </p>
         </div>
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 reveal-on-scroll">
+        <div id="projects-grid" class="projects-grid-layout reveal-on-scroll">
           <!-- Populated dynamically from portfolioData.projects -->
         </div>
       </div>
@@ -194,7 +197,7 @@
     <!-- =======================================================================
          SECTION 3: ACHIEVEMENTS
          ======================================================================= -->
-    <section id="achievements" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
+    <section id="achievements" class="section-ambient py-16 sm:py-20 border-b border-[var(--border-color)]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-title-wrap">
           <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">03 // Honors &amp; Awards</span>
@@ -209,10 +212,10 @@
     <!-- =======================================================================
          SECTION 4: EXPERIENCE & LEADERSHIP
          ======================================================================= -->
-    <section id="experience" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
+    <section id="experience" class="section-ambient py-16 sm:py-20 border-b border-[var(--border-color)]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-title-wrap">
-          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">04 // Career Trajectory</span>
+          <span class="text-xs font-mono tracking-wider text-[var(--accent-primary)] mb-1">04 // CAREER TRAJECTORY</span>
           <h2 class="section-title text-[var(--text-primary)]">Experience &amp; Leadership</h2>
         </div>
         <div id="experience-list" class="space-y-6 reveal-on-scroll">
@@ -224,13 +227,13 @@
     <!-- =======================================================================
          SECTION 5: VOLUNTEERING & SOCIAL ACTIVITIES
          ======================================================================= -->
-    <section id="volunteering" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
+    <section id="volunteering" class="section-ambient py-16 sm:py-20 border-b border-[var(--border-color)]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-title-wrap">
-          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">05 // Community &amp; Outreach</span>
+          <span class="text-xs font-mono tracking-wider text-[var(--accent-primary)] mb-1">05 // COMMUNITY &amp; OUTREACH</span>
           <h2 class="section-title text-[var(--text-primary)]">Volunteering &amp; Social Initiatives</h2>
         </div>
-        <div id="volunteering-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll">
+        <div id="volunteering-grid" class="space-y-8 reveal-on-scroll">
           <!-- Populated dynamically from portfolioData.volunteering -->
         </div>
       </div>
@@ -239,11 +242,11 @@
     <!-- =======================================================================
          SECTION 6: ENGAGEMENTS
          ======================================================================= -->
-    <section id="engagements" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
+    <section id="engagements" class="py-16 sm:py-20 border-b border-[var(--border-color)]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-title-wrap mb-2">
-          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">06 // Events &middot; People &middot; Growth</span>
-          <h2 class="section-title text-[var(--text-primary)]">Events &amp; Engagements.</h2>
+          <span class="text-xs font-mono tracking-wider text-[var(--accent-primary)] mb-1">06 // EVENTS &middot; PEOPLE &middot; GROWTH</span>
+          <h2 class="section-title text-[var(--text-primary)]">Events &amp; Engagements</h2>
         </div>
         <p class="text-xs font-mono text-[var(--accent-primary)] font-semibold mb-2">Connecting, contributing, and learning beyond the classroom.</p>
         <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed mb-10 font-body">
@@ -258,10 +261,10 @@
     <!-- =======================================================================
          SECTION 7: SKILLS
          ======================================================================= -->
-    <section id="skills" class="py-20 sm:py-24 border-b border-[var(--border-color)]">
+    <section id="skills" class="section-ambient py-16 sm:py-20 border-b border-[var(--border-color)]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-title-wrap">
-          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">07 // Technical Arsenal</span>
+          <span class="text-xs font-mono tracking-wider text-[var(--accent-primary)] mb-1">07 // TECHNICAL ARSENAL</span>
           <h2 class="section-title text-[var(--text-primary)]">Engineering Competencies &amp; Toolchain</h2>
         </div>
         <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
@@ -273,10 +276,10 @@
     <!-- =======================================================================
          SECTION 8: CONTACT
          ======================================================================= -->
-    <section id="contact" class="py-20 sm:py-28">
+    <section id="contact" class="py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-title-wrap">
-          <span class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] mb-1">08 // Initiation</span>
+          <span class="text-xs font-mono tracking-wider text-[var(--accent-primary)] mb-1">08 // INITIATION</span>
           <h2 class="section-title text-[var(--text-primary)]">Get In Touch</h2>
         </div>
         <div id="contact-content" class="reveal-on-scroll">
@@ -291,7 +294,7 @@
   <!-- =========================================================================
        FOOTER
        ========================================================================= -->
-  <footer class="py-8 border-t border-[var(--border-color)] bg-[var(--bg-card)]">
+  <footer class="py-8 border-t border-[var(--border-color)] bg-[var(--bg-secondary,var(--bg-card))]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="footer-content">
       <!-- Populated dynamically from main.js -->
     </div>
