@@ -143,18 +143,21 @@ function initTechMeshCanvas() {
 
   function updateSectionOpacity() {
     const viewMid = window.scrollY + height * 0.45;
+    const heroEl = document.getElementById("hero");
+    const aboutEl = document.getElementById("about");
+    const projEl = document.getElementById("projects");
     const volEl = document.getElementById("volunteering");
     const engEl = document.getElementById("engagements");
-    const projEl = document.getElementById("projects");
 
     const inSection = (el) => el && viewMid >= el.offsetTop && viewMid <= el.offsetTop + el.offsetHeight;
 
-    if (inSection(volEl) || inSection(engEl)) {
+    // Keep Hero & About handled by their scoped NODE 1 particle layers, and keep Projects static
+    if (inSection(heroEl) || inSection(aboutEl) || inSection(projEl)) {
+      canvas.style.opacity = "0";
+    } else if (inSection(volEl) || inSection(engEl)) {
       canvas.style.opacity = "0.22";
-    } else if (inSection(projEl)) {
-      canvas.style.opacity = "0.42";
     } else {
-      canvas.style.opacity = "0.85";
+      canvas.style.opacity = "0.75";
     }
   }
 
@@ -240,13 +243,14 @@ function initTechMeshCanvas() {
   });
 
   resizeCanvas();
+  updateSectionOpacity();
   if (isCanvasActive) {
     animationFrameId = requestAnimationFrame(renderMesh);
   }
 }
 
 /* ==============================================================================
-   2B. SCOPED CURVED WIREFRAME MESH (HERO & ABOUT ONLY)
+   2B. SCOPED CURSOR-REACTIVE PARTICLE NETWORK (HERO & ABOUT ONLY, FROM NODE 1)
    ============================================================================== */
 function initHeroAboutWireframe() {
   const heroCanvas = document.getElementById("hero-wireframe-canvas");
@@ -259,31 +263,56 @@ function initHeroAboutWireframe() {
       canvas: heroCanvas,
       section: document.getElementById("hero"),
       intensity: 1,
+      mouseRadius: 175,
+      repelStrength: 1.15,
       visible: true,
       w: 0,
-      h: 0
+      h: 0,
+      particles: []
     });
   }
   if (aboutCanvas) {
     layers.push({
       canvas: aboutCanvas,
       section: document.getElementById("about"),
-      intensity: 0.48,
+      intensity: 0.45,
+      mouseRadius: 155,
+      repelStrength: 0.75,
       visible: false,
       w: 0,
-      h: 0
+      h: 0,
+      particles: []
     });
   }
 
   let rafId = null;
   let resizeTimer = null;
-  const startTime = performance.now();
+  let lastScrollY = window.scrollY;
+  let scrollVelocity = 0;
+  const pointer = { clientX: null, clientY: null, active: false };
 
   function isMotionEnabled() {
-    return (
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      window.innerWidth >= 768
-    );
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function populateParticles(layer) {
+    const isMobile = layer.w < 768;
+    const densityDivisor = isMobile ? 24000 : 17000;
+    const rawCount = Math.floor((layer.w * layer.h) / densityDivisor);
+    const count = isMobile
+      ? Math.min(Math.max(rawCount, 16), 28)
+      : Math.min(Math.max(rawCount, 30), 75);
+
+    layer.particles = Array.from({ length: count }, () => ({
+      x: Math.random() * layer.w,
+      y: Math.random() * layer.h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.8 + 1.0,
+      ps: Math.random() * 0.02 + 0.008,
+      pp: Math.random() * Math.PI * 2,
+      d: Math.random() * 0.5 + 0.5
+    }));
   }
 
   function resizeLayer(layer) {
@@ -296,75 +325,105 @@ function initHeroAboutWireframe() {
     layer.canvas.height = Math.floor(layer.h * dpr);
     const ctx = layer.canvas.getContext("2d");
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    populateParticles(layer);
   }
 
-  function drawLayer(layer, phase) {
+  function drawLayer(layer, animate) {
     const ctx = layer.canvas.getContext("2d");
-    if (!ctx || !layer.w || !layer.h) return;
+    if (!ctx || !layer.w || !layer.h || !layer.section) return;
 
     ctx.clearRect(0, 0, layer.w, layer.h);
 
     const isDark = document.documentElement.classList.contains("dark");
-    const baseAlpha = (isDark ? 0.26 : 0.15) * layer.intensity;
-    ctx.strokeStyle = isDark
-      ? `rgba(87, 207, 194, ${baseAlpha.toFixed(3)})`
-      : `rgba(20, 66, 62, ${baseAlpha.toFixed(3)})`;
-    ctx.lineWidth = 0.85;
+    const base = isDark ? "rgba(98, 216, 201," : "rgba(0, 107, 99,";
+    const maxDist = 145;
+    const k = layer.intensity;
 
-    const cols = 10;
-    const rows = 7;
-    const stepX = layer.w / (cols - 1);
-    const stepY = layer.h / (rows - 1);
-    const amp = Math.min(layer.w, layer.h) * 0.022;
-
-    const grid = [];
-    for (let r = 0; r < rows; r++) {
-      const rowPts = [];
-      for (let c = 0; c < cols; c++) {
-        const bx = c * stepX;
-        const by = r * stepY;
-        const wave = Math.sin(phase + c * 0.55 + r * 0.7) * amp;
-        const driftX = Math.cos(phase * 0.7 + r * 0.8 + c * 0.35) * amp * 0.65;
-        rowPts.push({ x: bx + driftX, y: by + wave });
+    // Resolve viewport cursor position relative to this section
+    let localMouseX = null;
+    let localMouseY = null;
+    if (animate && pointer.active && pointer.clientX !== null && pointer.clientY !== null) {
+      const rect = layer.section.getBoundingClientRect();
+      const lx = pointer.clientX - rect.left;
+      const ly = pointer.clientY - rect.top;
+      if (lx >= -layer.mouseRadius && lx <= layer.w + layer.mouseRadius &&
+          ly >= -layer.mouseRadius && ly <= layer.h + layer.mouseRadius) {
+        localMouseX = lx;
+        localMouseY = ly;
       }
-      grid.push(rowPts);
     }
 
-    ctx.beginPath();
-    // Smooth horizontal wireframe ribbons
-    for (let r = 0; r < rows; r++) {
-      const pts = grid[r];
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (let c = 0; c < cols - 1; c++) {
-        const xc = (pts[c].x + pts[c + 1].x) * 0.5;
-        const yc = (pts[c].y + pts[c + 1].y) * 0.5;
-        ctx.quadraticCurveTo(pts[c].x, pts[c].y, xc, yc);
-      }
-      ctx.lineTo(pts[cols - 1].x, pts[cols - 1].y);
-    }
+    const particles = layer.particles;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
 
-    // Smooth vertical wireframe ribs
-    for (let c = 0; c < cols; c++) {
-      ctx.moveTo(grid[0][c].x, grid[0][c].y);
-      for (let r = 0; r < rows - 1; r++) {
-        const xc = (grid[r][c].x + grid[r + 1][c].x) * 0.5;
-        const yc = (grid[r][c].y + grid[r + 1][c].y) * 0.5;
-        ctx.quadraticCurveTo(grid[r][c].x, grid[r][c].y, xc, yc);
+      if (animate) {
+        p.x += p.vx;
+        p.y += p.vy - scrollVelocity * 0.14 * p.d;
+        if (p.x < 0 || p.x > layer.w) p.vx *= -1;
+        if (p.y < -10) p.y = layer.h + 10;
+        else if (p.y > layer.h + 10) p.y = -10;
+
+        if (localMouseX !== null && localMouseY !== null) {
+          const dx = localMouseX - p.x;
+          const dy = localMouseY - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0 && dist < layer.mouseRadius) {
+            const f = (layer.mouseRadius - dist) / layer.mouseRadius;
+            p.x -= (dx / dist) * f * layer.repelStrength;
+            p.y -= (dy / dist) * f * layer.repelStrength;
+          }
+        }
+        p.pp += p.ps;
       }
-      ctx.lineTo(grid[rows - 1][c].x, grid[rows - 1][c].y);
+
+      const pulse = Math.sin(p.pp);
+      const nodeAlpha = ((isDark ? 0.56 : 0.45) + pulse * 0.12) * k;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, Math.max(p.r + pulse * 0.45, 0.75), 0, Math.PI * 2);
+      ctx.fillStyle = `${base} ${nodeAlpha.toFixed(3)})`;
+      ctx.fill();
+
+      // Inter-particle connections (matching NODE 1)
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < maxDist) {
+          const linkAlpha = (1 - dist / maxDist) * (isDark ? 0.21 : 0.14) * k;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `${base} ${linkAlpha.toFixed(3)})`;
+          ctx.lineWidth = k > 0.7 ? 0.9 : 0.75;
+          ctx.stroke();
+        }
+      }
+
+      // Thin teal cursor-to-particle line fading as cursor moves away
+      if (localMouseX !== null && localMouseY !== null) {
+        const dist = Math.hypot(p.x - localMouseX, p.y - localMouseY);
+        if (dist < layer.mouseRadius) {
+          const proximity = 1 - dist / layer.mouseRadius;
+          const cursorAlpha = proximity * (isDark ? 0.46 : 0.32) * k;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(localMouseX, localMouseY);
+          ctx.strokeStyle = `${base} ${cursorAlpha.toFixed(3)})`;
+          ctx.lineWidth = k > 0.7 ? 1.15 : 0.9;
+          ctx.stroke();
+        }
+      }
     }
-    ctx.stroke();
   }
 
-  function renderFrame(now) {
-    const cycleMs = 24000;
-    const phase = ((now - startTime) / cycleMs) * Math.PI * 2;
+  function renderFrame() {
+    scrollVelocity *= 0.88;
     let anyVisible = false;
 
     for (const layer of layers) {
       if (layer.visible) {
         anyVisible = true;
-        drawLayer(layer, phase);
+        drawLayer(layer, true);
       }
     }
 
@@ -379,7 +438,7 @@ function initHeroAboutWireframe() {
     cancelAnimationFrame(rafId);
     rafId = null;
     for (const layer of layers) {
-      drawLayer(layer, 0.85);
+      drawLayer(layer, false);
     }
   }
 
@@ -398,6 +457,26 @@ function initHeroAboutWireframe() {
   }
 
   layers.forEach(resizeLayer);
+
+  window.addEventListener("mousemove", (e) => {
+    pointer.clientX = e.clientX;
+    pointer.clientY = e.clientY;
+    pointer.active = true;
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    pointer.active = false;
+  });
+
+  window.addEventListener("blur", () => {
+    pointer.active = false;
+  });
+
+  window.addEventListener("scroll", () => {
+    const curY = window.scrollY;
+    scrollVelocity = Math.max(Math.min(curY - lastScrollY, 35), -35);
+    lastScrollY = curY;
+  }, { passive: true });
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -424,10 +503,9 @@ function initHeroAboutWireframe() {
     }, 120);
   });
 
-  // Redraw immediately on dark/light theme changes without flashes
   const themeObserver = new MutationObserver(() => {
     if (!isMotionEnabled()) renderStatic();
-    else layers.forEach((l) => l.visible && drawLayer(l, ((performance.now() - startTime) / 24000) * Math.PI * 2));
+    else layers.forEach((l) => l.visible && drawLayer(l, false));
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
