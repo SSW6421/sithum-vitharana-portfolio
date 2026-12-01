@@ -128,8 +128,8 @@ const portfolioData = {
   projects: [
     {
         "id": "project-emg-prosthetic-hand",
-        "title": "EMG-Based Prosthetic Hand Control System",
-        "cardTitle": "EMG-Based Prosthetic Hand",
+        "title": "sEMG-Based Prosthetic Hand Control System",
+        "cardTitle": "sEMG-Based Prosthetic Hand Control System",
         "category": "Biomedical Engineering & Robotics",
         "cardCategory": "BIOMEDICAL · ROBOTICS",
         "badge": "",
