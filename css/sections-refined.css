@@ -480,7 +480,7 @@ html.dark .project-card-editorial::before {
   margin-top: 0.5rem;
 }
 
-/* Right-aligned Organisation Logo Slot (Desktop: 130x100 centered below date badge; Mobile: inline next to org) */
+/* Right-aligned Organisation Logo Slot (Desktop: centred below date badge; Mobile: inline next to org) */
 .exp-card-layout {
   display: flex;
   flex-direction: column;
@@ -505,16 +505,85 @@ html.dark .project-card-editorial::before {
 }
 
 .exp-logo-slot-mobile {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 30px;
+  width: 44px;
+  height: 36px;
   flex-shrink: 0;
+  overflow: visible;
+}
+
+.exp-logo-slot-mobile::before,
+.exp-logo-slot-desktop::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 66px;
+  height: 56px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.88;
+  background: radial-gradient(
+    circle at center,
+    rgba(8, 124, 114, 0.12) 0%,
+    rgba(8, 124, 114, 0.04) 46%,
+    transparent 74%
+  );
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.exp-logo-slot-mobile.exp-logo-slot--deee::before {
+  width: 78px;
+  height: 46px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(8, 124, 114, 0.12) 0%,
+    rgba(8, 124, 114, 0.04) 46%,
+    transparent 74%
+  );
+}
+
+html.dark .exp-logo-slot-mobile::before,
+html.dark .exp-logo-slot-desktop::before {
+  background: radial-gradient(
+    circle at center,
+    rgba(87, 207, 194, 0.25) 0%,
+    rgba(87, 207, 194, 0.10) 44%,
+    transparent 73%
+  );
+}
+
+html.dark .exp-logo-slot-mobile.exp-logo-slot--deee::before,
+html.dark .exp-logo-slot-desktop.exp-logo-slot--deee::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(87, 207, 194, 0.25) 0%,
+    rgba(87, 207, 194, 0.10) 44%,
+    transparent 73%
+  );
+}
+
+/* Preserve white EEES mark legibility in light mode via feathered muted charcoal halo */
+html:not(.dark) .exp-logo-slot--eees::before {
+  background: radial-gradient(
+    circle at center,
+    rgba(24, 36, 38, 0.78) 0%,
+    rgba(28, 42, 44, 0.46) 38%,
+    rgba(28, 42, 44, 0.12) 56%,
+    transparent 70%
+  );
+  opacity: 1;
 }
 
 .exp-logo-slot-mobile img,
 .exp-logo-slot-desktop img {
+  position: relative;
+  z-index: 1;
   max-width: 100%;
   max-height: 100%;
   width: auto;
@@ -523,10 +592,15 @@ html.dark .project-card-editorial::before {
   display: block;
 }
 
+.exp-logo-slot-mobile.exp-logo-slot--deee {
+  width: 56px;
+  height: 30px;
+}
+
 @media (min-width: 768px) {
   .exp-card-layout {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: space-between;
     gap: 1.5rem;
   }
@@ -534,20 +608,119 @@ html.dark .project-card-editorial::before {
   .exp-card-aside {
     flex-direction: column;
     align-items: center;
-    min-width: 140px;
+    justify-content: flex-start;
+    width: 164px;
   }
 
   .exp-logo-slot-desktop {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 130px;
-    height: 100px;
-    margin-top: 0.9rem;
+    width: 146px;
+    flex: 1 1 auto;
+    min-height: 104px;
+    margin-top: 0.75rem;
+    padding: 4px;
+    overflow: visible;
+  }
+
+  .exp-logo-slot-desktop::before {
+    width: 148px;
+    height: 148px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--deee::before {
+    width: 172px;
+    height: 112px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--eees::before {
+    width: 146px;
+    height: 152px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--eees img {
+    max-width: 92px;
+    max-height: 98px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--deee img {
+    max-width: 138px;
+    max-height: 70px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--oaeg img {
+    max-width: 96px;
+    max-height: 96px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--sasnaka img {
+    max-width: 104px;
+    max-height: 102px;
   }
 
   .exp-logo-slot-mobile {
     display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .exp-card-layout {
+    gap: 2rem;
+  }
+
+  .exp-card-aside {
+    width: 196px;
+  }
+
+  .exp-logo-slot-desktop {
+    width: 176px;
+    min-height: 118px;
+    margin-top: 0.85rem;
+  }
+
+  .exp-logo-slot-desktop::before {
+    width: 168px;
+    height: 168px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--deee::before {
+    width: 196px;
+    height: 124px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--eees::before {
+    width: 164px;
+    height: 170px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--eees img {
+    max-width: 104px;
+    max-height: 110px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--deee img {
+    max-width: 164px;
+    max-height: 78px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--oaeg img {
+    max-width: 108px;
+    max-height: 108px;
+  }
+
+  .exp-logo-slot-desktop.exp-logo-slot--sasnaka img {
+    max-width: 118px;
+    max-height: 114px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .exp-timeline-item .card-static:hover .exp-logo-slot-desktop::before,
+  .exp-timeline-item .card-static:hover .exp-logo-slot-mobile::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
   }
 }
 
@@ -682,8 +855,15 @@ html.dark .achievement-badge-scrim {
   .achievement-card,
   .achievement-card .achievement-media img,
   .achievement-card .achievement-photo-frame img,
+  .exp-logo-slot-mobile::before,
+  .exp-logo-slot-desktop::before,
   .skill-chip-refined {
     transition: none !important;
+  }
+
+  .exp-timeline-item .card-static:hover .exp-logo-slot-desktop::before,
+  .exp-timeline-item .card-static:hover .exp-logo-slot-mobile::before {
+    transform: none !important;
   }
 
   #about::before,

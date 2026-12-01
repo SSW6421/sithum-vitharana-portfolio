@@ -1025,28 +1025,28 @@ function renderAchievements(achievements) {
     .join("");
 }
 
-// --- 3.5 Experience & Leadership Section (Vertical Professional Timeline + Org Logo Slots) ---
-// Central asset map for transparent organisation logos (place files in assets/images/experience-logos/ and set uploaded: true)
+// --- 3.5 Experience & Leadership Section (Vertical Professional Timeline + Org Logos) ---
+// Central asset map for transparent organisation logos (SVG working copies in assets/images/experience-logos/)
 const EXPERIENCE_ORG_LOGOS = {
   "Secretary": {
-    path: "assets/images/experience-logos/eees.png",
-    alt: "EEES — Electrical and Electronic Engineering Society logo",
-    uploaded: false
+    key: "eees",
+    path: "assets/images/experience-logos/eees.svg",
+    uploaded: true
   },
   "2nd Year Department Representative": {
-    path: "assets/images/experience-logos/deee.png",
-    alt: "DEEE — Department of Electrical and Electronic Engineering logo",
-    uploaded: false
+    key: "deee",
+    path: "assets/images/experience-logos/deee.svg",
+    uploaded: true
   },
   "Executive Committee Member & Project Chairperson": {
-    path: "assets/images/experience-logos/oaeg.png",
-    alt: "OAEG — Old Anandian Engineers' Guild logo",
-    uploaded: false
+    key: "oaeg",
+    path: "assets/images/experience-logos/oaeg.svg",
+    uploaded: true
   },
   "National Project Coordinator": {
-    path: "assets/images/experience-logos/sasnaka.png",
-    alt: "Sasnaka Sansada Foundation logo",
-    uploaded: false
+    key: "sasnaka",
+    path: "assets/images/experience-logos/sasnaka-sansada.svg",
+    uploaded: true
   }
 };
 
@@ -1071,6 +1071,7 @@ function renderExperience(experience) {
       const iconName = getOrgIconName(exp.type);
       const logoMeta = exp.logo || EXPERIENCE_ORG_LOGOS[exp.role] || null;
       const hasLogo = Boolean(logoMeta && logoMeta.uploaded && logoMeta.path);
+      const logoVariantClass = hasLogo && logoMeta.key ? ` exp-logo-slot--${escapeHtml(logoMeta.key)}` : "";
 
       return `
         <article class="exp-timeline-item">
@@ -1090,13 +1091,13 @@ function renderExperience(experience) {
                   <h3 class="text-lg sm:text-[19px] font-bold font-heading text-[var(--text-primary)] leading-snug">
                     ${escapeHtml(exp.role)}
                   </h3>
-                  <div class="flex items-center gap-2.5 flex-wrap">
+                  <div class="flex items-center gap-3 min-w-0">
                     ${hasLogo ? `
-                      <span class="exp-logo-slot-mobile">
-                        <img src="${escapeHtml(logoMeta.path)}" alt="${escapeHtml(logoMeta.alt || exp.organization)}" loading="lazy" />
+                      <span class="exp-logo-slot-mobile${logoVariantClass}" aria-hidden="true">
+                        <img src="${escapeHtml(logoMeta.path)}" alt="" loading="lazy" />
                       </span>
                     ` : ''}
-                    <p class="text-sm font-semibold text-[var(--accent-primary)] leading-snug">
+                    <p class="text-sm font-semibold text-[var(--accent-primary)] leading-snug min-w-0">
                       ${escapeHtml(exp.organization)}
                       <span class="text-[var(--text-muted)] font-normal">&middot; ${escapeHtml(exp.location)}</span>
                     </p>
@@ -1125,14 +1126,14 @@ function renderExperience(experience) {
                 ` : ''}
               </div>
 
-              <!-- Right Column: Date Badge + Right-Aligned Organisation Logo Centered Below -->
+              <!-- Right Column: Date Badge + Centred Organisation Logo Below -->
               <div class="exp-card-aside order-first md:order-none">
-                <span class="text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] whitespace-nowrap">
+                <span class="exp-date-badge text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] whitespace-nowrap">
                   ${escapeHtml(exp.period)}
                 </span>
                 ${hasLogo ? `
-                  <div class="exp-logo-slot-desktop">
-                    <img src="${escapeHtml(logoMeta.path)}" alt="${escapeHtml(logoMeta.alt || exp.organization)}" loading="lazy" />
+                  <div class="exp-logo-slot-desktop${logoVariantClass}" aria-hidden="true">
+                    <img src="${escapeHtml(logoMeta.path)}" alt="" loading="lazy" />
                   </div>
                 ` : ''}
               </div>
