@@ -26,8 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("portfolioData is not defined. Ensure js/data.js is loaded before main.js.");
   }
 
-  // 3. Initialize Interactive Canvas Tech Mesh
+  // 3. Initialize Interactive Canvas Tech Mesh & Hero/About Wireframe Mesh
   initTechMeshCanvas();
+  initHeroAboutWireframe();
 
   // 4. Initialize Hero-to-About Portrait Scroll Transition
   initPortraitScrollTransition();
@@ -242,6 +243,196 @@ function initTechMeshCanvas() {
   if (isCanvasActive) {
     animationFrameId = requestAnimationFrame(renderMesh);
   }
+}
+
+/* ==============================================================================
+   2B. SCOPED CURVED WIREFRAME MESH (HERO & ABOUT ONLY)
+   ============================================================================== */
+function initHeroAboutWireframe() {
+  const heroCanvas = document.getElementById("hero-wireframe-canvas");
+  const aboutCanvas = document.getElementById("about-wireframe-canvas");
+  if (!heroCanvas && !aboutCanvas) return;
+
+  const layers = [];
+  if (heroCanvas) {
+    layers.push({
+      canvas: heroCanvas,
+      section: document.getElementById("hero"),
+      intensity: 1,
+      visible: true,
+      w: 0,
+      h: 0
+    });
+  }
+  if (aboutCanvas) {
+    layers.push({
+      canvas: aboutCanvas,
+      section: document.getElementById("about"),
+      intensity: 0.48,
+      visible: false,
+      w: 0,
+      h: 0
+    });
+  }
+
+  let rafId = null;
+  let resizeTimer = null;
+  const startTime = performance.now();
+
+  function isMotionEnabled() {
+    return (
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      window.innerWidth >= 768
+    );
+  }
+
+  function resizeLayer(layer) {
+    if (!layer.section) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const rect = layer.section.getBoundingClientRect();
+    layer.w = Math.max(1, Math.floor(rect.width));
+    layer.h = Math.max(1, Math.floor(rect.height));
+    layer.canvas.width = Math.floor(layer.w * dpr);
+    layer.canvas.height = Math.floor(layer.h * dpr);
+    const ctx = layer.canvas.getContext("2d");
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawLayer(layer, phase) {
+    const ctx = layer.canvas.getContext("2d");
+    if (!ctx || !layer.w || !layer.h) return;
+
+    ctx.clearRect(0, 0, layer.w, layer.h);
+
+    const isDark = document.documentElement.classList.contains("dark");
+    const baseAlpha = (isDark ? 0.26 : 0.15) * layer.intensity;
+    ctx.strokeStyle = isDark
+      ? `rgba(87, 207, 194, ${baseAlpha.toFixed(3)})`
+      : `rgba(20, 66, 62, ${baseAlpha.toFixed(3)})`;
+    ctx.lineWidth = 0.85;
+
+    const cols = 10;
+    const rows = 7;
+    const stepX = layer.w / (cols - 1);
+    const stepY = layer.h / (rows - 1);
+    const amp = Math.min(layer.w, layer.h) * 0.022;
+
+    const grid = [];
+    for (let r = 0; r < rows; r++) {
+      const rowPts = [];
+      for (let c = 0; c < cols; c++) {
+        const bx = c * stepX;
+        const by = r * stepY;
+        const wave = Math.sin(phase + c * 0.55 + r * 0.7) * amp;
+        const driftX = Math.cos(phase * 0.7 + r * 0.8 + c * 0.35) * amp * 0.65;
+        rowPts.push({ x: bx + driftX, y: by + wave });
+      }
+      grid.push(rowPts);
+    }
+
+    ctx.beginPath();
+    // Smooth horizontal wireframe ribbons
+    for (let r = 0; r < rows; r++) {
+      const pts = grid[r];
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let c = 0; c < cols - 1; c++) {
+        const xc = (pts[c].x + pts[c + 1].x) * 0.5;
+        const yc = (pts[c].y + pts[c + 1].y) * 0.5;
+        ctx.quadraticCurveTo(pts[c].x, pts[c].y, xc, yc);
+      }
+      ctx.lineTo(pts[cols - 1].x, pts[cols - 1].y);
+    }
+
+    // Smooth vertical wireframe ribs
+    for (let c = 0; c < cols; c++) {
+      ctx.moveTo(grid[0][c].x, grid[0][c].y);
+      for (let r = 0; r < rows - 1; r++) {
+        const xc = (grid[r][c].x + grid[r + 1][c].x) * 0.5;
+        const yc = (grid[r][c].y + grid[r + 1][c].y) * 0.5;
+        ctx.quadraticCurveTo(grid[r][c].x, grid[r][c].y, xc, yc);
+      }
+      ctx.lineTo(grid[rows - 1][c].x, grid[rows - 1][c].y);
+    }
+    ctx.stroke();
+  }
+
+  function renderFrame(now) {
+    const cycleMs = 24000;
+    const phase = ((now - startTime) / cycleMs) * Math.PI * 2;
+    let anyVisible = false;
+
+    for (const layer of layers) {
+      if (layer.visible) {
+        anyVisible = true;
+        drawLayer(layer, phase);
+      }
+    }
+
+    if (anyVisible && !document.hidden && isMotionEnabled()) {
+      rafId = requestAnimationFrame(renderFrame);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function renderStatic() {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+    for (const layer of layers) {
+      drawLayer(layer, 0.85);
+    }
+  }
+
+  function syncLoop() {
+    if (document.hidden || !isMotionEnabled()) {
+      renderStatic();
+      return;
+    }
+    const anyVisible = layers.some((l) => l.visible);
+    if (anyVisible && rafId === null) {
+      rafId = requestAnimationFrame(renderFrame);
+    } else if (!anyVisible && rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  layers.forEach(resizeLayer);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const match = layers.find((l) => l.section === entry.target);
+          if (match) match.visible = entry.isIntersecting;
+        });
+        syncLoop();
+      },
+      { threshold: 0.01 }
+    );
+    layers.forEach((l) => l.section && observer.observe(l.section));
+  }
+
+  document.addEventListener("visibilitychange", syncLoop);
+
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      layers.forEach(resizeLayer);
+      if (!isMotionEnabled()) renderStatic();
+      else syncLoop();
+    }, 120);
+  });
+
+  // Redraw immediately on dark/light theme changes without flashes
+  const themeObserver = new MutationObserver(() => {
+    if (!isMotionEnabled()) renderStatic();
+    else layers.forEach((l) => l.visible && drawLayer(l, ((performance.now() - startTime) / 24000) * Math.PI * 2));
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+  if (isMotionEnabled()) syncLoop();
+  else renderStatic();
 }
 
 /* ==============================================================================
@@ -609,36 +800,36 @@ function renderProjects(projects) {
             </div>
           </div>
 
-          <!-- Editorial Card Body -->
-          <div class="p-5 flex-1 flex flex-col justify-between relative z-10">
+          <!-- Compact Editorial Card Body -->
+          <div class="p-4 flex-1 flex flex-col justify-between relative z-10">
             <div>
-              <div class="flex items-center justify-between gap-2 min-h-[24px] mb-2">
-                <span class="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[var(--accent-primary)] leading-tight">
+              <div class="flex items-center justify-between gap-2 min-h-[20px] mb-1.5">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.07em] text-[var(--accent-primary)] leading-tight">
                   ${escapeHtml(categoryLabel)}
                 </span>
                 ${badgeLabel ? `
-                  <span class="shrink-0 px-2 py-0.5 rounded text-[9.5px] font-mono font-semibold tracking-wide bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+                  <span class="shrink-0 px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold tracking-wide bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
                     ${escapeHtml(badgeLabel)}
                   </span>` : ''}
               </div>
 
-              <h3 class="text-[19px] sm:text-[20px] font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-[1.28] mb-2.5">
+              <h3 class="text-[16.5px] font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-[1.28] mb-2">
                 ${escapeHtml(titleText)}
               </h3>
 
-              <p class="text-[14px] text-[var(--text-secondary)] leading-[1.6]">
+              <p class="text-[13px] text-[var(--text-secondary)] leading-[1.52]">
                 ${escapeHtml(summaryText)}
               </p>
             </div>
 
-            <div class="mt-5">
+            <div class="mt-3.5">
               ${highlightsText ? `
-                <p class="text-[12px] font-medium text-[var(--text-muted)] tracking-[0.01em] mb-3.5">
+                <p class="text-[11px] font-medium text-[var(--text-muted)] tracking-[0.01em] mb-2.5">
                   ${escapeHtml(highlightsText)}
                 </p>
               ` : ''}
 
-              <div class="flex items-center justify-between pt-3 border-t border-[var(--border-color)]">
+              <div class="flex items-center justify-between pt-2.5 border-t border-[var(--border-color)]">
                 ${hasCustomPage ? `
                   <a href="${customUrl}"
                      class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-primary)]">
@@ -834,7 +1025,31 @@ function renderAchievements(achievements) {
     .join("");
 }
 
-// --- 3.5 Experience & Leadership Section (Vertical Professional Timeline) ---
+// --- 3.5 Experience & Leadership Section (Vertical Professional Timeline + Org Logo Slots) ---
+// Central asset map for transparent organisation logos (place files in assets/images/experience-logos/ and set uploaded: true)
+const EXPERIENCE_ORG_LOGOS = {
+  "Secretary": {
+    path: "assets/images/experience-logos/eees.png",
+    alt: "EEES — Electrical and Electronic Engineering Society logo",
+    uploaded: false
+  },
+  "2nd Year Department Representative": {
+    path: "assets/images/experience-logos/deee.png",
+    alt: "DEEE — Department of Electrical and Electronic Engineering logo",
+    uploaded: false
+  },
+  "Executive Committee Member & Project Chairperson": {
+    path: "assets/images/experience-logos/oaeg.png",
+    alt: "OAEG — Old Anandian Engineers' Guild logo",
+    uploaded: false
+  },
+  "National Project Coordinator": {
+    path: "assets/images/experience-logos/sasnaka.png",
+    alt: "Sasnaka Sansada Foundation logo",
+    uploaded: false
+  }
+};
+
 function getOrgIconName(type) {
   const t = (type || "").toLowerCase();
   if (t.includes("executive") || t.includes("society")) return "zap";
@@ -854,54 +1069,74 @@ function renderExperience(experience) {
         .join("");
 
       const iconName = getOrgIconName(exp.type);
+      const logoMeta = exp.logo || EXPERIENCE_ORG_LOGOS[exp.role] || null;
+      const hasLogo = Boolean(logoMeta && logoMeta.uploaded && logoMeta.path);
 
       return `
         <article class="exp-timeline-item">
           <span class="exp-timeline-marker" aria-hidden="true"></span>
 
-          <div class="card-static p-5 sm:p-6 space-y-3.5">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
-              <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="exp-org-badge">
-                    <span class="text-[var(--accent-primary)]">${getIconSvg(iconName, "w-3.5 h-3.5")}</span>
-                    <span>${escapeHtml(exp.type)}</span>
-                  </span>
+          <div class="card-static p-5 sm:p-6">
+            <div class="exp-card-layout">
+              <!-- Left Column: Role, Organisation, Description, Bullets & Competencies -->
+              <div class="exp-card-main space-y-3.5">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="exp-org-badge">
+                      <span class="text-[var(--accent-primary)]">${getIconSvg(iconName, "w-3.5 h-3.5")}</span>
+                      <span>${escapeHtml(exp.type)}</span>
+                    </span>
+                  </div>
+                  <h3 class="text-lg sm:text-[19px] font-bold font-heading text-[var(--text-primary)] leading-snug">
+                    ${escapeHtml(exp.role)}
+                  </h3>
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    ${hasLogo ? `
+                      <span class="exp-logo-slot-mobile">
+                        <img src="${escapeHtml(logoMeta.path)}" alt="${escapeHtml(logoMeta.alt || exp.organization)}" loading="lazy" />
+                      </span>
+                    ` : ''}
+                    <p class="text-sm font-semibold text-[var(--accent-primary)] leading-snug">
+                      ${escapeHtml(exp.organization)}
+                      <span class="text-[var(--text-muted)] font-normal">&middot; ${escapeHtml(exp.location)}</span>
+                    </p>
+                  </div>
                 </div>
-                <h3 class="text-lg sm:text-[19px] font-bold font-heading text-[var(--text-primary)] leading-snug">
-                  ${escapeHtml(exp.role)}
-                </h3>
-                <p class="text-sm font-semibold text-[var(--accent-primary)]">
-                  ${escapeHtml(exp.organization)}
-                  <span class="text-[var(--text-muted)] font-normal">&middot; ${escapeHtml(exp.location)}</span>
+
+                <p class="text-sm text-[var(--text-secondary)] max-w-[74ch] leading-relaxed">
+                  ${escapeHtml(exp.description)}
                 </p>
+
+                ${Array.isArray(exp.points) && exp.points.length ? `
+                  <ul class="space-y-1.5 text-xs sm:text-[13.5px] text-[var(--text-secondary)] max-w-[74ch] leading-relaxed">
+                    ${exp.points.slice(0, 3).map((pt) => `
+                      <li class="flex items-start gap-2.5">
+                        <span class="text-[var(--accent-primary)] mt-1 text-[10px]" aria-hidden="true">&#9670;</span>
+                        <span>${escapeHtml(pt)}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                ` : ''}
+
+                ${skillsHtml ? `
+                  <div class="exp-skills-row pt-1">
+                    ${skillsHtml}
+                  </div>
+                ` : ''}
               </div>
 
-              <span class="text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] w-fit shrink-0">
-                ${escapeHtml(exp.period)}
-              </span>
+              <!-- Right Column: Date Badge + Right-Aligned Organisation Logo Centered Below -->
+              <div class="exp-card-aside order-first md:order-none">
+                <span class="text-xs font-mono text-[var(--text-secondary)] px-3 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-color)] whitespace-nowrap">
+                  ${escapeHtml(exp.period)}
+                </span>
+                ${hasLogo ? `
+                  <div class="exp-logo-slot-desktop">
+                    <img src="${escapeHtml(logoMeta.path)}" alt="${escapeHtml(logoMeta.alt || exp.organization)}" loading="lazy" />
+                  </div>
+                ` : ''}
+              </div>
             </div>
-
-            <p class="text-sm text-[var(--text-secondary)] max-w-[74ch] leading-relaxed">
-              ${escapeHtml(exp.description)}
-            </p>
-
-            ${Array.isArray(exp.points) && exp.points.length ? `
-              <ul class="space-y-1.5 text-xs sm:text-[13.5px] text-[var(--text-secondary)] max-w-[74ch] leading-relaxed">
-                ${exp.points.slice(0, 3).map((pt) => `
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-[var(--accent-primary)] mt-1 text-[10px]" aria-hidden="true">&#9670;</span>
-                    <span>${escapeHtml(pt)}</span>
-                  </li>
-                `).join("")}
-              </ul>
-            ` : ''}
-
-            ${skillsHtml ? `
-              <div class="exp-skills-row pt-1">
-                ${skillsHtml}
-              </div>
-            ` : ''}
           </div>
         </article>
       `;

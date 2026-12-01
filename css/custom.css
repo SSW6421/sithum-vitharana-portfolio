@@ -308,24 +308,31 @@ body {
   border-radius: 1rem;
 }
 
-/* Projects Responsive Editorial Grid (1 / 2 / 3 columns matching section max-w-7xl) */
+/* Projects Responsive Editorial Grid (4 compact cards at 1280px+ desktop) */
 .projects-grid-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 22px;
+  gap: 18px;
 }
 
 @media (min-width: 640px) {
   .projects-grid-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 18px;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 960px) {
   .projects-grid-layout {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .projects-grid-layout {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
   }
 }
 
@@ -334,7 +341,7 @@ body {
   background: var(--card-gradient, var(--bg-card));
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-soft);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -347,7 +354,7 @@ body {
 .project-card-editorial:hover {
   transform: translateY(-3px);
   border-color: var(--border-highlight);
-  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.38), 0 0 0 1px var(--border-highlight);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.38), 0 0 0 1px var(--border-highlight);
 }
 
 .project-card-editorial:focus-visible {
@@ -357,14 +364,14 @@ body {
 }
 
 .project-thumb-outer {
-  padding: 10px 10px 0;
+  padding: 8px 8px 0;
 }
 
 .project-thumb-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   background-color: var(--bg-secondary, var(--bg-elevated));
   border: 1px solid var(--border-color);
