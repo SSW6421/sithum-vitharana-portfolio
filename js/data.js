@@ -1054,7 +1054,7 @@ const portfolioData = {
             "Nanduni Rathnayake"
         ],
         "projectUrl": "",
-        "githubUrl": "",
+        "githubUrl": "https://github.com/SSW6421/floodlink-iot-monitoring",
         "demoUrl": "",
         "documentationUrl": "",
         "linkedinUrl": "",

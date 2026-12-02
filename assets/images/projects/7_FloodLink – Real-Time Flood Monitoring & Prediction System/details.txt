@@ -40,6 +40,6 @@ Sithum Vitharana | Olitha Induwara | Yeshini Illagolla | Nanduni Rathnayake
 Tags:
 IoT, LoRa, Machine Learning, Embedded Systems, Environmental Monitoring
 
-GitHub URL:
+GitHub URL: https://github.com/SSW6421/floodlink-iot-monitoring
 Project URL:
 Demo URL:
