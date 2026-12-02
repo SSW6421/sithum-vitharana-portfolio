@@ -2547,7 +2547,7 @@ const portfolioData = {
     email: "ssw6421@gmail.com",
     phone: "+94 76 430 4439",
     location: "Department of Electrical & Electronic Engineering, University of Peradeniya, Sri Lanka",
-    formAction: "https://formspree.io/f/placeholder",
+    formAction: "https://formsubmit.co/ajax/ssw6421@gmail.com",
     availability: "Currently open for International Engineering Internships & Research Collaborations."
   },
 

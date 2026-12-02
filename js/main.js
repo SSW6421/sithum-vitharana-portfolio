@@ -1497,6 +1497,7 @@ function renderContact(contact, personal) {
           <p class="text-xs font-mono text-[var(--text-muted)] mb-6">All inquiries receive a response within 24–48 hours.</p>
 
           <form id="portfolio-contact-form" class="space-y-4">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Your Name *</label>
@@ -1522,10 +1523,10 @@ function renderContact(contact, personal) {
                         class="w-full px-4 py-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-color)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] resize-y"></textarea>
             </div>
 
-            <div class="pt-2 flex items-center justify-between">
-              <span id="form-feedback" class="text-xs font-mono"></span>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <span id="form-feedback" class="text-xs font-mono leading-relaxed" role="status" aria-live="polite"></span>
               <button type="submit" id="form-submit-btn" 
-                      class="px-6 py-3 rounded-lg font-heading font-semibold text-sm bg-[var(--accent-primary)] text-slate-950 hover:bg-[var(--accent-hover)] transition-all shadow-md shadow-teal-500/10 inline-flex items-center gap-2">
+                      class="px-6 py-3 rounded-lg font-heading font-semibold text-sm bg-[var(--accent-primary)] text-slate-950 hover:bg-[var(--accent-hover)] transition-all shadow-md shadow-teal-500/10 inline-flex items-center gap-2 shrink-0">
                 <span>Transmit Message</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </button>
@@ -3320,52 +3321,141 @@ function initSignalLines() {
 /* ==============================================================================
    7. CONTACT FORM & CLIPBOARD HELPERS
    ============================================================================== */
+function buildMailtoFallbackUrl(recipient, name, senderEmail, subject, message) {
+  const fullSubject = subject || "Portfolio Inquiry";
+  const body = `From: ${name} (${senderEmail})\n\n${message}`;
+  return `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(body)}`;
+}
+
 function initContactForm() {
   const form = document.getElementById("portfolio-contact-form");
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  const defaultButtonHtml = `<span>Transmit Message</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const submitBtn = document.getElementById("form-submit-btn");
     const feedback = document.getElementById("form-feedback");
 
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span>Transmitting...</span>`;
+    const name = (form.querySelector('[name="name"]')?.value || "").trim();
+    const senderEmail = (form.querySelector('[name="email"]')?.value || "").trim();
+    const subject = (form.querySelector('[name="subject"]')?.value || "").trim();
+    const message = (form.querySelector('[name="message"]')?.value || "").trim();
+    const honey = form.querySelector('[name="_honey"]')?.value || "";
+
+    // Silently short-circuit honeypot bot fills without calling external endpoint
+    if (honey) {
+      form.reset();
+      return;
     }
 
-    // Simulate sending packet
-    setTimeout(() => {
-      if (feedback) {
-        feedback.innerHTML = `<span class="text-teal-400">&bull; Message successfully queued. Thank you!</span>`;
+    const contactCfg = (typeof portfolioData !== "undefined" && portfolioData.contact) || {};
+    const recipient = contactCfg.email || "ssw6421@gmail.com";
+    const endpoint = contactCfg.formAction && !contactCfg.formAction.includes("placeholder")
+      ? contactCfg.formAction
+      : `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+    const mailtoHref = buildMailtoFallbackUrl(recipient, name, senderEmail, subject, message);
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Sending Message...</span>`;
+    }
+    if (feedback) {
+      feedback.innerHTML = `<span class="text-[var(--text-muted)]">&bull; Sending your message...</span>`;
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email: senderEmail,
+          _replyto: senderEmail,
+          _subject: `Portfolio Inquiry: ${subject}`,
+          subject,
+          message,
+          _template: "table"
+        })
+      });
+
+      let payload = {};
+      try {
+        payload = await response.json();
+      } catch (_) {
+        payload = {};
       }
-      form.reset();
+
+      const succeeded = response.ok && (payload.success === true || payload.success === "true");
+      if (succeeded) {
+        if (feedback) {
+          feedback.innerHTML = `<span class="text-[var(--accent-primary)]">&bull; Message sent to ${escapeHtml(recipient)}. Thank you!</span>`;
+        }
+        form.reset();
+        setTimeout(() => {
+          if (feedback) feedback.innerHTML = "";
+        }, 7000);
+      } else {
+        const msg = String(payload.message || "");
+        const needsActivation = /activat/i.test(msg);
+        if (feedback) {
+          feedback.innerHTML = needsActivation
+            ? `<span class="text-amber-400">&bull; First-time setup pending: check ${escapeHtml(recipient)} for the FormSubmit activation link, or <a href="${escapeHtml(mailtoHref)}" class="underline text-[var(--accent-primary)]">open in email app</a>.</span>`
+            : `<span class="text-rose-400">&bull; Could not deliver online. <a href="${escapeHtml(mailtoHref)}" class="underline text-[var(--accent-primary)]">Open in email app instead</a>.</span>`;
+        }
+      }
+    } catch (_) {
+      if (feedback) {
+        feedback.innerHTML = `<span class="text-rose-400">&bull; Network error sending online. <a href="${escapeHtml(mailtoHref)}" class="underline text-[var(--accent-primary)]">Open in email app instead</a>.</span>`;
+      }
+    } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>Transmit Message</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+        submitBtn.innerHTML = defaultButtonHtml;
       }
-      setTimeout(() => {
-        if (feedback) feedback.innerHTML = "";
-      }, 6000);
-    }, 800);
+    }
   });
+}
+
+function showCopiedButtonState() {
+  const btn = document.getElementById("copy-email-btn");
+  if (!btn) return;
+  const originalText = btn.textContent;
+  btn.textContent = "Copied!";
+  btn.classList.add("text-[var(--accent-primary)]", "border-[var(--accent-primary)]");
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.classList.remove("text-[var(--accent-primary)]", "border-[var(--accent-primary)]");
+  }, 2000);
 }
 
 function copyEmailToClipboard(email) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(email).then(() => {
-      const btn = document.getElementById("copy-email-btn");
-      if (btn) {
-        const originalText = btn.textContent;
-        btn.textContent = "Copied!";
-        btn.classList.add("text-[var(--accent-primary)]", "border-[var(--accent-primary)]");
-        setTimeout(() => {
-          btn.textContent = originalText;
-          btn.classList.remove("text-[var(--accent-primary)]", "border-[var(--accent-primary)]");
-        }, 2000);
-      }
+    navigator.clipboard.writeText(email).then(showCopiedButtonState).catch(() => {
+      fallbackCopyText(email);
     });
+    return;
   }
+  fallbackCopyText(email);
+}
+
+function fallbackCopyText(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showCopiedButtonState();
+  } catch (_) {}
 }
 
 /* ==============================================================================
