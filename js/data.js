@@ -75,7 +75,7 @@ const portfolioData = {
   heroStats: [
     { label: "Engineering Major", value: "B.Sc. Eng (Hons) EEE" },
     { label: "Institution", value: "Univ. of Peradeniya" },
-    { label: "Academic Standing", value: "GPA: 3.68" },
+    { label: "Academic Standing", value: "GPA: 3.58" },
     { label: "G.C.E. Advanced Level", value: "3A (z-score: 2.0306)" }
   ],
 
@@ -98,7 +98,7 @@ const portfolioData = {
         degree: "B.Sc. Eng. (Hons.) in Electrical & Electronic Engineering",
         institution: "University of Peradeniya",
         period: "June 2023 – August 2027 (Expected)",
-        gpa: "Current GPA: 3.68 / 4.00",
+        gpa: "Current GPA: 3.58 / 4.00",
         highlights: [
           "Academic focus: Embedded Systems, Control Systems, Signal Processing, Power Electronics and Robotics."
         ]
