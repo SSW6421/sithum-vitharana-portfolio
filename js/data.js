@@ -642,13 +642,24 @@ const portfolioData = {
         "summary": "An autonomous underwater robotic vehicle developed for intelligent navigation and mission-based operations in underwater environments.",
         "cardSummary": "Autonomous underwater robotics platform for intelligent pool navigation and competition missions.",
         "cardHighlights": "Robotics · Computer Vision · Control Systems",
-        "image": "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
+        "image": "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/7.jpg",
         "imageFit": "cover",
-        "imagePosition": "center 35%",
+        "imagePosition": "center 60%",
         "images": [
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/7.jpg",
             "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/1.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/8.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/5.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/9.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/11.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/4.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/6.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/13.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/14.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/12.jpg",
             "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/2.jpg",
-            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/3.jpg"
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/3.jpg",
+            "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) – Team Yathra/10.jpg"
         ],
         "tags": [
             "Robotics",

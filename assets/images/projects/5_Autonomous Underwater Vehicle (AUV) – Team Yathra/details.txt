@@ -4,6 +4,7 @@ Project Type: International Robotics Competition
 Duration: Oct 2024 – Apr 2025
 Team: Team Yathra – University of Peradeniya
 Featured: true
+Cover Image: 7.jpg
 
 Award: 5th Place – Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025
 
