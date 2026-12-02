@@ -307,7 +307,7 @@ const portfolioData = {
         ],
         "technologies": [],
         "projectUrl": "https://bottlemate.github.io/",
-        "githubUrl": "",
+        "githubUrl": "https://github.com/SSW6421/bottlemate-v2",
         "demoUrl": "",
         "documentationUrl": "",
         "linkedinUrl": "",

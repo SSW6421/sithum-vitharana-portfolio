@@ -15,6 +15,7 @@ Development Period: October – November 2026
 Evaluation Date: 26 November 2026
 Team Summary: Group 05 · University of Peradeniya
 Product Website URL: https://bottlemate.github.io/
+Github Url: https://github.com/SSW6421/bottlemate-v2
 
 Summary:
 A connected hydration base that tracks actual water intake, adapts reminders and synchronises with an Android companion app.

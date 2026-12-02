@@ -19,6 +19,7 @@ window.bottleMateData = {
   "evaluationDate": "26 November 2026",
   "teamSummary": "Group 05 · University of Peradeniya",
   "productWebsiteUrl": "https://bottlemate.github.io/",
+  "githubUrl": "https://github.com/SSW6421/bottlemate-v2",
   "summary": "A connected hydration base that tracks actual water intake, adapts reminders and synchronises with an Android companion app.",
   "heroIntro": "BottleMate V2.0 turns an ordinary bottle into a smart hydration companion. It brings together **custom ESP32-C3 electronics**, a **compact Fusion 360 enclosure**, an **animated OLED interface** and a connected **Android application** in a complete product prototype.",
   "overview": "BottleMate V2.0 takes a different approach to everyday hydration. Instead of relying on fixed reminder intervals, it measures **actual water consumption** and adapts reminders based on drinking behaviour.\n\nBuilding on the original BottleMate V1.0, this version brings together **custom embedded hardware**, **intelligent sensing**, an interactive physical interface and a connected Android application.\n\nThe result is a complete product prototype designed for practical everyday use.",
