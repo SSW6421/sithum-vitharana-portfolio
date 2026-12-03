@@ -1342,7 +1342,7 @@ const portfolioData = {
             "S.S. Vitharana"
         ],
         "projectUrl": "",
-        "githubUrl": "",
+        "githubUrl": "https://github.com/SSW6421/bottlemate-v1",
         "demoUrl": "",
         "documentationUrl": "",
         "linkedinUrl": "",
