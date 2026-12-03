@@ -38,6 +38,6 @@ Sithum Sathsara | Olitha Induwara
 Tags:
 Digital Electronics, Hardware Logic, Product Design, Laser Cutting
 
-GitHub URL:
+GitHub URL: https://github.com/SSW6421/finlit-quiz-buzzer-system
 Project URL:
 Demo URL:

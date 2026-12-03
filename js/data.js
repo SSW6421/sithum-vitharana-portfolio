@@ -1261,7 +1261,7 @@ const portfolioData = {
             }
         },
         "projectUrl": "",
-        "githubUrl": "",
+        "githubUrl": "https://github.com/SSW6421/finlit-quiz-buzzer-system",
         "demoUrl": "",
         "documentationUrl": "",
         "linkedinUrl": "",
