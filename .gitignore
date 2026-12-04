@@ -12,8 +12,21 @@ desktop.ini
 *.sln
 *.sw?
 
-# Temporary files & logs
+# Environment, Credentials & Private Keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Temporary files, backups & logs
 *.log
+*.bak
+*.tmp
+*.orig
+*.rej
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -23,3 +36,19 @@ assets/images/volunteering/STEM_Outreach/
 assets/images/volunteering/STEM_Outreach_Expanded_Update/
 assets/images/volunteering/Water_Safety_Source/
 assets/images/projects/*Package*/
+
+# Local-only leftover / unreferenced files kept on disk outside public Pages repo
+assets/images/about-portrait.jpg
+assets/images/sithum-hero-side.png
+assets/images/hero-portrait.svg
+assets/images/profile-placeholder.svg
+assets/images/project-inverter.svg
+assets/images/project-iot.svg
+assets/images/vol-1.svg
+assets/images/vol-2.svg
+assets/images/vol-3.svg
+assets/images/projects/3_BottleMate V2.0/1.svg
+assets/images/volunteering/water-safety/photos.json
+assets/images/volunteering/stem-outreach/handbook/.gitkeep
+assets/images/volunteering/stem-outreach/workshops/.gitkeep
+projects/bottlemate-v2/README.txt
