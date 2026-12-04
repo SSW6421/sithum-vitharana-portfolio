@@ -147,6 +147,13 @@ body.stem-page {
   gap: 18px;
 }
 
+.stem-page #main-navbar > div:first-child > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
 .stem-brand {
   display: flex;
   align-items: center;
@@ -157,18 +164,31 @@ body.stem-page {
   letter-spacing: -0.02em;
 }
 
-.stem-brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border-highlight);
-  border-radius: 8px;
-  color: var(--accent-primary);
-  background: var(--bg-elevated);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
+.stem-page .brand-avatar {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: center;
+  background-color: #0b1113;
+  border: 1.5px solid var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stem-page #main-navbar a:hover .brand-avatar {
+  transform: scale(1.05);
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+@media (min-width: 640px) {
+  .stem-page .brand-avatar {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .stem-nav-links {
@@ -1063,6 +1083,19 @@ body.stem-page {
 }
 
 @media (max-width: 479px) {
+  .stem-page #main-navbar > div:first-child {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .stem-page #main-navbar > div:first-child > a {
+    gap: 8px;
+  }
+  .stem-brand {
+    font-size: 13px;
+  }
+  .stem-cv-btn {
+    display: none;
+  }
   .stem-justified-rows {
     columns: 1;
   }
