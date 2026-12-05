@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Yathra — Autonomous Underwater Vehicle | Sithum Vitharana</title>
+  <meta name="description" content="Team Yathra (LK01) — University of Peradeniya autonomous underwater vehicle built with locally sourced hardware and custom interfaces. Joint 5th at SAUVC 2025." />
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg" />
+
+  <link rel="stylesheet" href="team-yathra-auv.css?v=2" />
+  <link rel="stylesheet" href="../../css/custom.css?v=2" />
+  <script>document.documentElement.classList.add('auv-project-page');</script>
+
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body class="auv-page bg-[var(--bg-main)] text-[var(--text-primary)] antialiased selection:bg-teal-500 selection:text-slate-950 font-body">
+
+  <!-- Interactive Tech Mesh Canvas Background -->
+  <canvas id="tech-mesh-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Main Navigation -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-200 border-b border-[var(--border-color)] bg-[var(--navbar-bg)] backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="../../index.html#hero" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-lg p-1 shrink-0">
+        <img src="../../assets/images/sithum-header-avatar.jpg" alt="" class="brand-avatar" width="44" height="44" decoding="async" />
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-sm sm:text-base tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+            SITHUM VITHARANA
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-xs font-mono tracking-wider uppercase" aria-label="Main Navigation">
+        <a href="../../index.html#about" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">About</a>
+        <a href="../../index.html#projects" class="nav-link text-[var(--accent-primary)] font-semibold transition-colors py-1">Projects</a>
+        <a href="../../index.html#achievements" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Achievements</a>
+        <a href="../../index.html#experience" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Experience</a>
+        <a href="../../index.html#volunteering" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Volunteering</a>
+        <a href="../../index.html#skills" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Skills</a>
+        <a href="../../index.html#engagements" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Engagements</a>
+        <a href="../../index.html#contact" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" class="theme-toggle p-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-all" aria-label="Toggle theme">
+          <div class="theme-icon flex items-center justify-center"></div>
+        </button>
+
+        <a href="../../assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-all">
+          <span>CV.PDF</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </a>
+
+        <button type="button" id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)]" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[var(--border-color)] bg-[var(--bg-main)] px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+      <nav class="flex flex-col space-y-1 text-sm font-mono" aria-label="Mobile Navigation">
+        <a href="../../index.html#about" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">About</a>
+        <a href="../../index.html#projects" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--accent-primary)] bg-[var(--accent-subtle)]">Projects</a>
+        <a href="../../index.html#achievements" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Achievements</a>
+        <a href="../../index.html#experience" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Experience</a>
+        <a href="../../index.html#volunteering" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Volunteering</a>
+        <a href="../../index.html#skills" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Skills</a>
+        <a href="../../index.html#engagements" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Engagements</a>
+        <a href="../../index.html#contact" class="mobile-nav-link px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-16">
+    <!-- Hero Section -->
+    <section id="auv-hero" class="py-12 sm:py-16 lg:py-20 border-b border-[var(--border-color)]"></section>
+
+    <!-- Sticky Subnav -->
+    <nav id="auv-subnav" aria-label="Project sections" class="sticky top-16 z-30 border-b border-[var(--border-color)] bg-[var(--navbar-bg)] backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="auv-subnav-links" class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-2.5 text-xs font-mono whitespace-nowrap no-scrollbar"></div>
+      </div>
+    </nav>
+
+    <!-- Dynamic Project Sections -->
+    <div id="auv-sections"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-8 border-t border-[var(--border-color)] bg-[var(--bg-card)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-muted)]">
+      <div>
+        &copy; <span id="auv-year">2026</span> Sithum Vitharana &bull; Department of Electrical &amp; Electronic Engineering, University of Peradeniya
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="../../index.html#projects" class="text-[var(--accent-primary)] hover:underline">&larr; Back to Projects</a>
+        <a href="https://sauvc.org/2025/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-primary)] transition-colors">sauvc.org/2025</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <div id="auv-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-6 bg-black/92 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Media Lightbox">
+    <button type="button" id="auv-lb-close" onclick="closeAuvLightbox()"
+            class="absolute top-4 right-4 z-30 p-2.5 rounded-full bg-black/60 text-white hover:text-teal-400 border border-white/10 hover:border-teal-400/50 transition-all focus:outline-none focus:ring-2 focus:ring-teal-400"
+            aria-label="Close media viewer">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <button type="button" id="auv-lb-prev" onclick="navigateAuvLightbox(-1)"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/60 text-white hover:text-teal-400 border border-white/10 hover:border-teal-400/50 transition-all focus:outline-none focus:ring-2 focus:ring-teal-400"
+            aria-label="Previous image">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <button type="button" id="auv-lb-next" onclick="navigateAuvLightbox(1)"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/60 text-white hover:text-teal-400 border border-white/10 hover:border-teal-400/50 transition-all focus:outline-none focus:ring-2 focus:ring-teal-400"
+            aria-label="Next image">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="relative max-w-6xl max-h-[92vh] flex flex-col items-center justify-center p-2 z-20">
+      <div class="relative flex items-center justify-center overflow-hidden rounded-xl bg-black/40 border border-white/10 shadow-2xl">
+        <img id="auv-lb-img" alt="Preview" class="max-h-[78vh] max-w-[90vw] w-auto h-auto object-contain transition-opacity duration-200" />
+      </div>
+      <div class="mt-3 flex items-center justify-between w-full max-w-4xl px-2 text-xs font-mono text-slate-300">
+        <p id="auv-lb-caption" class="truncate pr-4 text-left"></p>
+        <span id="auv-lb-counter" class="text-teal-400 font-bold shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="manifest.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

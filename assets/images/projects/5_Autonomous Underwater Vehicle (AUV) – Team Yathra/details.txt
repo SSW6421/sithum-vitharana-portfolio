@@ -5,6 +5,7 @@ Duration: Oct 2024 – Apr 2025
 Team: Team Yathra – University of Peradeniya
 Featured: true
 Cover Image: 7.jpg
+Custom Page URL: projects/team-yathra-auv/index.html
 
 Award: 5th Place – Singapore Autonomous Underwater Vehicle Challenge (SAUVC) 2025
 

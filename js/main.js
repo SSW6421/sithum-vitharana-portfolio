@@ -911,7 +911,7 @@ function renderProjects(projects) {
                 ${hasCustomPage ? `
                   <a href="${customUrl}"
                      class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-primary)]">
-                    <span>Explore Project</span>
+                    <span>${escapeHtml(project.cardCta || 'Explore Project')}</span>
                     <span aria-hidden="true" class="project-card-arrow">&rarr;</span>
                   </a>
                 ` : `
