@@ -115,7 +115,7 @@ body.auv-page { margin: 0; background: var(--bg-main); color: var(--text-primary
 .auv-step-card:hover { border-color: var(--border-highlight); }
 .auv-step-num { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-primary); margin-bottom: 6px; letter-spacing: .06em; text-transform: uppercase; }
 .auv-step-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 750; }
-.auv-step-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+.auv-step-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; text-align: justify; text-justify: inter-word; }
 .auv-step-card:not(:last-child)::after { content: "→"; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-elevated); border: 1px solid var(--border-color); color: var(--accent-primary); font-family: var(--font-mono); font-size: 11px; z-index: 2; }
 
 /* Contribution Card */
@@ -155,7 +155,7 @@ body.auv-page { margin: 0; background: var(--bg-main); color: var(--text-primary
 .auv-tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .auv-tech-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 18px; }
 .auv-tech-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--accent-primary); font-weight: 750; }
-.auv-tech-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+.auv-tech-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; text-align: justify; text-justify: inter-word; }
 
 /* Pool Testing Natural-Aspect Grid (aspect ratios 0.7664 : 0.5625 : 1.3333 align row height cleanly) */
 .auv-pool-grid { display: grid; grid-template-columns: minmax(0, 0.7664fr) minmax(0, 0.5625fr) minmax(0, 1.3333fr); gap: 14px; align-items: stretch; }

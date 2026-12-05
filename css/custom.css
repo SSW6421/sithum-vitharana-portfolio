@@ -97,6 +97,11 @@ body {
   font-family: var(--font-mono);
 }
 
+.prose-justify {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 /* --- Sticky Header Brand Portrait --- */
 .brand-avatar {
   display: block;

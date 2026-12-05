@@ -603,7 +603,7 @@ function renderHero(data) {
         </div>
 
         <!-- Bio Paragraph -->
-        <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed font-body">
+        <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed font-body prose-justify">
           ${escapeHtml(personal.heroBio || personal.tagline)}
         </p>
 
@@ -648,7 +648,7 @@ function renderAbout(about, personal) {
   const aboutAvatar = about.avatar || personal.avatar;
 
   const paragraphsHtml = about.paragraphs
-    .map((p) => `<p class="text-[var(--text-secondary)] leading-relaxed text-sm mb-2.5 last:mb-0">${escapeHtml(p)}</p>`)
+    .map((p) => `<p class="text-[var(--text-secondary)] leading-relaxed text-sm mb-2.5 last:mb-0 prose-justify">${escapeHtml(p)}</p>`)
     .join("");
 
   const educationHtml = about.education
@@ -662,7 +662,7 @@ function renderAbout(about, personal) {
           ${escapeHtml(edu.institution)} &bull; <span class="text-[var(--text-primary)] font-semibold">${escapeHtml(edu.gpa)}</span>
         </p>
         ${edu.highlights && edu.highlights.length ? `
-          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">${escapeHtml(edu.highlights[0])}</p>
+          <p class="text-xs text-[var(--text-secondary)] leading-relaxed prose-justify">${escapeHtml(edu.highlights[0])}</p>
         ` : ""}
       </div>
     `)
@@ -895,7 +895,7 @@ function renderProjects(projects) {
                 ${escapeHtml(titleText)}
               </h3>
 
-              <p class="text-[13px] text-[var(--text-secondary)] leading-[1.52]">
+              <p class="text-[13px] text-[var(--text-secondary)] leading-[1.52] prose-justify">
                 ${escapeHtml(summaryText)}
               </p>
             </div>
@@ -1084,7 +1084,7 @@ function renderAchievements(achievements) {
                   ${escapeHtml(item.issuer)}
                 </p>` : ''}
               ${item.description ? `
-                <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed">
+                <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed prose-justify">
                   ${escapeHtml(item.description)}
                 </p>` : ''}
             </div>
@@ -1182,12 +1182,12 @@ function renderExperience(experience) {
                   </div>
                 </div>
 
-                <p class="text-sm text-[var(--text-secondary)] max-w-[74ch] leading-relaxed">
+                <p class="text-sm text-[var(--text-secondary)] max-w-none leading-relaxed prose-justify">
                   ${escapeHtml(exp.description)}
                 </p>
 
                 ${Array.isArray(exp.points) && exp.points.length ? `
-                  <ul class="space-y-1.5 text-xs sm:text-[13.5px] text-[var(--text-secondary)] max-w-[74ch] leading-relaxed">
+                  <ul class="space-y-1.5 text-xs sm:text-[13.5px] text-[var(--text-secondary)] max-w-none leading-relaxed">
                     ${exp.points.slice(0, 3).map((pt) => `
                       <li class="flex items-start gap-2.5">
                         <span class="text-[var(--accent-primary)] mt-1 text-[10px]" aria-hidden="true">&#9670;</span>
@@ -1250,7 +1250,7 @@ function renderVolunteering(volunteering) {
             ${escapeHtml(item.subtitle)}
           </p>
         ` : ''}
-        <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-7">
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-7 prose-justify">
           ${escapeHtml(item.summary)}
         </p>
         <div>
@@ -1433,7 +1433,7 @@ function renderContact(contact, personal) {
           <h3 class="text-xl font-bold font-heading text-[var(--text-primary)]">
             Communication Channels
           </h3>
-          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed prose-justify">
             ${escapeHtml(contact.message)}
           </p>
 
@@ -1584,7 +1584,7 @@ function formatProjectRichText(text) {
           .join("");
         return `<ul class="space-y-2 text-sm sm:text-base leading-relaxed">${items}</ul>`;
       }
-      return `<p class="leading-[1.7]">${formatInlineRichText(lines.join(" "))}</p>`;
+      return `<p class="leading-[1.7] prose-justify">${formatInlineRichText(lines.join(" "))}</p>`;
     })
     .join("");
 }
@@ -1718,7 +1718,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
             ${escapeHtml(project.title)}
           </h2>
           ${hero.tagline ? `<p class="text-sm font-semibold text-[var(--accent-primary)]">${escapeHtml(hero.tagline)}</p>` : ""}
-          ${project.summary ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${escapeHtml(project.summary)}</p>` : ""}
+          ${project.summary ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed prose-justify">${escapeHtml(project.summary)}</p>` : ""}
           ${heroBadges.length > 0 ? `
             <div class="flex flex-wrap gap-1.5 pt-0.5">
               ${heroBadges.map((b) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">${escapeHtml(b)}</span>`).join("")}
@@ -1774,7 +1774,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
       return `
         <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
           ${headerHtml}
-          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          <div class="space-y-2 max-w-none">${textHtml}</div>
           ${imgs.length > 0 ? `
             <div class="grid grid-cols-1 ${colsClass} gap-3.5 pt-1">
               ${imgs.map((src) => renderClickableFigure(src, "", isContain ? "aspect-[16/10]" : "aspect-[4/3]", isContain)).join("")}
@@ -1789,7 +1789,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
       return `
         <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
           ${headerHtml}
-          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          <div class="space-y-2 max-w-none">${textHtml}</div>
           ${steps.length > 0 ? `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
               ${steps.map((st, idx) => `
@@ -1805,7 +1805,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
                     ` : ""}
                   </div>
                   <h4 class="text-xs sm:text-sm font-bold font-heading text-[var(--text-primary)]">${escapeHtml(st.title || "")}</h4>
-                  <p class="text-xs text-[var(--text-secondary)] leading-relaxed">${escapeHtml(st.detail || "")}</p>
+                  <p class="text-xs text-[var(--text-secondary)] leading-relaxed prose-justify">${escapeHtml(st.detail || "")}</p>
                 </div>
               `).join("")}
             </div>
@@ -1843,7 +1843,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
       return `
         <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
           ${headerHtml}
-          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          <div class="space-y-2 max-w-none">${textHtml}</div>
           ${cmpSliderHtml}
           ${imgs.length > 0 ? `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
@@ -1860,7 +1860,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
       return `
         <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
           ${headerHtml}
-          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          <div class="space-y-2 max-w-none">${textHtml}</div>
           ${kernels.length > 0 ? `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
               ${kernels.map((k) => `
@@ -1899,7 +1899,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
       return `
         <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
           ${headerHtml}
-          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          <div class="space-y-2 max-w-none">${textHtml}</div>
           ${flow.length > 0 ? `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
               ${flow.map((node, idx) => `
@@ -1909,7 +1909,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
                     ${idx < flow.length - 1 ? `<span class="hidden lg:inline-flex text-[var(--accent-primary)]/75" aria-hidden="true"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></span>` : ""}
                   </div>
                   <h4 class="text-xs sm:text-sm font-bold font-heading text-[var(--text-primary)]">${escapeHtml(node.title || "")}</h4>
-                  <p class="text-xs text-[var(--text-secondary)] leading-relaxed">${escapeHtml(node.detail || "")}</p>
+                  <p class="text-xs text-[var(--text-secondary)] leading-relaxed prose-justify">${escapeHtml(node.detail || "")}</p>
                 </div>
               `).join("")}
             </div>
@@ -1943,7 +1943,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
       return `
         <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-3">
           ${headerHtml}
-          <div class="space-y-2 max-w-4xl">${textHtml}</div>
+          <div class="space-y-2 max-w-none">${textHtml}</div>
           ${metrics.length > 0 ? `
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
               ${metrics.map((m) => `
@@ -2004,7 +2004,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
     return `
       <section class="pt-5 border-t border-[var(--border-color)]/70 space-y-2.5">
         ${headerHtml}
-        <div class="space-y-2 max-w-4xl">${textHtml}</div>
+        <div class="space-y-2 max-w-none">${textHtml}</div>
       </section>
     `;
   }).join("");
@@ -2205,7 +2205,7 @@ function openProjectModal(projectId) {
     .map((s) => `
       <section class="space-y-2 pt-2 border-t border-[var(--border-color)]/60">
         <h3 class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">${s.title}</h3>
-        <div class="max-w-3xl space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
+        <div class="max-w-none space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
           ${formatProjectRichText(s.text)}
         </div>
       </section>
@@ -2307,7 +2307,7 @@ function openProjectModal(projectId) {
         </div>` : ''}
 
       ${project.summary ? `
-        <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed pt-1">
+        <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-none leading-relaxed pt-1 prose-justify">
           ${escapeHtml(project.summary)}
         </p>` : ''}
     </header>
@@ -2320,7 +2320,7 @@ function openProjectModal(projectId) {
       ${overviewText ? `
         <section class="space-y-2">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">Project Overview</h3>
-          <div class="max-w-3xl space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
+          <div class="max-w-none space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
             ${formatProjectRichText(overviewText)}
           </div>
         </section>
@@ -2329,7 +2329,7 @@ function openProjectModal(projectId) {
       ${technicalText ? `
         <section class="space-y-2 pt-2 border-t border-[var(--border-color)]/60">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[var(--accent-primary)] font-semibold">Technical Approach</h3>
-          <div class="max-w-3xl space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
+          <div class="max-w-none space-y-3 text-sm sm:text-base text-[var(--text-secondary)]">
             ${formatProjectRichText(technicalText)}
           </div>
         </section>
@@ -2560,7 +2560,7 @@ function openExperienceModal(eventId) {
       ${event.description ? `
         <div>
           <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-1 font-semibold">About the Experience</h4>
-          <p class="leading-relaxed font-body">${escapeHtml(event.description)}</p>
+          <p class="leading-relaxed font-body prose-justify">${escapeHtml(event.description)}</p>
         </div>` : ''}
 
       ${event.involvement ? `
@@ -2569,7 +2569,7 @@ function openExperienceModal(eventId) {
             <h4 class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold">My Involvement</h4>
             ${event.role ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold border ${roleStyle}">Role: ${escapeHtml(event.role)}</span>` : ''}
           </div>
-          <p class="leading-relaxed text-xs sm:text-sm text-[var(--text-secondary)] font-body">${escapeHtml(event.involvement)}</p>
+          <p class="leading-relaxed text-xs sm:text-sm text-[var(--text-secondary)] font-body prose-justify">${escapeHtml(event.involvement)}</p>
         </div>` : ''}
 
       ${whatIGainedHtml}
@@ -2687,7 +2687,7 @@ function openEngagementModal(eventId) {
             </a>
           ` : ""}
         </div>
-        ${briefText ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-4xl">${escapeHtml(briefText)}</p>` : ""}
+        ${briefText ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-none prose-justify">${escapeHtml(briefText)}</p>` : ""}
       </div>
 
       ${photos.length > 0 ? `
@@ -2876,7 +2876,7 @@ function openAchievementModal(index) {
       <h2 id="experience-modal-title" class="text-xl sm:text-2xl font-bold font-heading text-[var(--text-primary)] mt-1">
         ${escapeHtml(item.title)}
       </h2>
-      ${item.description ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed pt-1">${escapeHtml(item.description)}</p>` : ''}
+      ${item.description ? `<p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed pt-1 prose-justify">${escapeHtml(item.description)}</p>` : ''}
     </div>
 
     ${photosHtml}
