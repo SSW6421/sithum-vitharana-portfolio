@@ -133,6 +133,7 @@ function renderPage(d) {
           '<div class="auv-actions">' +
             '<a class="auv-btn auv-btn-primary" href="' + esc(d.sauvcResultsUrl) + '" target="_blank" rel="noopener noreferrer">View official SAUVC results <span aria-hidden="true">&#8599;</span></a>' +
             '<a class="auv-btn" href="#cad">Inspect Mechanical CAD <span aria-hidden="true">&rarr;</span></a>' +
+            (valid(d.githubUrl) ? '<a class="auv-btn" href="' + esc(d.githubUrl) + '" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>' : '') +
           '</div>' +
         '</div>' +
         photo(d.heroPhoto, 'hero', 0, 'auv-hero-photo') +

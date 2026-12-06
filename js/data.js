@@ -682,7 +682,7 @@ const portfolioData = {
             "Team Yathra – University of Peradeniya"
         ],
         "projectUrl": "",
-        "githubUrl": "",
+        "githubUrl": "https://github.com/SSW6421/sauvc-auv-team-yathra",
         "demoUrl": "",
         "documentationUrl": "",
         "linkedinUrl": "",
