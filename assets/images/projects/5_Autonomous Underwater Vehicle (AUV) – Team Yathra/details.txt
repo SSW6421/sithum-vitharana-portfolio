@@ -39,6 +39,6 @@ Autonomous Robotics, Embedded Systems, Computer Vision, Control Systems, Sensor 
 Tags:
 Robotics, Autonomous Systems, Computer Vision, Embedded Systems, Control Systems
 
-GitHub URL:
-Project URL:
+GitHub URL: https://github.com/SSW6421/sauvc-auv-team-yathra
+Project URL: https://sauvc.org/2025/
 Demo URL:

@@ -9,6 +9,7 @@ window.teamYathraAuvData = {
   heroCopy:
     'We built an autonomous underwater vehicle to represent the University of Peradeniya at the Singapore Autonomous Underwater Vehicle Challenge. With a tight budget, a short build schedule, and limited fabrication resources, we used locally available hardware wherever we could and designed custom parts where we needed them. In Singapore, Team Yathra finished joint fifth.',
   sauvcResultsUrl: 'https://sauvc.org/2025/',
+  githubUrl: 'https://github.com/SSW6421/sauvc-auv-team-yathra',
   sauvcSubmissionPostUrl:
     'https://www.linkedin.com/posts/sauvc_singapore-auv-challenge-activity-7272115664796966912-7YSt',
 
