@@ -846,6 +846,60 @@ html.dark .achievement-badge-scrim {
   transform: translateY(-1px);
 }
 
+/* Featured Enclosure Showcase Card inside Skills Section */
+.skills-featured-card {
+  border-color: var(--border-highlight);
+}
+
+.skills-featured-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.skills-featured-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  display: block;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skills-featured-tag {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(17, 23, 25, 0.84);
+  color: #EFF4F3;
+  border: 1px solid rgba(98, 216, 201, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.skills-featured-arrow {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skills-featured-card:hover .skills-featured-thumb img {
+    transform: scale(1.03);
+  }
+  .skills-featured-card:hover .skills-featured-arrow {
+    transform: translateX(4px);
+  }
+}
+
 /* --- 10. Strict Reduced Motion Support --- */
 @media (prefers-reduced-motion: reduce) {
   #scroll-progress-bar,
@@ -883,7 +937,13 @@ html.dark .achievement-badge-scrim {
   .achievement-card:hover,
   .achievement-card:hover .achievement-media img,
   .achievement-card:hover .achievement-photo-frame img,
+  .skills-featured-card:hover .skills-featured-thumb img,
+  .skills-featured-card:hover .skills-featured-arrow,
   .skill-chip-refined:hover {
     transform: none !important;
+  }
+  .skills-featured-thumb img,
+  .skills-featured-arrow {
+    transition: none !important;
   }
 }

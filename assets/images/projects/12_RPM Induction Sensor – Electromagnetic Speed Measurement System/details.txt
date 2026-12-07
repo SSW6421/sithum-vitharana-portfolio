@@ -40,6 +40,6 @@ S.L. Adams | H.A.O.I.A. Hettiarachchi | S.S. Vitharana
 Tags:
 Sensor Design, Electromagnetics, Instrumentation, Calibration, Data Modelling
 
-GitHub URL:
+GitHub URL: https://github.com/SSW6421/RPM-Sensor
 Project URL:
 Demo URL:

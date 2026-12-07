@@ -1570,7 +1570,7 @@ const portfolioData = {
             "S.S. Vitharana"
         ],
         "projectUrl": "",
-        "githubUrl": "",
+        "githubUrl": "https://github.com/SSW6421/RPM-Sensor",
         "demoUrl": "",
         "documentationUrl": "",
         "linkedinUrl": "",
@@ -2521,6 +2521,26 @@ const portfolioData = {
       ]
     }
   ],
+
+  featuredSkillShowcase: {
+    eyebrow: "Featured Fabrication Practice",
+    title: "Enclosure Design & Fabrication",
+    description: "I plan, design, and fabricate custom housings for electronics, with close attention to component fit, material choice, and assembly.",
+    cta: "View Enclosure Showcase",
+    href: "skills/enclosure-design/index.html",
+    thumbnail: {
+      src: "projects/bottlemate-v2/evaluation/5.jpg",
+      alt: "BottleMate V2.0 compact circular smart base with heat-formed black acrylic outer housing, OLED cutout, and rotary knob",
+      width: 1004,
+      height: 1280
+    },
+    highlights: [
+      "Laser-Cut Acrylic",
+      "Heat-Formed Panels",
+      "3D Printing (FDM)",
+      "PCB & Control Fitment"
+    ]
+  },
 
   // ----------------------------------------------------------------------------
   // 9. PROFESSIONAL MEMBERSHIPS & LANGUAGES
