@@ -1353,6 +1353,60 @@ function renderSkills(skills) {
     })
     .join("");
 
+  // Featured Skill Showcase card (e.g. Enclosure Design & Fabrication)
+  const featured = portfolioData.featuredSkillShowcase;
+  const featuredHtml = featured
+    ? (() => {
+        const thumb = featured.thumbnail || {};
+        const badges = (featured.highlights || [])
+          .map((tag) => `<span class="skill-chip-refined text-[11px]">${escapeHtml(tag)}</span>`)
+          .join("");
+        return `
+          <a href="${escapeHtml(featured.href)}"
+             class="card-glass skills-featured-card md:col-span-2 group block p-5 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
+              <div class="md:col-span-5 lg:col-span-4">
+                <div class="skills-featured-thumb">
+                  <img src="${escapeHtml(thumb.src || '')}"
+                       alt="${escapeHtml(thumb.alt || featured.title)}"
+                       width="${Number(thumb.width) || 1004}"
+                       height="${Number(thumb.height) || 1280}"
+                       loading="lazy"
+                       decoding="async" />
+                  <span class="skills-featured-tag">BottleMate V2</span>
+                </div>
+              </div>
+              <div class="md:col-span-7 lg:col-span-8 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] font-semibold">
+                      ${escapeHtml(featured.eyebrow || 'Featured Skill')}
+                    </span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
+                      3 HARDWARE EXAMPLES
+                    </span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
+                    ${escapeHtml(featured.title)}
+                  </h3>
+                  <p class="text-sm text-[var(--text-secondary)] leading-relaxed mt-2 prose-justify">
+                    ${escapeHtml(featured.description)}
+                  </p>
+                </div>
+                ${badges ? `<div class="flex flex-wrap gap-2">${badges}</div>` : ''}
+                <div class="pt-2 border-t border-[var(--border-color)] flex items-center justify-between">
+                  <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-[var(--accent-primary)]">
+                    <span>${escapeHtml(featured.cta || 'View Enclosure Showcase')}</span>
+                    <span aria-hidden="true" class="skills-featured-arrow">&rarr;</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        `;
+      })()
+    : "";
+
   // Append Professional Memberships and Languages cards
   const memberships = portfolioData.memberships || [];
   const languages = portfolioData.languages || [];
@@ -1406,7 +1460,7 @@ function renderSkills(skills) {
     </div>
   `;
 
-  container.innerHTML = skillsHtml + extraCardHtml;
+  container.innerHTML = skillsHtml + featuredHtml + extraCardHtml;
 }
 
 // --- 3.8 Contact Section ---
