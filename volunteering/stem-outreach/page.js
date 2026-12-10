@@ -104,6 +104,9 @@
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
+    let active = !document.hidden;
+    let raf = null;
+    let resizeTimer = null;
     const count = Math.min(34, Math.max(16, Math.floor((width * height) / 48000)));
     const nodes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
@@ -114,11 +117,22 @@
     }));
 
     window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }, 150);
     });
 
+    document.addEventListener('visibilitychange', () => {
+      active = !document.hidden;
+      cancelAnimationFrame(raf);
+      if (active) raf = requestAnimationFrame(frame);
+    });
+
+    const maxDistSq = 155 * 155;
     function frame() {
+      if (!active) return;
       ctx.clearRect(0, 0, width, height);
       const isDark = document.documentElement.classList.contains('dark');
       const dotColor = isDark ? 'rgba(98, 216, 201, 0.36)' : 'rgba(0, 107, 99, 0.24)';
@@ -140,8 +154,7 @@
           const m = nodes[j];
           const dx = n.x - m.x;
           const dy = n.y - m.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 155) {
+          if (dx * dx + dy * dy < maxDistSq) {
             ctx.strokeStyle = lineColor;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -151,10 +164,10 @@
           }
         }
       }
-      requestAnimationFrame(frame);
+      raf = requestAnimationFrame(frame);
     }
 
-    requestAnimationFrame(frame);
+    if (active) raf = requestAnimationFrame(frame);
   }
 
   // --- Populate Compact Justified Mosaic (2 Groups, Hover-Only Captions) ---
@@ -167,9 +180,10 @@
 
   function buildTileHtml(photo) {
     const caption = photo.caption || '';
+    const displaySrc = window.getWebpThumb ? window.getWebpThumb(photo.src, '../../') : photo.src;
     return `
       <button type="button" class="stem-mosaic-item stem-reveal" style="flex: ${getRatio(photo)} 1 0%;" data-photo-file="${escapeAttr(photo.file)}" data-lightbox-index="${photo.globalIndex}" aria-label="View photograph: ${escapeAttr(caption || photo.file)}">
-        <img src="${photo.src}" alt="${escapeAttr(caption || 'Classroom outreach session')}" loading="lazy" />
+        <img src="${displaySrc}" alt="${escapeAttr(caption || 'Classroom outreach session')}" loading="lazy" decoding="async" />
         ${caption ? `<span class="stem-photo-caption-hover">${escapeHtml(caption)}</span>` : ''}
       </button>`;
   }
@@ -226,9 +240,10 @@
         if (item.ext === '.pdf') {
           return `<a href="${item.src}" target="_blank" rel="noopener noreferrer" class="stem-cv-btn">${escapeHtml(item.file)}</a>`;
         }
+        const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
         return `
           <div class="stem-photo-frame" data-custom-src="${item.src}" data-custom-caption="${escapeAttr(labelPrefix + ' — ' + item.file)}" tabindex="0" role="button" aria-label="View ${escapeAttr(labelPrefix)} media">
-            <img src="${item.src}" alt="${escapeAttr(labelPrefix)}" loading="lazy" />
+            <img src="${displaySrc}" alt="${escapeAttr(labelPrefix)}" loading="lazy" decoding="async" />
           </div>`;
       })
       .join('');

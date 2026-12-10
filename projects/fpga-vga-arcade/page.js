@@ -17,9 +17,10 @@ let activeGallery = null, activeIndex = 0, previousFocus = null;
 
 function photo(item, key, idx, style = '') {
   if (!item) return '';
+  const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
   return (
     '<button class="fa-photo ' + style + '" type="button" data-gallery="' + esc(key) + '" data-index="' + idx + '" aria-label="Enlarge ' + esc(item.caption || 'project photograph') + '">' +
-      '<span class="fa-photo-frame"><img loading="lazy" src="' + esc(item.src) + '" alt="' + esc(item.caption || 'FPGA VGA Arcade media') + '"><span class="fa-photo-zoom" aria-hidden="true">↗</span></span>' +
+      '<span class="fa-photo-frame"><img loading="lazy" decoding="async" src="' + esc(displaySrc) + '" alt="' + esc(item.caption || 'FPGA VGA Arcade media') + '"><span class="fa-photo-zoom" aria-hidden="true">↗</span></span>' +
       (item.caption ? '<span class="fa-caption">' + esc(item.caption) + '</span>' : '') +
     '</button>'
   );
@@ -211,14 +212,14 @@ function initTechMeshCanvas() {
   const ctx = canvas.getContext('2d');
   let width = 0, height = 0, dpr = 1, particles = [], raf;
   const mouse = { x: null, y: null, radius: 170 };
-  let lastScrollY = window.scrollY, scrollVelocity = 0, active = !document.hidden;
+  let lastScrollY = window.scrollY, scrollVelocity = 0, active = !document.hidden, resizeTimer = null;
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth; height = window.innerHeight;
     canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(Math.max(Math.floor((width * height) / 17000), 30), 75);
+    const count = Math.min(Math.max(Math.floor((width * height) / 19000), 28), 64);
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width, y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
@@ -230,25 +231,33 @@ function initTechMeshCanvas() {
     ctx.clearRect(0, 0, width, height); scrollVelocity *= 0.88;
     const isDark = document.documentElement.classList.contains('dark');
     const base = isDark ? 'rgba(98, 216, 201,' : 'rgba(0, 107, 99,';
+    const maxDist = 145, maxDistSq = maxDist * maxDist, mouseRadSq = mouse.radius * mouse.radius;
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx; p.y += p.vy - scrollVelocity * 0.18 * p.d;
       if (p.x < 0 || p.x > width) p.vx *= -1;
       if (p.y < -10) p.y = height + 10; else if (p.y > height + 10) p.y = -10;
+      let mouseDist = -1;
       if (mouse.x !== null && mouse.y !== null) {
-        const dx = mouse.x - p.x, dy = mouse.y - p.y, dist = Math.hypot(dx, dy);
-        if (dist > 0 && dist < mouse.radius) { const f = (mouse.radius - dist) / mouse.radius; p.x -= (dx / dist) * f * 1.15; p.y -= (dy / dist) * f * 1.15; }
+        const dx = mouse.x - p.x, dy = mouse.y - p.y, distSq = dx * dx + dy * dy;
+        if (distSq > 0 && distSq < mouseRadSq) {
+          mouseDist = Math.sqrt(distSq);
+          const f = (mouse.radius - mouseDist) / mouse.radius;
+          p.x -= (dx / mouseDist) * f * 1.15; p.y -= (dy / mouseDist) * f * 1.15;
+        }
       }
       p.pp += p.ps; const pulse = Math.sin(p.pp);
       ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(p.r + pulse * 0.45, 0.75), 0, Math.PI * 2);
       ctx.fillStyle = `${base} ${(isDark ? 0.52 : 0.42) + pulse * 0.12})`; ctx.fill();
       for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 145) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.strokeStyle = `${base} ${(1 - dist / 145) * (isDark ? 0.19 : 0.13)})`; ctx.lineWidth = 0.9; ctx.stroke(); }
+        const p2 = particles[j], dx = p.x - p2.x, dy = p.y - p2.y, distSq = dx * dx + dy * dy;
+        if (distSq < maxDistSq) {
+          const dist = Math.sqrt(distSq);
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.strokeStyle = `${base} ${(1 - dist / maxDist) * (isDark ? 0.19 : 0.13)})`; ctx.lineWidth = 0.9; ctx.stroke();
+        }
       }
-      if (mouse.x !== null && mouse.y !== null) {
-        const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-        if (dist < mouse.radius) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.strokeStyle = `${base} ${(1 - dist / mouse.radius) * (isDark ? 0.34 : 0.24)})`; ctx.lineWidth = 1.15; ctx.stroke(); }
+      if (mouseDist >= 0) {
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.strokeStyle = `${base} ${(1 - mouseDist / mouse.radius) * (isDark ? 0.34 : 0.24)})`; ctx.lineWidth = 1.15; ctx.stroke();
       }
     }
     raf = requestAnimationFrame(draw);
@@ -257,7 +266,8 @@ function initTechMeshCanvas() {
   document.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
   window.addEventListener('scroll', () => { const curY = window.scrollY; scrollVelocity = Math.max(Math.min(curY - lastScrollY, 35), -35); lastScrollY = curY; }, { passive: true });
   document.addEventListener('visibilitychange', () => { active = !document.hidden; cancelAnimationFrame(raf); if (active) raf = requestAnimationFrame(draw); });
-  window.addEventListener('resize', resize); resize(); if (active) raf = requestAnimationFrame(draw);
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
+  resize(); if (active) raf = requestAnimationFrame(draw);
 }
 
 function init() {

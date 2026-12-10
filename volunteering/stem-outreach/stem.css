@@ -542,6 +542,8 @@ body.stem-page {
 .stem-chapter {
   padding: 76px 0;
   border-bottom: 1px solid var(--border-color);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 .stem-chapter-head {
