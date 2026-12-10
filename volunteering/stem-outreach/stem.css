@@ -542,8 +542,6 @@ body.stem-page {
 .stem-chapter {
   padding: 76px 0;
   border-bottom: 1px solid var(--border-color);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
 }
 
 .stem-chapter-head {
@@ -870,8 +868,8 @@ body.stem-page {
 /* --- Scroll Reveal (prefers-reduced-motion safe) --- */
 .stem-reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(8px);
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stem-reveal.is-visible {

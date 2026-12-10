@@ -14,7 +14,8 @@ let activeGallery = null, activeIndex = 0, previousFocus = null;
 function photo(item, key, idx, style = '') {
   if (!item) return '';
   const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
-  return '<button class="bm-photo ' + style + '" type="button" data-gallery="' + esc(key) + '" data-index="' + idx + '" aria-label="Enlarge ' + esc(item.caption || 'project photograph') + '"><span class="bm-photo-frame"><img loading="lazy" decoding="async" src="' + esc(displaySrc) + '" alt="' + esc(item.caption || 'Project photograph') + '"><span class="bm-photo-zoom" aria-hidden="true">↗</span></span>' + (item.caption ? '<span class="bm-caption">' + esc(item.caption) + '</span>' : '') + '</button>';
+  const prio = (key === 'hero' || String(style).includes('hero')) ? 'fetchpriority="high" ' : '';
+  return '<button class="bm-photo ' + style + '" type="button" data-gallery="' + esc(key) + '" data-index="' + idx + '" aria-label="Enlarge ' + esc(item.caption || 'project photograph') + '"><span class="bm-photo-frame"><img ' + prio + 'decoding="async" src="' + esc(displaySrc) + '" alt="' + esc(item.caption || 'Project photograph') + '"><span class="bm-photo-zoom" aria-hidden="true">↗</span></span>' + (item.caption ? '<span class="bm-caption">' + esc(item.caption) + '</span>' : '') + '</button>';
 }
 
 function gallery(key, items, style = '') {
@@ -31,7 +32,7 @@ function featured(key, items, idx = 0, style = '') {
 
 function video(v, title = '', caption = '') {
   if (!v?.src) return '';
-  return '<figure class="bm-video"><video controls playsinline preload="metadata" ' + (v.poster ? 'poster="' + esc(v.poster) + '"' : '') + '><source src="' + esc(v.src) + '" type="video/mp4"></video><figcaption><strong>' + esc(title || 'Project demonstration') + '</strong>' + (caption || v.caption ? '<span>' + esc(caption || v.caption) + '</span>' : '') + '</figcaption></figure>';
+  return '<figure class="bm-video"><video controls playsinline preload="none" ' + (v.poster ? 'poster="' + esc(v.poster) + '"' : '') + '><source src="' + esc(v.src) + '" type="video/mp4"></video><figcaption><strong>' + esc(title || 'Project demonstration') + '</strong>' + (caption || v.caption ? '<span>' + esc(caption || v.caption) + '</span>' : '') + '</figcaption></figure>';
 }
 
 function embed(url, title) {

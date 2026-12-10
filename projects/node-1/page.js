@@ -45,6 +45,7 @@ let previousFocus = null;
 function photo(item, key, idx, style = '') {
   if (!item) return '';
   const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
+  const prio = (key === 'hero' || String(style).includes('hero')) ? 'fetchpriority="high" ' : '';
   return (
     '<button class="nm-photo ' +
     style +
@@ -54,7 +55,7 @@ function photo(item, key, idx, style = '') {
     idx +
     '" aria-label="Enlarge ' +
     esc(item.caption || 'project photograph') +
-    '"><span class="nm-photo-frame"><img loading="lazy" decoding="async" src="' +
+    '"><span class="nm-photo-frame"><img ' + prio + 'decoding="async" src="' +
     esc(displaySrc) +
     '" alt="' +
     esc(item.alt || item.caption || 'Project photograph') +
@@ -79,7 +80,7 @@ function featured(key, items, idx = 0, style = '') {
 function videoBlock(v, title = '', caption = '') {
   if (!v?.src) return '';
   return (
-    '<figure class="nm-feature-card"><video controls playsinline preload="metadata" ' +
+    '<figure class="nm-feature-card"><video controls playsinline preload="none" ' +
     (v.poster ? 'poster="' + esc(v.poster) + '"' : '') +
     ' style="width:100%;aspect-ratio:16/9;background:#080a0d;border-radius:6px"><source src="' +
     esc(v.src) +

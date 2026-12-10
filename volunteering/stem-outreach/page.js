@@ -183,7 +183,7 @@
     const displaySrc = window.getWebpThumb ? window.getWebpThumb(photo.src, '../../') : photo.src;
     return `
       <button type="button" class="stem-mosaic-item stem-reveal" style="flex: ${getRatio(photo)} 1 0%;" data-photo-file="${escapeAttr(photo.file)}" data-lightbox-index="${photo.globalIndex}" aria-label="View photograph: ${escapeAttr(caption || photo.file)}">
-        <img src="${displaySrc}" alt="${escapeAttr(caption || 'Classroom outreach session')}" loading="lazy" decoding="async" />
+        <img src="${displaySrc}" alt="${escapeAttr(caption || 'Classroom outreach session')}" decoding="async" />
         ${caption ? `<span class="stem-photo-caption-hover">${escapeHtml(caption)}</span>` : ''}
       </button>`;
   }
@@ -243,7 +243,7 @@
         const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
         return `
           <div class="stem-photo-frame" data-custom-src="${item.src}" data-custom-caption="${escapeAttr(labelPrefix + ' — ' + item.file)}" tabindex="0" role="button" aria-label="View ${escapeAttr(labelPrefix)} media">
-            <img src="${displaySrc}" alt="${escapeAttr(labelPrefix)}" loading="lazy" decoding="async" />
+            <img src="${displaySrc}" alt="${escapeAttr(labelPrefix)}" fetchpriority="low" decoding="async" />
           </div>`;
       })
       .join('');
@@ -396,6 +396,22 @@
   // --- Scroll Reveal & Sticky Chapter Tracking ---
   function initObservers() {
     const reveals = document.querySelectorAll('.stem-reveal');
+    const revealByHash = (hash) => {
+      if (!hash || hash.length <= 1 || !hash.startsWith('#')) return;
+      try {
+        const target = document.querySelector(hash);
+        if (!target) return;
+        if (target.classList.contains('stem-reveal')) target.classList.add('is-visible');
+        target.querySelectorAll('.stem-reveal').forEach((el) => el.classList.add('is-visible'));
+      } catch (_) {}
+    };
+
+    document.addEventListener('click', (e) => {
+      const link = e.target && typeof e.target.closest === 'function' ? e.target.closest('a[href^="#"]') : null;
+      if (link) revealByHash(link.getAttribute('href'));
+    });
+    if (window.location.hash) revealByHash(window.location.hash);
+
     if (
       'IntersectionObserver' in window &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -409,7 +425,7 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.01, rootMargin: '360px 0px 360px 0px' }
       );
       reveals.forEach((el) => revealObserver.observe(el));
     } else {

@@ -115,8 +115,6 @@ body::before {
 #skills,
 #contact {
   contain: layout style;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
 }
 
 /* --- 4. Section-Specific Atmospheric Backgrounds --- */
