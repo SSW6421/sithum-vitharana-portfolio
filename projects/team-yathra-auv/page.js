@@ -13,6 +13,7 @@ function photo(item, key, idx, extraClass = '') {
   if (!item) return '';
   const aspectStyle = item.aspect ? ' style="aspect-ratio:' + esc(item.aspect) + '"' : '';
   const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
+  const prio = (key === 'hero' || String(extraClass).includes('hero')) ? 'fetchpriority="high" ' : '';
   return (
     '<button class="auv-photo ' +
     extraClass +
@@ -24,7 +25,7 @@ function photo(item, key, idx, extraClass = '') {
     esc(item.caption || item.alt || 'Team Yathra AUV photo') +
     '">' +
       '<span class="auv-photo-frame"' + aspectStyle + '>' +
-        '<img loading="lazy" decoding="async" src="' + esc(displaySrc) + '" alt="' + esc(item.alt || item.caption || 'Team Yathra AUV photograph') + '">' +
+        '<img ' + prio + 'decoding="async" src="' + esc(displaySrc) + '" alt="' + esc(item.alt || item.caption || 'Team Yathra AUV photograph') + '">' +
         '<span class="auv-photo-zoom" aria-hidden="true">&#8599;</span>' +
         (item.caption ? '<span class="auv-photo-overlay-caption">' + esc(item.caption) + '</span>' : '') +
       '</span>' +

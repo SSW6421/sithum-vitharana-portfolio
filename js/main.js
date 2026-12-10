@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSignalLines();
   initModalListeners();
   initContactForm();
+  initInstantNavigationPrefetch();
 });
 
 /* ==============================================================================
@@ -589,15 +590,17 @@ function getOptimizedImgSrc(src) {
 }
 
 function renderPictureImg(src, opts = {}) {
-  const safeSrc = escapeHtml(src || "");
   const entry = typeof window.getWebpThumbMeta === "function" ? window.getWebpThumbMeta(src) : null;
+  const resolvedSrc = escapeHtml((entry && entry.webp) ? entry.webp : (src || ""));
+  const fetchPrio = opts.fetchpriority
+    ? `fetchpriority="${escapeHtml(opts.fetchpriority)}"`
+    : "";
   const attrs = [
     opts.id ? `id="${escapeHtml(opts.id)}"` : "",
-    `src="${safeSrc}"`,
+    `src="${resolvedSrc}"`,
     `alt="${escapeHtml(opts.alt ?? "")}"`,
     opts.ariaHidden ? 'aria-hidden="true"' : "",
-    opts.loading ? `loading="${escapeHtml(opts.loading)}"` : "",
-    opts.fetchpriority ? `fetchpriority="${escapeHtml(opts.fetchpriority)}"` : "",
+    fetchPrio,
     'decoding="async"',
     (opts.width || (entry && entry.w)) ? `width="${Number(opts.width || entry.w)}"` : "",
     (opts.height || (entry && entry.h)) ? `height="${Number(opts.height || entry.h)}"` : "",
@@ -608,9 +611,7 @@ function renderPictureImg(src, opts = {}) {
     .filter(Boolean)
     .join(" ");
 
-  const imgTag = `<img ${attrs} />`;
-  if (!entry || !entry.webp) return imgTag;
-  return `<picture class="contents"><source srcset="${escapeHtml(entry.webp)}" type="image/webp" />${imgTag}</picture>`;
+  return `<img ${attrs} />`;
 }
 function renderAllSections(data) {
   renderHero(data);
@@ -624,6 +625,23 @@ function renderAllSections(data) {
   else if (data.experiences) renderEngagements(data.experiences);
   renderContact(data.contact, data.personal);
   renderFooter(data.personal);
+
+  // Re-align scroll position when arriving via a #section hash (e.g. Back to Projects / Volunteering / Skills)
+  if (window.location.hash && window.location.hash.length > 1) {
+    let targetEl = null;
+    try {
+      targetEl = document.querySelector(window.location.hash);
+    } catch (_) {}
+    if (targetEl) {
+      targetEl.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("is-visible"));
+      if (targetEl.classList.contains("reveal-on-scroll")) targetEl.classList.add("is-visible");
+      const snapToHash = () => targetEl.scrollIntoView({ behavior: "auto", block: "start" });
+      requestAnimationFrame(() => {
+        snapToHash();
+        setTimeout(snapToHash, 60);
+      });
+    }
+  }
 }
 
 // --- 3.1 Hero Section (Inspired by Reference Layout) ---
@@ -1835,7 +1853,6 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
                 class="relative block w-full ${aspectClass} overflow-hidden ${fitContain ? 'bg-[var(--bg-elevated)] p-2' : 'bg-slate-950'} cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]">
           <img src="${safeSrc}"
                alt="${escapeHtml(caption || project.title)}"
-               loading="lazy"
                decoding="async"
                class="w-full h-full ${fitContain ? 'object-contain' : 'object-cover'} transition-transform duration-500 group-hover/fig:scale-[1.02]" />
           <span class="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/60 backdrop-blur-md text-white/90 border border-white/10 opacity-75 group-hover/fig:opacity-100 group-hover/fig:text-teal-300 transition-all" aria-hidden="true">
@@ -2261,7 +2278,7 @@ function openProjectModal(projectId) {
                     onclick="setProjectGalleryIndex(${idx})"
                     aria-label="View image ${idx + 1} of ${currentProjectGalleryImages.length}"
                     class="shrink-0 w-20 sm:w-24 aspect-[16/10] rounded-lg overflow-hidden bg-slate-900 border transition-all duration-200 hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${idx === 0 ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40 opacity-100' : 'border-[var(--border-color)] opacity-65'}">
-              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="${escapeHtml(project.title)} thumbnail ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="${escapeHtml(project.title)} thumbnail ${idx + 1}" fetchpriority="low" decoding="async" class="w-full h-full object-cover" />
             </button>
           `).join("")}
         </div>
@@ -2281,6 +2298,7 @@ function openProjectModal(projectId) {
           <img id="project-gallery-main-img"
                src="${firstDisplaySrc}"
                alt="${escapeHtml(project.title)} — Image 1"
+               fetchpriority="high"
                decoding="async"
                onclick="openProjectLightbox('${project.id}', currentProjectGalleryIndex)"
                class="project-gallery-img relative z-10 w-full max-h-[480px] object-contain cursor-zoom-in select-none" />
@@ -2623,7 +2641,7 @@ function openExperienceModal(eventId) {
              aria-label="Enlarge photograph: ${escapeHtml(p.caption || p.alt || 'Event photo ' + (idx + 1))}"
              onclick="openExperienceLightbox('${event.id}', ${idx})"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openExperienceLightbox('${event.id}', ${idx});}">
-          <img src="${escapeHtml(getOptimizedImgSrc(p.src))}" alt="${escapeHtml(p.alt || event.title)}" loading="lazy" decoding="async"
+          <img src="${escapeHtml(getOptimizedImgSrc(p.src))}" alt="${escapeHtml(p.alt || event.title)}" fetchpriority="low" decoding="async"
                class="w-full h-full object-cover group-hover/photo:scale-105 transition-transform duration-300"
                onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover/photo:opacity-100 transition-opacity flex flex-col justify-end p-3 text-left">
@@ -2830,7 +2848,7 @@ function openEngagementModal(eventId) {
                   onclick="setEngagementGalleryIndex(${idx})"
                   aria-label="View photograph ${idx + 1}"
                   class="shrink-0 w-20 sm:w-24 aspect-[16/10] rounded-lg overflow-hidden border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${idx === 0 ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40 opacity-100' : 'border-[var(--border-color)] opacity-60 hover:opacity-90'}">
-            <img src="${escapeHtml(getOptimizedImgSrc(p.src))}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            <img src="${escapeHtml(getOptimizedImgSrc(p.src))}" alt="" fetchpriority="low" decoding="async" class="w-full h-full object-cover" />
           </button>
         `).join("")}
       </div>
@@ -2860,7 +2878,7 @@ function openEngagementModal(eventId) {
           <div id="engagement-gallery-stage" class="relative w-full h-[44vh] sm:h-[52vh] max-h-[480px] rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-950 flex items-center justify-center group/stage">
             <img id="engagement-gallery-bg-img" src="${escapeHtml(getOptimizedImgSrc(photos[0].src))}" alt="" aria-hidden="true" decoding="async"
                  class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60 brightness-75 pointer-events-none select-none" />
-            <img id="engagement-gallery-main-img" src="${escapeHtml(getOptimizedImgSrc(photos[0].src))}" alt="${escapeHtml(photos[0].alt || event.title)}" decoding="async"
+            <img id="engagement-gallery-main-img" src="${escapeHtml(getOptimizedImgSrc(photos[0].src))}" alt="${escapeHtml(photos[0].alt || event.title)}" fetchpriority="high" decoding="async"
                  onclick="openExperienceLightbox(currentEngagementEventId, currentEngagementPhotoIndex)"
                  class="relative z-10 w-full h-full object-contain cursor-zoom-in select-none" />
 
@@ -3003,9 +3021,9 @@ function openAchievementModal(index) {
                  aria-label="Enlarge photograph ${idx + 1}: ${escapeHtml(item.title)}"
                  onclick="openAchievementLightbox(${index}, ${idx})"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openAchievementLightbox(${index}, ${idx});}">
-              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="" aria-hidden="true" decoding="async"
                    class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-65 brightness-75 pointer-events-none select-none" />
-              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="${escapeHtml(item.title)} — Photo ${idx + 1}" loading="lazy" decoding="async"
+              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="${escapeHtml(item.title)} — Photo ${idx + 1}" decoding="async"
                    class="relative z-10 w-full h-full object-contain group-hover/photo:scale-[1.03] transition-transform duration-300" />
               <div class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-white/90">
                 ${idx + 1} / ${photos.length}
@@ -3451,6 +3469,22 @@ function initScrollReveal() {
   const elements = document.querySelectorAll(".reveal-on-scroll");
   if (!elements.length) return;
 
+  const revealSectionByHash = (hash) => {
+    if (!hash || hash.length <= 1 || !hash.startsWith("#")) return;
+    try {
+      const target = document.querySelector(hash);
+      if (!target) return;
+      if (target.classList.contains("reveal-on-scroll")) target.classList.add("is-visible");
+      target.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("is-visible"));
+    } catch (_) {}
+  };
+
+  document.addEventListener("click", (e) => {
+    const link = e.target && typeof e.target.closest === "function" ? e.target.closest('a[href^="#"]') : null;
+    if (link) revealSectionByHash(link.getAttribute("href"));
+  });
+  if (window.location.hash) revealSectionByHash(window.location.hash);
+
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
@@ -3460,7 +3494,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.01, rootMargin: "360px 0px 360px 0px" }
   );
 
   elements.forEach((el) => revealObserver.observe(el));
@@ -3488,6 +3522,177 @@ function initSignalLines() {
   );
 
   paths.forEach((p) => signalObserver.observe(p));
+}
+
+function initInstantNavigationPrefetch() {
+  if (typeof portfolioData === "undefined") return;
+  const prefetchedUrls = new Set();
+  const prefetchedImgs = new Set();
+
+  const SUBPAGE_ASSETS = {
+    "projects/bottlemate-v2/index.html": [
+      "projects/bottlemate-v2/bottlemate.css?v=4",
+      "projects/bottlemate-v2/manifest.js?v=2",
+      "projects/bottlemate-v2/page.js?v=3",
+      "assets/images/thumbs/1-bf2200cd97.webp"
+    ],
+    "projects/node-1/index.html": [
+      "projects/node-1/node-1.css?v=4",
+      "projects/node-1/manifest.js?v=2",
+      "projects/node-1/page.js?v=3",
+      "assets/images/thumbs/1-node1-v2-finished-fe52348b08.webp"
+    ],
+    "projects/team-yathra-auv/index.html": [
+      "projects/team-yathra-auv/team-yathra-auv.css?v=4",
+      "projects/team-yathra-auv/manifest.js?v=2",
+      "projects/team-yathra-auv/page.js?v=4",
+      "assets/images/thumbs/7-60c6f3018e.webp"
+    ],
+    "projects/fpga-vga-arcade/index.html": [
+      "projects/fpga-vga-arcade/arcade.css?v=4",
+      "projects/fpga-vga-arcade/manifest.js?v=2",
+      "projects/fpga-vga-arcade/page.js?v=3",
+      "assets/images/thumbs/1-aa220468b9.webp"
+    ],
+    "volunteering/stem-outreach/index.html": [
+      "volunteering/stem-outreach/stem.css?v=4",
+      "volunteering/stem-outreach/manifest.js?v=2",
+      "volunteering/stem-outreach/page.js?v=3",
+      "assets/images/thumbs/01-6c966659a6.webp"
+    ],
+    "volunteering/water-safety/index.html": [
+      "volunteering/stem-outreach/stem.css?v=4",
+      "volunteering/water-safety/water-safety.css",
+      "volunteering/water-safety/manifest.js?v=2",
+      "volunteering/stem-outreach/page.js?v=3",
+      "assets/images/thumbs/01-99045cfd6c.webp"
+    ],
+    "skills/enclosure-design/index.html": [
+      "skills/enclosure-design/enclosure.css?v=3",
+      "skills/enclosure-design/manifest.js?v=1",
+      "skills/enclosure-design/page.js?v=3",
+      "assets/images/thumbs/5-9abc7aa223.webp"
+    ]
+  };
+
+  function prefetchDocOrAsset(href) {
+    if (!href || prefetchedUrls.has(href)) return;
+    prefetchedUrls.add(href);
+    if (/\.(webp|jpg|jpeg|png|svg)(\?|$)/i.test(href)) {
+      warmImage(href);
+      return;
+    }
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  function warmImage(src) {
+    if (!src) return;
+    const url = getOptimizedImgSrc(src);
+    if (!url || prefetchedImgs.has(url)) return;
+    prefetchedImgs.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+  }
+
+  function warmSubpage(rawHref) {
+    if (!rawHref) return;
+    const clean = rawHref.split("#")[0].split("?")[0].replace(/^\.\//, "");
+    if (!/^(projects|volunteering|skills)\//i.test(clean)) return;
+    const pageUrl = clean.endsWith("/") ? `${clean}index.html` : clean;
+    prefetchDocOrAsset(pageUrl);
+    const extras = SUBPAGE_ASSETS[pageUrl] || [];
+    extras.forEach(prefetchDocOrAsset);
+  }
+
+  function handleInteractiveWarm(target) {
+    if (!target || typeof target.closest !== "function") return;
+
+    const anchor = target.closest("a[href]");
+    if (anchor) {
+      const href = anchor.getAttribute("href") || "";
+      if (/^(projects|volunteering|skills)\//i.test(href)) {
+        warmSubpage(href);
+      }
+    }
+
+    const projCard = target.closest("[data-project-id]");
+    if (projCard) {
+      const pid = projCard.getAttribute("data-project-id");
+      const proj = (portfolioData.projects || []).find((p) => p.id === pid);
+      if (proj) {
+        if (proj.customPageUrl) warmSubpage(proj.customPageUrl.trim());
+        else (proj.images || []).slice(0, 8).forEach(warmImage);
+      }
+    }
+
+    const onclickEl = target.closest("[onclick]");
+    if (onclickEl) {
+      const oc = onclickEl.getAttribute("onclick") || "";
+      const achMatch = oc.match(/openAchievementModal\(['"]([^'"]+)['"]\)/);
+      if (achMatch) {
+        const item = (portfolioData.achievements || []).find((a) => a.id === achMatch[1]);
+        if (item && Array.isArray(item.photos)) item.photos.forEach(warmImage);
+      }
+      const engMatch = oc.match(/open(?:Engagement|Experience)Modal\(['"]([^'"]+)['"]\)/);
+      if (engMatch) {
+        const ev = (portfolioData.beyondProjects || []).find((b) => b.id === engMatch[1]);
+        if (ev && Array.isArray(ev.photos)) ev.photos.slice(0, 8).forEach((p) => warmImage(p.src));
+      }
+    }
+  }
+
+  document.addEventListener("pointerover", (e) => handleInteractiveWarm(e.target), { passive: true });
+  document.addEventListener("focusin", (e) => handleInteractiveWarm(e.target), { passive: true });
+  document.addEventListener("touchstart", (e) => handleInteractiveWarm(e.target), { passive: true });
+
+  // Quiet idle background warm-up after main page finishes loading
+  window.addEventListener("load", () => {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && conn.saveData) return;
+
+    const queue = [];
+    Object.keys(SUBPAGE_ASSETS).forEach((pageUrl) => {
+      queue.push(() => warmSubpage(pageUrl));
+    });
+    (portfolioData.projects || []).forEach((p) => {
+      if (!p.customPageUrl && Array.isArray(p.images) && p.images[0]) {
+        queue.push(() => warmImage(p.images[0]));
+      }
+    });
+    (portfolioData.achievements || []).forEach((a) => {
+      if (Array.isArray(a.photos)) {
+        a.photos.slice(0, 2).forEach((src) => queue.push(() => warmImage(src)));
+      }
+    });
+    (portfolioData.beyondProjects || []).forEach((ev) => {
+      if (Array.isArray(ev.photos) && ev.photos[0]) {
+        queue.push(() => warmImage(ev.photos[0].src));
+      }
+    });
+
+    const scheduleIdle = window.requestIdleCallback
+      ? (fn) => window.requestIdleCallback(fn, { timeout: 1200 })
+      : (fn) => setTimeout(fn, 140);
+
+    function pump() {
+      if (!queue.length) return;
+      if (document.hidden) {
+        setTimeout(pump, 600);
+        return;
+      }
+      for (let i = 0; i < 2 && queue.length; i++) {
+        const job = queue.shift();
+        try { job(); } catch (_) {}
+      }
+      if (queue.length) setTimeout(() => scheduleIdle(pump), 140);
+    }
+
+    setTimeout(() => scheduleIdle(pump), 650);
+  }, { once: true });
 }
 
 /* ==============================================================================

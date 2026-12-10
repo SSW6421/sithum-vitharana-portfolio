@@ -18,9 +18,10 @@ let activeGallery = null, activeIndex = 0, previousFocus = null;
 function photo(item, key, idx, style = '') {
   if (!item) return '';
   const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
+  const prio = (key === 'hero' || String(style).includes('hero')) ? 'fetchpriority="high" ' : '';
   return (
     '<button class="fa-photo ' + style + '" type="button" data-gallery="' + esc(key) + '" data-index="' + idx + '" aria-label="Enlarge ' + esc(item.caption || 'project photograph') + '">' +
-      '<span class="fa-photo-frame"><img loading="lazy" decoding="async" src="' + esc(displaySrc) + '" alt="' + esc(item.caption || 'FPGA VGA Arcade media') + '"><span class="fa-photo-zoom" aria-hidden="true">↗</span></span>' +
+      '<span class="fa-photo-frame"><img ' + prio + 'decoding="async" src="' + esc(displaySrc) + '" alt="' + esc(item.caption || 'FPGA VGA Arcade media') + '"><span class="fa-photo-zoom" aria-hidden="true">↗</span></span>' +
       (item.caption ? '<span class="fa-caption">' + esc(item.caption) + '</span>' : '') +
     '</button>'
   );
@@ -86,7 +87,7 @@ function renderPage(d) {
     'Gameplay Demonstration',
     '<div class="fa-demo-grid">' +
       (m.video?.src
-        ? '<figure class="fa-video-card"><video controls playsinline preload="metadata" ' +
+        ? '<figure class="fa-video-card"><video controls playsinline preload="none" ' +
           (m.video.poster ? 'poster="' + esc(m.video.poster) + '"' : '') +
           '><source src="' + esc(m.video.src) + '" type="video/mp4"></video><figcaption>' + esc(m.video.caption || 'Gameplay demonstration') + '</figcaption></figure>'
         : '') +

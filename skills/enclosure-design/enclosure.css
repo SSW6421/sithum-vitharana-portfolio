@@ -282,8 +282,6 @@ body.enc-page { margin: 0; background: var(--bg-main); color: var(--text-primary
 .enc-section {
   padding: 38px 0 42px;
   border-bottom: 1px solid var(--border-color);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 620px;
 }
 .enc-section:nth-of-type(even) {
   background: rgba(128, 150, 154, .035);
