@@ -19,44 +19,18 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
-  <!-- Google Fonts Preconnect -->
+  <!-- Google Fonts Preconnect & Non-Blocking Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            tealAccent: {
-              DEFAULT: '#2dd4bf',
-              hover: '#14b8a6',
-              subtle: 'rgba(45, 212, 191, 0.12)',
-            },
-            charcoal: {
-              950: '#131516',
-              900: '#181b1c',
-              850: '#202426',
-              800: '#272c2e',
-              700: '#343a3d',
-            }
-          },
-          fontFamily: {
-            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-            body: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Preload Above-the-Fold Hero Portrait -->
+  <link rel="preload" as="image" type="image/webp" href="assets/images/sithum-portrait.webp" fetchpriority="high" />
 
-  <!-- Custom CSS Design System -->
-  <link rel="stylesheet" href="css/custom.css?v=3" />
-  <link rel="stylesheet" href="css/sections-refined.css?v=4" />
+  <!-- Pre-Compiled Static Tailwind CSS + Custom Design System -->
+  <link rel="stylesheet" href="css/tailwind.min.css?v=1" />
+  <link rel="stylesheet" href="css/custom.css?v=4" />
+  <link rel="stylesheet" href="css/sections-refined.css?v=5" />
 </head>
 
 <body class="bg-[var(--bg-main)] text-[var(--text-primary)] antialiased selection:bg-teal-500 selection:text-slate-950 font-body">
@@ -406,8 +380,8 @@
   </div>
 
 
-  <!-- Scripts (Load Data first, then Main Interactions) -->
-  <script src="js/data.js?v=5"></script>
-  <script src="js/main.js?v=4"></script>
+  <!-- Scripts (Deferred so HTML paints first; execution order preserved) -->
+  <script src="js/data.js?v=5" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>

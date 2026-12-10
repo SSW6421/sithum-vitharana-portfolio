@@ -87,17 +87,36 @@ html.dark {
   color: var(--accent-primary);
 }
 
-/* --- 3. Subtle Global Grain Texture --- */
+/* --- 3. Subtle Global Grain Texture (Lightweight Cached Raster Tile) --- */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  contain: strict;
   opacity: 0.024;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-image: url("data:image/webp;base64,UklGRrwCAABXRUJQVlA4ILACAACwCQCdASowADAAPqE+mEqmIyKhuMwAwBQJaQAUYHSDVCBAnARwK4CkT8hzZfRrevz91fZNb2yq2h+9DRyfvgZnb+1jbMczz2/zoxDBUukxlfoZUcsMAAD9r1Y74AJl+ejd5a7zrmcJ3Hj6Oke9GdJBkJcmNvJw8FsqK3ijtPPjNUbIvs0+aUQ7IQ0BUgdnohg7nIDK3Lu+YUcKp7r1vA/j2CTvfeDjuomffK7yj/C/09//SIxZPgNiOQYSLetJ/wxo8gywk89cBbw2scP4i/lZDrYwAA7RKoHHgQPlMU+5qoehkjsuY0ncJV1J8Ec+D35QDInLS/FhFp7OK8dv//xsZOsfxhlXJwv+TPPPwX7PmZAB2DmT8uPl0oeuaC+KDgLjvgWmEr/q5JycrIzokldnwws9ZaeGEg1MKP4ochytJpgwV3HXNi5JGfXaIxIwp91sUZcbrkA3qsV8ZGnyEQw8zrJN5Y8QilIxpDO/WqgI3G63AZXcMxvzKeap3gfXzrQw2buXyLynTH/pjXk5X0uT5fEygzMjBO88BJ8q/5uv5Hlh+2FOTBKwerdTgukpyLMoUgGRfdQsNbSmIxbGLFFk8laMtgsQ//IZMoEf33PiACV1tDtcZkhwc1u/pxYjLefGE7TC/rRSsqmYpZ9HzKBoXj5LxCRqMRNiE1oZv1ESktzU5vBw/5ErMU0cNhQomC1M+M4M9OhlM8ornp0kR1K3xGzLR8xQD4ICulwpZYp8dSUWOLtpGlEgmw73RU4wOrCeT3MTV4pEWmbmmPNDqkvkFrRTSCXlQh5wlzWOZBJk3KmQxprpyTCtwNA83jGRvDrNoW7iJ3lxOY4yPDYiOmraZF8J5cKlQ0MkCaysRgLPZPvMHnvoiRGFS2oQseDPnYIN3p90SZmY3X6ssMGpAAAA");
   background-repeat: repeat;
-  background-size: 180px 180px;
+  background-size: 96px 96px;
+}
+
+/* Section Layout Isolation & Offscreen Paint Deferral */
+#hero,
+#about,
+#projects {
+  contain: layout style;
+}
+
+#achievements,
+#experience,
+#volunteering,
+#engagements,
+#skills,
+#contact {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
 }
 
 /* --- 4. Section-Specific Atmospheric Backgrounds --- */
@@ -243,7 +262,6 @@ html.dark #projects .projects-grid-bg::after {
     radial-gradient(ellipse 46% 40% at 18% 24%, rgba(8, 124, 114, 0.065) 0%, transparent 72%),
     radial-gradient(ellipse 50% 44% at 82% 76%, rgba(73, 91, 94, 0.07) 0%, transparent 74%);
   animation: section-ambient-breathe 18s ease-in-out infinite alternate;
-  will-change: transform, opacity;
 }
 
 html.dark #about::before,
@@ -395,7 +413,7 @@ html.dark .project-card-editorial::before {
   z-index: 0;
 }
 
-.project-thumb-wrap > .project-thumb-img {
+.project-thumb-wrap .project-thumb-img {
   position: relative;
   z-index: 1;
 }
