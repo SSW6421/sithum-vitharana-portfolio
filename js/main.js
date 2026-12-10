@@ -98,15 +98,34 @@ function initTechMeshCanvas() {
   }
 
   const ctx = canvas.getContext("2d");
+  if (!ctx) return;
   let width = 0;
   let height = 0;
   let dpr = 1;
   let particles = [];
-  let mouse = { x: null, y: null, radius: 170 };
   let lastScrollY = window.scrollY;
   let scrollVelocity = 0;
-  let animationFrameId;
+  let animationFrameId = null;
+  let resizeTimer = null;
   let isCanvasActive = !document.hidden;
+  let isCanvasVisible = false;
+  let cachedBounds = [];
+
+  function cacheSectionBounds() {
+    const specs = [
+      { id: "hero", opacity: 0 },
+      { id: "about", opacity: 0 },
+      { id: "projects", opacity: 0 },
+      { id: "volunteering", opacity: 0.22 },
+      { id: "engagements", opacity: 0.22 }
+    ];
+    cachedBounds = specs
+      .map((s) => {
+        const el = document.getElementById(s.id);
+        return el ? { top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, opacity: s.opacity } : null;
+      })
+      .filter(Boolean);
+  }
 
   function resizeCanvas() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -116,6 +135,7 @@ function initTechMeshCanvas() {
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     initParticles();
+    cacheSectionBounds();
   }
 
   function initParticles() {
@@ -141,28 +161,37 @@ function initTechMeshCanvas() {
     }
   }
 
-  function updateSectionOpacity() {
-    const viewMid = window.scrollY + height * 0.45;
-    const heroEl = document.getElementById("hero");
-    const aboutEl = document.getElementById("about");
-    const projEl = document.getElementById("projects");
-    const volEl = document.getElementById("volunteering");
-    const engEl = document.getElementById("engagements");
-
-    const inSection = (el) => el && viewMid >= el.offsetTop && viewMid <= el.offsetTop + el.offsetHeight;
-
-    // Keep Hero & About handled by their scoped NODE 1 particle layers, and keep Projects static
-    if (inSection(heroEl) || inSection(aboutEl) || inSection(projEl)) {
-      canvas.style.opacity = "0";
-    } else if (inSection(volEl) || inSection(engEl)) {
-      canvas.style.opacity = "0.22";
-    } else {
-      canvas.style.opacity = "0.75";
+  function syncCanvasLoop() {
+    if (isCanvasActive && isCanvasVisible) {
+      if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(renderMesh);
+      }
+    } else if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
     }
   }
 
+  function updateSectionOpacity() {
+    const viewMid = window.scrollY + height * 0.45;
+    let nextOpacity = 0.75;
+    for (let i = 0; i < cachedBounds.length; i++) {
+      const b = cachedBounds[i];
+      if (viewMid >= b.top && viewMid <= b.bottom) {
+        nextOpacity = b.opacity;
+        break;
+      }
+    }
+    canvas.style.opacity = String(nextOpacity);
+    isCanvasVisible = nextOpacity > 0;
+    syncCanvasLoop();
+  }
+
   function renderMesh() {
-    if (!isCanvasActive) return;
+    if (!isCanvasActive || !isCanvasVisible) {
+      animationFrameId = null;
+      return;
+    }
 
     ctx.clearRect(0, 0, width, height);
 
@@ -173,6 +202,7 @@ function initTechMeshCanvas() {
     const nodeBase = isDark ? "rgba(87, 207, 194," : "rgba(8, 124, 114,";
     const lineBase = isDark ? "rgba(87, 207, 194," : "rgba(8, 124, 114,";
     const maxDistance = 130;
+    const maxDistanceSq = maxDistance * maxDistance;
 
     // Update & draw particles
     for (let i = 0; i < particles.length; i++) {
@@ -197,14 +227,15 @@ function initTechMeshCanvas() {
       ctx.fillStyle = `${nodeBase} ${nodeAlpha})`;
       ctx.fill();
 
-      // Connect particle to neighboring nodes (faint thin lines)
+      // Connect particle to neighboring nodes (squared-distance guard avoids sqrt overhead)
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dx = p.x - p2.x;
         const dy = p.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+        const distSq = dx * dx + dy * dy;
 
-        if (dist < maxDistance) {
+        if (distSq < maxDistanceSq) {
+          const dist = Math.sqrt(distSq);
           const alpha = (1 - dist / maxDistance) * (isDark ? 0.09 : 0.07);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
@@ -219,34 +250,40 @@ function initTechMeshCanvas() {
     animationFrameId = requestAnimationFrame(renderMesh);
   }
 
+  let scrollTicking = false;
   window.addEventListener("scroll", () => {
     const curY = window.scrollY;
     scrollVelocity = Math.max(Math.min(curY - lastScrollY, 35), -35);
     lastScrollY = curY;
-    updateSectionOpacity();
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateSectionOpacity();
+        scrollTicking = false;
+      });
+    }
   }, { passive: true });
 
-  // Pause animation only when browser tab is hidden
+  // Pause animation when browser tab is hidden
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      isCanvasActive = false;
-      cancelAnimationFrame(animationFrameId);
-    } else {
-      isCanvasActive = true;
-      cancelAnimationFrame(animationFrameId);
-      animationFrameId = requestAnimationFrame(renderMesh);
-    }
+    isCanvasActive = !document.hidden;
+    syncCanvasLoop();
   });
 
   window.addEventListener("resize", () => {
-    resizeCanvas();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resizeCanvas();
+      updateSectionOpacity();
+    }, 140);
   });
+
+  if ("ResizeObserver" in window && document.body) {
+    new ResizeObserver(() => cacheSectionBounds()).observe(document.body);
+  }
 
   resizeCanvas();
   updateSectionOpacity();
-  if (isCanvasActive) {
-    animationFrameId = requestAnimationFrame(renderMesh);
-  }
 }
 
 /* ==============================================================================
@@ -268,6 +305,8 @@ function initHeroAboutWireframe() {
       visible: true,
       w: 0,
       h: 0,
+      docLeft: 0,
+      docTop: 0,
       particles: []
     });
   }
@@ -281,6 +320,8 @@ function initHeroAboutWireframe() {
       visible: false,
       w: 0,
       h: 0,
+      docLeft: 0,
+      docTop: 0,
       particles: []
     });
   }
@@ -315,12 +356,19 @@ function initHeroAboutWireframe() {
     }));
   }
 
+  function updateLayerBounds(layer) {
+    if (!layer.section) return;
+    const rect = layer.section.getBoundingClientRect();
+    layer.docLeft = rect.left + window.scrollX;
+    layer.docTop = rect.top + window.scrollY;
+    layer.w = Math.max(1, Math.floor(rect.width));
+    layer.h = Math.max(1, Math.floor(rect.height));
+  }
+
   function resizeLayer(layer) {
     if (!layer.section) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const rect = layer.section.getBoundingClientRect();
-    layer.w = Math.max(1, Math.floor(rect.width));
-    layer.h = Math.max(1, Math.floor(rect.height));
+    updateLayerBounds(layer);
     layer.canvas.width = Math.floor(layer.w * dpr);
     layer.canvas.height = Math.floor(layer.h * dpr);
     const ctx = layer.canvas.getContext("2d");
@@ -328,7 +376,7 @@ function initHeroAboutWireframe() {
     populateParticles(layer);
   }
 
-  function drawLayer(layer, animate) {
+  function drawLayer(layer, animate, scrollX, scrollY) {
     const ctx = layer.canvas.getContext("2d");
     if (!ctx || !layer.w || !layer.h || !layer.section) return;
 
@@ -337,15 +385,16 @@ function initHeroAboutWireframe() {
     const isDark = document.documentElement.classList.contains("dark");
     const base = isDark ? "rgba(98, 216, 201," : "rgba(0, 107, 99,";
     const maxDist = 145;
+    const maxDistSq = maxDist * maxDist;
+    const mouseRadiusSq = layer.mouseRadius * layer.mouseRadius;
     const k = layer.intensity;
 
-    // Resolve viewport cursor position relative to this section
+    // Resolve viewport cursor position using cached document coordinates (no per-frame getBoundingClientRect)
     let localMouseX = null;
     let localMouseY = null;
     if (animate && pointer.active && pointer.clientX !== null && pointer.clientY !== null) {
-      const rect = layer.section.getBoundingClientRect();
-      const lx = pointer.clientX - rect.left;
-      const ly = pointer.clientY - rect.top;
+      const lx = pointer.clientX + scrollX - layer.docLeft;
+      const ly = pointer.clientY + scrollY - layer.docTop;
       if (lx >= -layer.mouseRadius && lx <= layer.w + layer.mouseRadius &&
           ly >= -layer.mouseRadius && ly <= layer.h + layer.mouseRadius) {
         localMouseX = lx;
@@ -367,8 +416,9 @@ function initHeroAboutWireframe() {
         if (localMouseX !== null && localMouseY !== null) {
           const dx = localMouseX - p.x;
           const dy = localMouseY - p.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 0 && dist < layer.mouseRadius) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 0 && distSq < mouseRadiusSq) {
+            const dist = Math.sqrt(distSq);
             const f = (layer.mouseRadius - dist) / layer.mouseRadius;
             p.x -= (dx / dist) * f * layer.repelStrength;
             p.y -= (dy / dist) * f * layer.repelStrength;
@@ -384,11 +434,14 @@ function initHeroAboutWireframe() {
       ctx.fillStyle = `${base} ${nodeAlpha.toFixed(3)})`;
       ctx.fill();
 
-      // Inter-particle connections (matching NODE 1)
+      // Inter-particle connections (squared-distance early exit before Math.sqrt)
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < maxDist) {
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < maxDistSq) {
+          const dist = Math.sqrt(distSq);
           const linkAlpha = (1 - dist / maxDist) * (isDark ? 0.21 : 0.14) * k;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
@@ -401,9 +454,11 @@ function initHeroAboutWireframe() {
 
       // Thin teal cursor-to-particle line fading as cursor moves away
       if (localMouseX !== null && localMouseY !== null) {
-        const dist = Math.hypot(p.x - localMouseX, p.y - localMouseY);
-        if (dist < layer.mouseRadius) {
-          const proximity = 1 - dist / layer.mouseRadius;
+        const dx = p.x - localMouseX;
+        const dy = p.y - localMouseY;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < mouseRadiusSq) {
+          const proximity = 1 - Math.sqrt(distSq) / layer.mouseRadius;
           const cursorAlpha = proximity * (isDark ? 0.46 : 0.32) * k;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
@@ -418,12 +473,14 @@ function initHeroAboutWireframe() {
 
   function renderFrame() {
     scrollVelocity *= 0.88;
+    const sx = window.scrollX;
+    const sy = window.scrollY;
     let anyVisible = false;
 
     for (const layer of layers) {
       if (layer.visible) {
         anyVisible = true;
-        drawLayer(layer, true);
+        drawLayer(layer, true, sx, sy);
       }
     }
 
@@ -437,8 +494,10 @@ function initHeroAboutWireframe() {
   function renderStatic() {
     cancelAnimationFrame(rafId);
     rafId = null;
+    const sx = window.scrollX;
+    const sy = window.scrollY;
     for (const layer of layers) {
-      drawLayer(layer, false);
+      drawLayer(layer, false, sx, sy);
     }
   }
 
@@ -505,17 +564,80 @@ function initHeroAboutWireframe() {
 
   const themeObserver = new MutationObserver(() => {
     if (!isMotionEnabled()) renderStatic();
-    else layers.forEach((l) => l.visible && drawLayer(l, false));
+    else {
+      const sx = window.scrollX;
+      const sy = window.scrollY;
+      layers.forEach((l) => l.visible && drawLayer(l, false, sx, sy));
+    }
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+  if ("ResizeObserver" in window && document.body) {
+    new ResizeObserver(() => layers.forEach(updateLayerBounds)).observe(document.body);
+  }
 
   if (isMotionEnabled()) syncLoop();
   else renderStatic();
 }
 
 /* ==============================================================================
-   3. DYNAMIC SECTION RENDERERS
+   3. DYNAMIC SECTION RENDERERS & RESPONSIVE WEBP THUMBNAIL HELPER
    ============================================================================== */
+const CARD_THUMB_MAP = {
+  "assets/images/sithum-portrait.png": { webp: "assets/images/sithum-portrait.webp", w: 819, h: 1024 },
+  "assets/images/sithum-side.jpg": { webp: "assets/images/sithum-side.webp", w: 640, h: 800 },
+  "assets/images/projects/2_NODE 1 \u2013 Smart & Intelligent Power Socket/1.jpeg": { webp: "assets/images/thumbs/1-e6145190c7.webp", w: 1000, h: 1333 },
+  "projects/bottlemate-v2/1.jpg": { webp: "assets/images/thumbs/1-84cb082dd2.webp", w: 1000, h: 754 },
+  "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) \u2013 Team Yathra/7.jpg": { webp: "assets/images/thumbs/7-60c6f3018e.webp", w: 960, h: 1280 },
+  "assets/images/projects/6_Sobel Filter \u2013 Verilog Edge Detection/1.jpg": { webp: "assets/images/thumbs/1-8181a3f0cf.webp", w: 1000, h: 562 },
+  "assets/images/projects/7_FloodLink \u2013 Real-Time Flood Monitoring & Prediction System/4.jpg": { webp: "assets/images/thumbs/4-63bed3ee96.webp", w: 1000, h: 752 },
+  "assets/images/projects/8_Buzzer_system/8_Buzzer system/1.jpg": { webp: "assets/images/thumbs/1-64cbcd709b.webp", w: 1000, h: 753 },
+  "assets/images/projects/9_Bottle Mate V1.0 \u2013 Adaptive Hydration Monitoring System/1.jpeg": { webp: "assets/images/thumbs/1-7c0bb55b8a.webp", w: 1000, h: 752 },
+  "assets/images/projects/10_FPGA VGA Arcade \u2013 Basys 3/1.jpg": { webp: "assets/images/thumbs/1-aa220468b9.webp", w: 1000, h: 1333 },
+  "assets/images/projects/11_Smart Voice-Based Attendance System/2.jpg": { webp: "assets/images/thumbs/2-9257a0f276.webp", w: 1000, h: 752 },
+  "assets/images/projects/12_RPM Induction Sensor \u2013 Electromagnetic Speed Measurement System/3.jpg": { webp: "assets/images/thumbs/3-383a886f98.webp", w: 1000, h: 752 },
+  "assets/images/achievements/1_UPAA USA 2026/1.jpg": { webp: "assets/images/thumbs/1-5426ff21f7.webp", w: 1000, h: 667 },
+  "assets/images/achievements/2_SAUVC 2025/2.jpg": { webp: "assets/images/thumbs/2-f383c74400.webp", w: 1000, h: 750 },
+  "assets/images/achievements/3_EngEx 2025/4.jpg": { webp: "assets/images/thumbs/4-39a3ba5d02.webp", w: 1000, h: 667 },
+  "assets/images/achievements/4_SLIoT 2022/4.jpeg": { webp: "assets/images/thumbs/4-519e9fc0fa.webp", w: 1000, h: 759 },
+  "assets/images/engagements/01_EngEx 2025/1.jpg": { webp: "assets/images/thumbs/1-3b99316cac.webp", w: 1000, h: 779 },
+  "assets/images/engagements/02_Luminex EEES Night/1.0jpg.jpg": { webp: "assets/images/thumbs/1-0jpg-098947656f.webp", w: 1000, h: 815 },
+  "assets/images/engagements/03_IEEE ICEEET 2026/1.jpg": { webp: "assets/images/thumbs/1-e43705d9af.webp", w: 1000, h: 647 },
+  "assets/images/engagements/04_ICPC Sri Lanka 2025-26/1.0jpg.jpg": { webp: "assets/images/thumbs/1-0jpg-61049c2f08.webp", w: 1000, h: 737 },
+  "assets/images/engagements/06_SAUVC 2025/1.jpg": { webp: "assets/images/thumbs/1-0600caf61b.webp", w: 1000, h: 1277 },
+  "assets/images/engagements/07_Techno 2026/1.jpg": { webp: "assets/images/thumbs/1-7bb4ee0075.webp", w: 1000, h: 667 },
+  "assets/images/engagements/11_IEEE ICIIS 2025/1.jpg": { webp: "assets/images/thumbs/1-9c30fc322b.webp", w: 1000, h: 666 },
+  "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811749378.jpg": { webp: "assets/images/thumbs/fb-img-1771811749378-3b1050c3e4.webp", w: 1000, h: 667 },
+  "assets/images/engagements/13_SupremeSAT Field Visit/1.jpg": { webp: "assets/images/thumbs/1-b2f797e6d0.webp", w: 1000, h: 1333 },
+  "assets/images/volunteering/stem-outreach/photos/01.jpg": { webp: "assets/images/thumbs/01-6c966659a6.webp", w: 1000, h: 667 },
+  "assets/images/volunteering/water-safety/photos/01.jpg": { webp: "assets/images/thumbs/01-99045cfd6c.webp", w: 1000, h: 1000 },
+  "projects/bottlemate-v2/evaluation/5.jpg": { webp: "assets/images/thumbs/5-9abc7aa223.webp", w: 1000, h: 1275 }
+};
+
+function renderPictureImg(src, opts = {}) {
+  const safeSrc = escapeHtml(src || "");
+  const entry = CARD_THUMB_MAP[src];
+  const attrs = [
+    opts.id ? `id="${escapeHtml(opts.id)}"` : "",
+    `src="${safeSrc}"`,
+    `alt="${escapeHtml(opts.alt ?? "")}"`,
+    opts.ariaHidden ? 'aria-hidden="true"' : "",
+    opts.loading ? `loading="${escapeHtml(opts.loading)}"` : "",
+    opts.fetchpriority ? `fetchpriority="${escapeHtml(opts.fetchpriority)}"` : "",
+    'decoding="async"',
+    (opts.width || (entry && entry.w)) ? `width="${Number(opts.width || entry.w)}"` : "",
+    (opts.height || (entry && entry.h)) ? `height="${Number(opts.height || entry.h)}"` : "",
+    opts.style ? `style="${escapeHtml(opts.style)}"` : "",
+    opts.className ? `class="${escapeHtml(opts.className)}"` : "",
+    opts.onerror ? `onerror="${opts.onerror}"` : ""
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const imgTag = `<img ${attrs} />`;
+  if (!entry || !entry.webp) return imgTag;
+  return `<picture class="contents"><source srcset="${escapeHtml(entry.webp)}" type="image/webp" />${imgTag}</picture>`;
+}
 function renderAllSections(data) {
   renderHero(data);
   renderAbout(data.about, data.personal);
@@ -584,8 +706,12 @@ function renderHero(data) {
       <div class="lg:col-span-4 flex justify-center items-end relative z-10 order-first lg:order-none my-2 lg:my-0">
         <div id="hero-portrait-frame" class="hero-portrait-frame">
           <div class="hero-portrait-glow"></div>
-          <img id="hero-portrait-img" src="${personal.avatar}" alt="${escapeHtml(personal.fullName)} Portrait" 
-               class="hero-portrait-img" />
+          ${renderPictureImg(personal.avatar, {
+            id: "hero-portrait-img",
+            alt: `${personal.fullName} Portrait`,
+            className: "hero-portrait-img",
+            fetchpriority: "high"
+          })}
         </div>
       </div>
 
@@ -694,8 +820,11 @@ function renderAbout(about, personal) {
         <div class="card-static p-5 sm:p-6 flex items-center">
           <div class="flex flex-col sm:flex-row items-center gap-5 w-full">
             <div class="w-32 sm:w-36 md:w-40 aspect-[4/5] rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-elevated)] shrink-0 shadow-sm">
-              <img src="${aboutAvatar}" alt="${escapeHtml(personal.fullName)} Profile"
-                   class="w-full h-full object-cover object-top" />
+              ${renderPictureImg(aboutAvatar, {
+                alt: `${personal.fullName} Profile`,
+                loading: "lazy",
+                className: "w-full h-full object-cover object-top"
+              })}
             </div>
             <div class="min-w-0 flex-1 text-left">
               <h3 class="text-base sm:text-lg font-bold font-heading text-[var(--text-primary)] mb-2.5 flex items-center gap-2">
@@ -869,12 +998,13 @@ function renderProjects(projects) {
           <!-- Framed Cover Photograph (16:10 consistent frame) -->
           <div class="project-thumb-outer">
             <div class="project-thumb-wrap">
-              ${isContain ? `<img src="${escapeHtml(coverSrc)}" alt="" aria-hidden="true" class="project-thumb-bg-blur" />` : ''}
-              <img src="${escapeHtml(coverSrc)}"
-                   alt="${escapeHtml(project.title)}"
-                   loading="lazy"
-                   style="object-position: ${escapeHtml(imagePosition)};"
-                   class="project-thumb-img ${imageFit}" />
+              ${isContain ? renderPictureImg(coverSrc, { alt: "", ariaHidden: true, loading: "lazy", className: "project-thumb-bg-blur" }) : ''}
+              ${renderPictureImg(coverSrc, {
+                alt: project.title,
+                loading: "lazy",
+                style: `object-position: ${imagePosition};`,
+                className: `project-thumb-img ${imageFit}`
+              })}
             </div>
           </div>
 
@@ -991,12 +1121,13 @@ function renderEngagements(engagements) {
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openEngagementModal('${event.id}');}">
           <div class="relative w-full aspect-[16/10] overflow-hidden bg-[var(--bg-secondary)] border-b border-[var(--border-color)] flex items-center justify-center">
             ${coverSrc ? `
-              <img src="${coverSrc}"
-                   alt="${escapeHtml(event.title)}"
-                   loading="lazy"
-                   style="object-position: ${escapeHtml(cropPos)};"
-                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                   onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');" />
+              ${renderPictureImg(coverSrc, {
+                alt: event.title,
+                loading: "lazy",
+                style: `object-position: ${cropPos};`,
+                className: "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300",
+                onerror: "this.style.display='none'; this.closest('.relative')?.querySelector('.hidden')?.classList.remove('hidden');"
+              })}
               <div class="hidden flex-col items-center justify-center gap-1.5 text-[var(--text-muted)]">
                 <svg class="w-7 h-7 text-[var(--accent-primary)]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span class="text-[11px] font-mono">Gallery pending</span>
@@ -1052,13 +1183,12 @@ function renderAchievements(achievements) {
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openAchievementModal(${index});}">
           <!-- Landscape Cover Photo Frame -->
           <div class="achievement-photo-frame">
-            <img
-              src="${coverSrc}"
-              alt="${escapeHtml(item.title)}"
-              loading="lazy"
-              style="object-position: ${escapeHtml(cropPos)};"
-              onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';"
-            />
+            ${renderPictureImg(coverSrc, {
+              alt: item.title,
+              loading: "lazy",
+              style: `object-position: ${cropPos};`,
+              onerror: "this.onerror=null; this.src='assets/images/project-robotics.svg';"
+            })}
             <!-- Scrimmed Ranking Badge (Top Left, High Contrast) -->
             <div class="absolute top-3 left-3 z-20">
               <span class="achievement-badge-scrim">
@@ -1277,11 +1407,12 @@ function renderVolunteering(volunteering) {
            class="group block card-glass overflow-hidden border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-all duration-300">
           <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div class="lg:col-span-6 ${imageOrderClass} relative overflow-hidden bg-[var(--bg-secondary)] h-[240px] sm:h-[290px] lg:h-[340px]">
-              <img src="${escapeHtml(item.coverImage)}"
-                   alt="${escapeHtml(item.coverAlt || item.title)}"
-                   loading="lazy"
-                   style="${item.coverPosition ? `object-position: ${escapeHtml(item.coverPosition)};` : ''}"
-                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+              ${renderPictureImg(item.coverImage, {
+                alt: item.coverAlt || item.title,
+                loading: "lazy",
+                style: item.coverPosition ? `object-position: ${item.coverPosition};` : "",
+                className: "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              })}
             </div>
 
             <div class="lg:col-span-6 ${textOrderClass} p-7 sm:p-10 flex flex-col justify-center">
@@ -1367,12 +1498,12 @@ function renderSkills(skills) {
             <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
               <div class="md:col-span-5 lg:col-span-4">
                 <div class="skills-featured-thumb">
-                  <img src="${escapeHtml(thumb.src || '')}"
-                       alt="${escapeHtml(thumb.alt || featured.title)}"
-                       width="${Number(thumb.width) || 1004}"
-                       height="${Number(thumb.height) || 1280}"
-                       loading="lazy"
-                       decoding="async" />
+                  ${renderPictureImg(thumb.src || "", {
+                    alt: thumb.alt || featured.title,
+                    width: Number(thumb.width) || 1004,
+                    height: Number(thumb.height) || 1280,
+                    loading: "lazy"
+                  })}
                   <span class="skills-featured-tag">BottleMate V2</span>
                 </div>
               </div>
@@ -3139,7 +3270,6 @@ function initModalListeners() {
 function initPortraitScrollTransition() {
   const heroPortrait = document.getElementById("hero-portrait-frame");
   const heroSection = document.getElementById("hero");
-  const aboutCard = document.getElementById("about-portrait-card");
 
   if (!heroPortrait || !heroSection) return;
 
@@ -3148,35 +3278,27 @@ function initPortraitScrollTransition() {
   }
 
   let ticking = false;
+  let cachedHeroHeight = heroSection.offsetHeight || 600;
+  let cachedIsDesktop = window.innerWidth >= 1024;
+  let wasRestored = true;
 
   function updatePortraitPosition() {
     const scrollY = window.scrollY;
-    const isDesktop = window.innerWidth >= 1024;
 
-    if (isDesktop && scrollY > 0) {
-      const heroHeight = heroSection.offsetHeight || 600;
-      // Calculate scroll progress from top down through hero into about (0 to 1)
-      const progress = Math.min(Math.max(scrollY / (heroHeight * 0.75), 0), 1);
-
-      // Smoothly translate, scale, and fade the hero portrait
-      const moveX = -progress * 70; // Shift gently towards the left column orientation
-      const moveY = progress * 35;  // Parallax downward float
+    if (cachedIsDesktop && scrollY > 0) {
+      const progress = Math.min(Math.max(scrollY / (cachedHeroHeight * 0.75), 0), 1);
+      const moveX = -progress * 70;
+      const moveY = progress * 35;
       const scale = 1 - progress * 0.10;
       const opacity = Math.max(1 - progress * 0.55, 0.45);
 
       heroPortrait.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(${scale})`;
       heroPortrait.style.opacity = `${opacity}`;
-
-      if (aboutCard) {
-        // Give about card a subtle entrance glow effect
-        const aboutProgress = Math.max(0, (scrollY - heroHeight * 0.3) / (heroHeight * 0.5));
-        if (aboutProgress > 0 && aboutProgress <= 1) {
-          aboutCard.style.boxShadow = `0 12px 32px -6px rgba(45, 212, 191, ${aboutProgress * 0.25})`;
-        }
-      }
-    } else {
+      wasRestored = false;
+    } else if (!wasRestored) {
       heroPortrait.style.transform = "none";
       heroPortrait.style.opacity = "1";
+      wasRestored = true;
     }
 
     ticking = false;
@@ -3190,6 +3312,8 @@ function initPortraitScrollTransition() {
   }, { passive: true });
 
   window.addEventListener("resize", () => {
+    cachedHeroHeight = heroSection.offsetHeight || 600;
+    cachedIsDesktop = window.innerWidth >= 1024;
     updatePortraitPosition();
   });
 
@@ -3209,6 +3333,12 @@ function initNavbarAndScrollSpy() {
   const progressBar = document.getElementById("scroll-progress-bar");
   const sections = document.querySelectorAll("section[id]");
   let currentActiveId = "hero";
+  let cachedDocHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  let lastScrolledState = false;
+
+  function refreshDocHeight() {
+    cachedDocHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
 
   function moveNavIndicator(activeLink) {
     if (!indicator) return;
@@ -3223,28 +3353,35 @@ function initNavbarAndScrollSpy() {
 
   function updateScrollProgress() {
     if (!progressBar) return;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    const pct = cachedDocHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / cachedDocHeight) * 100)) : 0;
     progressBar.style.width = `${pct.toFixed(2)}%`;
   }
 
-  // Sticky Navbar frosted glass + scroll progress bar
+  // Sticky Navbar frosted glass + scroll progress bar (batched in rAF)
   let ticking = false;
   window.addEventListener("scroll", () => {
-    if (window.scrollY > 24) {
-      navbar.classList.add("shadow-sm", "bg-[var(--navbar-bg)]", "backdrop-blur-md");
-      navbar.classList.remove("bg-transparent");
-    } else {
-      navbar.classList.remove("shadow-sm");
-    }
     if (!ticking) {
       ticking = true;
       requestAnimationFrame(() => {
+        const isScrolled = window.scrollY > 24;
+        if (navbar && isScrolled !== lastScrolledState) {
+          lastScrolledState = isScrolled;
+          if (isScrolled) {
+            navbar.classList.add("shadow-sm", "bg-[var(--navbar-bg)]", "backdrop-blur-md");
+            navbar.classList.remove("bg-transparent");
+          } else {
+            navbar.classList.remove("shadow-sm");
+          }
+        }
         updateScrollProgress();
         ticking = false;
       });
     }
   }, { passive: true });
+
+  if ("ResizeObserver" in window && document.body) {
+    new ResizeObserver(refreshDocHeight).observe(document.body);
+  }
 
   // Mobile Menu Toggle
   if (mobileToggle && mobileMenu) {
@@ -3291,6 +3428,7 @@ function initNavbarAndScrollSpy() {
   });
 
   window.addEventListener("resize", () => {
+    refreshDocHeight();
     const activeLink = Array.from(navLinks).find(
       (link) => link.getAttribute("href") === `#${currentActiveId}`
     );

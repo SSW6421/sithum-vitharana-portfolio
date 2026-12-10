@@ -3,7 +3,7 @@
    Modern Engineering Portfolio for Electrical & Electronic Engineering Undergraduate
    ============================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Google Fonts are loaded via <link> in HTML <head> to avoid blocking CSS @import waterfalls */
 
 /* --- Theme CSS Variables (Refined Mineral Charcoal & Teal) --- */
 :root {
