@@ -583,40 +583,14 @@ function initHeroAboutWireframe() {
 /* ==============================================================================
    3. DYNAMIC SECTION RENDERERS & RESPONSIVE WEBP THUMBNAIL HELPER
    ============================================================================== */
-const CARD_THUMB_MAP = {
-  "assets/images/sithum-portrait.png": { webp: "assets/images/sithum-portrait.webp", w: 819, h: 1024 },
-  "assets/images/sithum-side.jpg": { webp: "assets/images/sithum-side.webp", w: 640, h: 800 },
-  "assets/images/projects/2_NODE 1 \u2013 Smart & Intelligent Power Socket/1.jpeg": { webp: "assets/images/thumbs/1-e6145190c7.webp", w: 1000, h: 1333 },
-  "projects/bottlemate-v2/1.jpg": { webp: "assets/images/thumbs/1-84cb082dd2.webp", w: 1000, h: 754 },
-  "assets/images/projects/5_Autonomous Underwater Vehicle (AUV) \u2013 Team Yathra/7.jpg": { webp: "assets/images/thumbs/7-60c6f3018e.webp", w: 960, h: 1280 },
-  "assets/images/projects/6_Sobel Filter \u2013 Verilog Edge Detection/1.jpg": { webp: "assets/images/thumbs/1-8181a3f0cf.webp", w: 1000, h: 562 },
-  "assets/images/projects/7_FloodLink \u2013 Real-Time Flood Monitoring & Prediction System/4.jpg": { webp: "assets/images/thumbs/4-63bed3ee96.webp", w: 1000, h: 752 },
-  "assets/images/projects/8_Buzzer_system/8_Buzzer system/1.jpg": { webp: "assets/images/thumbs/1-64cbcd709b.webp", w: 1000, h: 753 },
-  "assets/images/projects/9_Bottle Mate V1.0 \u2013 Adaptive Hydration Monitoring System/1.jpeg": { webp: "assets/images/thumbs/1-7c0bb55b8a.webp", w: 1000, h: 752 },
-  "assets/images/projects/10_FPGA VGA Arcade \u2013 Basys 3/1.jpg": { webp: "assets/images/thumbs/1-aa220468b9.webp", w: 1000, h: 1333 },
-  "assets/images/projects/11_Smart Voice-Based Attendance System/2.jpg": { webp: "assets/images/thumbs/2-9257a0f276.webp", w: 1000, h: 752 },
-  "assets/images/projects/12_RPM Induction Sensor \u2013 Electromagnetic Speed Measurement System/3.jpg": { webp: "assets/images/thumbs/3-383a886f98.webp", w: 1000, h: 752 },
-  "assets/images/achievements/1_UPAA USA 2026/1.jpg": { webp: "assets/images/thumbs/1-5426ff21f7.webp", w: 1000, h: 667 },
-  "assets/images/achievements/2_SAUVC 2025/2.jpg": { webp: "assets/images/thumbs/2-f383c74400.webp", w: 1000, h: 750 },
-  "assets/images/achievements/3_EngEx 2025/4.jpg": { webp: "assets/images/thumbs/4-39a3ba5d02.webp", w: 1000, h: 667 },
-  "assets/images/achievements/4_SLIoT 2022/4.jpeg": { webp: "assets/images/thumbs/4-519e9fc0fa.webp", w: 1000, h: 759 },
-  "assets/images/engagements/01_EngEx 2025/1.jpg": { webp: "assets/images/thumbs/1-3b99316cac.webp", w: 1000, h: 779 },
-  "assets/images/engagements/02_Luminex EEES Night/1.0jpg.jpg": { webp: "assets/images/thumbs/1-0jpg-098947656f.webp", w: 1000, h: 815 },
-  "assets/images/engagements/03_IEEE ICEEET 2026/1.jpg": { webp: "assets/images/thumbs/1-e43705d9af.webp", w: 1000, h: 647 },
-  "assets/images/engagements/04_ICPC Sri Lanka 2025-26/1.0jpg.jpg": { webp: "assets/images/thumbs/1-0jpg-61049c2f08.webp", w: 1000, h: 737 },
-  "assets/images/engagements/06_SAUVC 2025/1.jpg": { webp: "assets/images/thumbs/1-0600caf61b.webp", w: 1000, h: 1277 },
-  "assets/images/engagements/07_Techno 2026/1.jpg": { webp: "assets/images/thumbs/1-7bb4ee0075.webp", w: 1000, h: 667 },
-  "assets/images/engagements/11_IEEE ICIIS 2025/1.jpg": { webp: "assets/images/thumbs/1-9c30fc322b.webp", w: 1000, h: 666 },
-  "assets/images/engagements/12_Dharawa 26/FB_IMG_1771811749378.jpg": { webp: "assets/images/thumbs/fb-img-1771811749378-3b1050c3e4.webp", w: 1000, h: 667 },
-  "assets/images/engagements/13_SupremeSAT Field Visit/1.jpg": { webp: "assets/images/thumbs/1-b2f797e6d0.webp", w: 1000, h: 1333 },
-  "assets/images/volunteering/stem-outreach/photos/01.jpg": { webp: "assets/images/thumbs/01-6c966659a6.webp", w: 1000, h: 667 },
-  "assets/images/volunteering/water-safety/photos/01.jpg": { webp: "assets/images/thumbs/01-99045cfd6c.webp", w: 1000, h: 1000 },
-  "projects/bottlemate-v2/evaluation/5.jpg": { webp: "assets/images/thumbs/5-9abc7aa223.webp", w: 1000, h: 1275 }
-};
+function getOptimizedImgSrc(src) {
+  if (!src) return "";
+  return typeof window.getWebpThumb === "function" ? window.getWebpThumb(src, "") : src;
+}
 
 function renderPictureImg(src, opts = {}) {
   const safeSrc = escapeHtml(src || "");
-  const entry = CARD_THUMB_MAP[src];
+  const entry = typeof window.getWebpThumbMeta === "function" ? window.getWebpThumbMeta(src) : null;
   const attrs = [
     opts.id ? `id="${escapeHtml(opts.id)}"` : "",
     `src="${safeSrc}"`,
@@ -1782,12 +1756,13 @@ function setProjectGalleryIndex(index) {
   const mainImg = document.getElementById("project-gallery-main-img");
   const bgImg = document.getElementById("project-gallery-bg-img");
   const counter = document.getElementById("project-gallery-counter");
+  const displaySrc = getOptimizedImgSrc(currentProjectGalleryImages[currentProjectGalleryIndex]);
   if (bgImg) {
-    bgImg.src = currentProjectGalleryImages[currentProjectGalleryIndex];
+    bgImg.src = displaySrc;
   }
   if (mainImg) {
     mainImg.style.opacity = "0.4";
-    mainImg.src = currentProjectGalleryImages[currentProjectGalleryIndex];
+    mainImg.src = displaySrc;
     mainImg.alt = `${document.getElementById("project-modal-title")?.textContent || "Project"} — Image ${currentProjectGalleryIndex + 1}`;
     requestAnimationFrame(() => {
       mainImg.style.opacity = "1";
@@ -1849,7 +1824,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
   };
 
   const renderClickableFigure = (src, fallbackCaption = "", aspectClass = "aspect-[4/3]", fitContain = false) => {
-    const safeSrc = escapeHtml(src);
+    const safeSrc = escapeHtml(getOptimizedImgSrc(src));
     const caption = captions[src] || fallbackCaption || "";
     const idx = getImgIndex(src);
     return `
@@ -1861,6 +1836,7 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
           <img src="${safeSrc}"
                alt="${escapeHtml(caption || project.title)}"
                loading="lazy"
+               decoding="async"
                class="w-full h-full ${fitContain ? 'object-contain' : 'object-cover'} transition-transform duration-500 group-hover/fig:scale-[1.02]" />
           <span class="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/60 backdrop-blur-md text-white/90 border border-white/10 opacity-75 group-hover/fig:opacity-100 group-hover/fig:text-teal-300 transition-all" aria-hidden="true">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
@@ -2011,9 +1987,9 @@ function renderExpandedProjectModalHtml(project, linksHtml) {
               <span class="text-[var(--accent-primary)] font-semibold">${escapeHtml(cmp.afterLabel || "Sobel Filter Output")}</span>
             </div>
             <div class="relative w-full max-w-[440px] mx-auto aspect-square rounded-lg overflow-hidden border border-[var(--border-color)] bg-slate-950 select-none" data-compare-box>
-              <img src="${escapeHtml(cmp.after)}" alt="${escapeHtml(cmp.afterLabel || "After")}" class="absolute inset-0 w-full h-full object-contain pointer-events-none" />
+              <img src="${escapeHtml(getOptimizedImgSrc(cmp.after))}" alt="${escapeHtml(cmp.afterLabel || "After")}" decoding="async" class="absolute inset-0 w-full h-full object-contain pointer-events-none" />
               <div data-compare-clip class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-                <img src="${escapeHtml(cmp.before)}" alt="${escapeHtml(cmp.beforeLabel || "Before")}" class="w-full h-full object-contain pointer-events-none" />
+                <img src="${escapeHtml(getOptimizedImgSrc(cmp.before))}" alt="${escapeHtml(cmp.beforeLabel || "Before")}" decoding="async" class="w-full h-full object-contain pointer-events-none" />
               </div>
               <div data-compare-line class="absolute top-0 bottom-0 w-0.5 bg-[var(--accent-primary)] pointer-events-none shadow-[0_0_8px_rgba(45,212,191,0.8)]" style="left: 50%;">
                 <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-[var(--bg-card)] border-2 border-[var(--accent-primary)] text-[var(--accent-primary)] flex items-center justify-center text-[10px] font-mono font-bold shadow-md">&harr;</span>
@@ -2285,24 +2261,27 @@ function openProjectModal(projectId) {
                     onclick="setProjectGalleryIndex(${idx})"
                     aria-label="View image ${idx + 1} of ${currentProjectGalleryImages.length}"
                     class="shrink-0 w-20 sm:w-24 aspect-[16/10] rounded-lg overflow-hidden bg-slate-900 border transition-all duration-200 hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${idx === 0 ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40 opacity-100' : 'border-[var(--border-color)] opacity-65'}">
-              <img src="${src}" alt="${escapeHtml(project.title)} thumbnail ${idx + 1}" loading="lazy" class="w-full h-full object-cover" />
+              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="${escapeHtml(project.title)} thumbnail ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
             </button>
           `).join("")}
         </div>
       `
       : "";
 
+    const firstDisplaySrc = escapeHtml(getOptimizedImgSrc(currentProjectGalleryImages[0]));
     galleryHtml = `
       <div class="my-6 sm:my-7">
         <div id="project-gallery-stage" class="relative w-full rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-950 flex items-center justify-center min-h-[220px] max-h-[480px] group/stage">
           <img id="project-gallery-bg-img"
-               src="${currentProjectGalleryImages[0]}"
+               src="${firstDisplaySrc}"
                alt=""
                aria-hidden="true"
+               decoding="async"
                class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-65 brightness-75 pointer-events-none select-none" />
           <img id="project-gallery-main-img"
-               src="${currentProjectGalleryImages[0]}"
+               src="${firstDisplaySrc}"
                alt="${escapeHtml(project.title)} — Image 1"
+               decoding="async"
                onclick="openProjectLightbox('${project.id}', currentProjectGalleryIndex)"
                class="project-gallery-img relative z-10 w-full max-h-[480px] object-contain cursor-zoom-in select-none" />
 
@@ -2644,8 +2623,8 @@ function openExperienceModal(eventId) {
              aria-label="Enlarge photograph: ${escapeHtml(p.caption || p.alt || 'Event photo ' + (idx + 1))}"
              onclick="openExperienceLightbox('${event.id}', ${idx})"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openExperienceLightbox('${event.id}', ${idx});}">
-          <img src="${p.src}" alt="${escapeHtml(p.alt || event.title)}" loading="lazy" 
-               class="w-full h-full object-cover group-hover/photo:scale-105 transition-transform duration-300" 
+          <img src="${escapeHtml(getOptimizedImgSrc(p.src))}" alt="${escapeHtml(p.alt || event.title)}" loading="lazy" decoding="async"
+               class="w-full h-full object-cover group-hover/photo:scale-105 transition-transform duration-300"
                onerror="this.onerror=null; this.src='assets/images/project-robotics.svg';" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover/photo:opacity-100 transition-opacity flex flex-col justify-end p-3 text-left">
             <div class="flex items-center justify-between text-white text-xs font-mono">
@@ -2784,9 +2763,10 @@ function setEngagementGalleryIndex(index) {
   const mainImg = document.getElementById("engagement-gallery-main-img");
   const bgImg = document.getElementById("engagement-gallery-bg-img");
   const counter = document.getElementById("engagement-gallery-counter");
-  if (bgImg) bgImg.src = item.src;
+  const displaySrc = getOptimizedImgSrc(item.src);
+  if (bgImg) bgImg.src = displaySrc;
   if (mainImg) {
-    mainImg.src = item.src;
+    mainImg.src = displaySrc;
     mainImg.alt = item.alt || item.caption || "Engagement photograph";
   }
   if (counter) {
@@ -2850,7 +2830,7 @@ function openEngagementModal(eventId) {
                   onclick="setEngagementGalleryIndex(${idx})"
                   aria-label="View photograph ${idx + 1}"
                   class="shrink-0 w-20 sm:w-24 aspect-[16/10] rounded-lg overflow-hidden border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${idx === 0 ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40 opacity-100' : 'border-[var(--border-color)] opacity-60 hover:opacity-90'}">
-            <img src="${p.src}" alt="" loading="lazy" class="w-full h-full object-cover" />
+            <img src="${escapeHtml(getOptimizedImgSrc(p.src))}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover" />
           </button>
         `).join("")}
       </div>
@@ -2878,9 +2858,9 @@ function openEngagementModal(eventId) {
       ${photos.length > 0 ? `
         <div>
           <div id="engagement-gallery-stage" class="relative w-full h-[44vh] sm:h-[52vh] max-h-[480px] rounded-xl overflow-hidden border border-[var(--border-color)] bg-slate-950 flex items-center justify-center group/stage">
-            <img id="engagement-gallery-bg-img" src="${photos[0].src}" alt="" aria-hidden="true"
+            <img id="engagement-gallery-bg-img" src="${escapeHtml(getOptimizedImgSrc(photos[0].src))}" alt="" aria-hidden="true" decoding="async"
                  class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60 brightness-75 pointer-events-none select-none" />
-            <img id="engagement-gallery-main-img" src="${photos[0].src}" alt="${escapeHtml(photos[0].alt || event.title)}"
+            <img id="engagement-gallery-main-img" src="${escapeHtml(getOptimizedImgSrc(photos[0].src))}" alt="${escapeHtml(photos[0].alt || event.title)}" decoding="async"
                  onclick="openExperienceLightbox(currentEngagementEventId, currentEngagementPhotoIndex)"
                  class="relative z-10 w-full h-full object-contain cursor-zoom-in select-none" />
 
@@ -3023,9 +3003,9 @@ function openAchievementModal(index) {
                  aria-label="Enlarge photograph ${idx + 1}: ${escapeHtml(item.title)}"
                  onclick="openAchievementLightbox(${index}, ${idx})"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openAchievementLightbox(${index}, ${idx});}">
-              <img src="${src}" alt="" aria-hidden="true"
+              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="" aria-hidden="true" loading="lazy" decoding="async"
                    class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-65 brightness-75 pointer-events-none select-none" />
-              <img src="${src}" alt="${escapeHtml(item.title)} — Photo ${idx + 1}" loading="lazy"
+              <img src="${escapeHtml(getOptimizedImgSrc(src))}" alt="${escapeHtml(item.title)} — Photo ${idx + 1}" loading="lazy" decoding="async"
                    class="relative z-10 w-full h-full object-contain group-hover/photo:scale-[1.03] transition-transform duration-300" />
               <div class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded bg-black/65 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-white/90">
                 ${idx + 1} / ${photos.length}

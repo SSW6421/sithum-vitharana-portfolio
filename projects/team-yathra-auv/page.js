@@ -12,6 +12,7 @@ let previousFocus = null;
 function photo(item, key, idx, extraClass = '') {
   if (!item) return '';
   const aspectStyle = item.aspect ? ' style="aspect-ratio:' + esc(item.aspect) + '"' : '';
+  const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
   return (
     '<button class="auv-photo ' +
     extraClass +
@@ -23,7 +24,7 @@ function photo(item, key, idx, extraClass = '') {
     esc(item.caption || item.alt || 'Team Yathra AUV photo') +
     '">' +
       '<span class="auv-photo-frame"' + aspectStyle + '>' +
-        '<img loading="lazy" src="' + esc(item.src) + '" alt="' + esc(item.alt || item.caption || 'Team Yathra AUV photograph') + '">' +
+        '<img loading="lazy" decoding="async" src="' + esc(displaySrc) + '" alt="' + esc(item.alt || item.caption || 'Team Yathra AUV photograph') + '">' +
         '<span class="auv-photo-zoom" aria-hidden="true">&#8599;</span>' +
         (item.caption ? '<span class="auv-photo-overlay-caption">' + esc(item.caption) + '</span>' : '') +
       '</span>' +
@@ -361,12 +362,13 @@ function initTechMeshCanvas() {
   let active = !document.hidden;
   let scrollVelocity = 0;
   let lastScrollY = window.scrollY;
+  let resizeTimer = null;
   const mouse = { x: null, y: null, radius: 135 };
 
   function resize() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
-    const count = Math.min(Math.floor((width * height) / 21000), 65);
+    const count = Math.min(Math.floor((width * height) / 22000), 58);
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -386,6 +388,8 @@ function initTechMeshCanvas() {
     const isDark = document.documentElement.classList.contains('dark');
     const base = isDark ? 'rgba(98, 216, 201,' : 'rgba(0, 107, 99,';
     const maxDist = 145;
+    const maxDistSq = maxDist * maxDist;
+    const mouseRadSq = mouse.radius * mouse.radius;
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
@@ -398,8 +402,9 @@ function initTechMeshCanvas() {
       if (mouse.x !== null && mouse.y !== null) {
         const dx = mouse.x - p.x;
         const dy = mouse.y - p.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 0 && dist < mouse.radius) {
+        const distSq = dx * dx + dy * dy;
+        if (distSq > 0 && distSq < mouseRadSq) {
+          const dist = Math.sqrt(distSq);
           const f = (mouse.radius - dist) / mouse.radius;
           p.x -= (dx / dist) * f * 1.1;
           p.y -= (dy / dist) * f * 1.1;
@@ -415,8 +420,11 @@ function initTechMeshCanvas() {
 
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
-        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < maxDist) {
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < maxDistSq) {
+          const dist = Math.sqrt(distSq);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
@@ -441,7 +449,10 @@ function initTechMeshCanvas() {
     cancelAnimationFrame(raf);
     if (active) raf = requestAnimationFrame(draw);
   });
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 150);
+  });
   resize();
   if (active) raf = requestAnimationFrame(draw);
 }

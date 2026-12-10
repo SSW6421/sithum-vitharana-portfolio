@@ -72,7 +72,7 @@ body.nm-page {margin:0;background:var(--bg-main);color:var(--text-primary);font-
 #nm-subnav-links a:hover,#nm-subnav-links a.nm-active{background:var(--accent-subtle);color:var(--accent-primary)}
 
 /* Compact Section Rhythm */
-.nm-section{padding:38px 0 42px;border-bottom:1px solid var(--border-color);scroll-margin-top:0}
+.nm-section{padding:38px 0 42px;border-bottom:1px solid var(--border-color);scroll-margin-top:0;content-visibility:auto;contain-intrinsic-size:auto 680px}
 .nm-section .nm-wrap{display:grid;gap:16px}
 .nm-section-head{margin-bottom:2px}
 .nm-section-head h2{font-size:clamp(22px,2.2vw,29px);line-height:1.22;letter-spacing:-.025em;margin-top:4px;font-weight:700}

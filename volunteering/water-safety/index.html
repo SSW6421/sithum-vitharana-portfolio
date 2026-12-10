@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../stem-outreach/stem.css?v=2" />
+  <link rel="stylesheet" href="../stem-outreach/stem.css?v=3" />
   <link rel="stylesheet" href="water-safety.css" />
   <script>document.documentElement.classList.add('stem-doc-page');</script>
   <script>
@@ -120,7 +120,10 @@
           </div>
 
           <div class="stem-photo-frame ws-hero-photo" data-photo-file="01.jpg" tabindex="0" role="button" aria-label="Open photograph: Watching over the water">
-            <img src="../../assets/images/volunteering/water-safety/photos/01.jpg" width="1254" height="1254" alt="Ananda College lifesaving uniform overlooking a reservoir." />
+            <picture style="display:contents">
+              <source srcset="../../assets/images/thumbs/01-99045cfd6c.webp" type="image/webp" />
+              <img src="../../assets/images/volunteering/water-safety/photos/01.jpg" width="1000" height="1000" decoding="async" fetchpriority="high" alt="Ananda College lifesaving uniform overlooking a reservoir." />
+            </picture>
             <span class="stem-photo-caption-hover">Watching over the water.</span>
           </div>
         </div>
@@ -339,7 +342,8 @@
     <div id="stem-lightbox-caption" class="stem-lightbox-caption"></div>
   </div>
 
-  <script src="manifest.js"></script>
-  <script src="../stem-outreach/page.js"></script>
+  <script src="../../js/webp-thumbs.js?v=1"></script>
+  <script src="manifest.js?v=2"></script>
+  <script src="../stem-outreach/page.js?v=2"></script>
 </body>
 </html>
