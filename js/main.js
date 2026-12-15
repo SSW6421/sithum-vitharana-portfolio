@@ -872,23 +872,33 @@ function renderProjectFilters(projects) {
   const filterContainer = document.getElementById("project-filters");
   if (!filterContainer) return;
 
-  filterContainer.innerHTML = PROJECT_FILTER_CATEGORIES.map((category) => {
-    const isSelected = activeProjectFilter === category;
-    const count = category === "All"
-      ? projects.length
-      : projects.filter((p) => Array.isArray(p.filterCategories) && p.filterCategories.includes(category)).length;
+  const existingButtons = filterContainer.querySelectorAll("[data-filter-category]");
+  if (existingButtons.length === PROJECT_FILTER_CATEGORIES.length) {
+    existingButtons.forEach((btn) => {
+      const category = btn.getAttribute("data-filter-category");
+      const isSelected = activeProjectFilter === category;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+    });
+  } else {
+    filterContainer.innerHTML = PROJECT_FILTER_CATEGORIES.map((category) => {
+      const isSelected = activeProjectFilter === category;
+      const count = category === "All"
+        ? projects.length
+        : projects.filter((p) => Array.isArray(p.filterCategories) && p.filterCategories.includes(category)).length;
 
-    return `
-      <button type="button"
-              role="tab"
-              aria-selected="${isSelected ? "true" : "false"}"
-              data-filter-category="${escapeHtml(category)}"
-              class="project-filter-btn ${isSelected ? "is-active" : ""}">
-        <span>${escapeHtml(category)}</span>
-        <span class="text-[10px] opacity-75">(${count})</span>
-      </button>
-    `;
-  }).join("");
+      return `
+        <button type="button"
+                role="tab"
+                aria-selected="${isSelected ? "true" : "false"}"
+                data-filter-category="${escapeHtml(category)}"
+                class="project-filter-btn ${isSelected ? "is-active" : ""}">
+          <span>${escapeHtml(category)}</span>
+          <span class="text-[10px] opacity-75">(${count})</span>
+        </button>
+      `;
+    }).join("");
+  }
 
   if (!filterContainer.dataset.bound) {
     filterContainer.dataset.bound = "true";
@@ -899,7 +909,7 @@ function renderProjectFilters(projects) {
       const nextCategory = btn.getAttribute("data-filter-category");
       if (nextCategory === activeProjectFilter) return;
       activeProjectFilter = nextCategory;
-      renderProjects(portfolioData.projects);
+      renderProjects(portfolioData.projects, { animate: true });
     });
 
     filterContainer.addEventListener("keydown", (e) => {
@@ -940,11 +950,116 @@ function bindProjectCardSpotlights(container) {
   }, { passive: true });
 }
 
-function renderProjects(projects) {
+function renderProjects(projects, options = {}) {
+  const { animate = false } = options;
   const container = document.getElementById("projects-grid");
   if (!container) return;
 
   renderProjectFilters(projects);
+
+  const matchingIds = new Set(
+    (activeProjectFilter === "All"
+      ? projects
+      : projects.filter((p) => Array.isArray(p.filterCategories) && p.filterCategories.includes(activeProjectFilter))
+    ).map((p) => String(p.id))
+  );
+
+  const existingCards = Array.from(container.querySelectorAll(":scope > .project-card-editorial"));
+  const hasAllRenderedCards = existingCards.length === projects.length;
+
+  if (hasAllRenderedCards) {
+    container.classList.add("is-visible");
+
+    // Cancel any in-flight card or ghost animations immediately on rapid clicks.
+    container.querySelectorAll(":scope > .project-card-exit-ghost").forEach((g) => g.remove());
+    existingCards.forEach((card) => {
+      card.getAnimations().forEach((anim) => anim.cancel());
+    });
+
+    const reduceMotion = !animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gridRect = container.getBoundingClientRect();
+    const firstRects = new Map();
+
+    if (!reduceMotion) {
+      existingCards.forEach((card) => {
+        if (!card.hidden && card.style.display !== "none") {
+          firstRects.set(card.dataset.projectId, card.getBoundingClientRect());
+        }
+      });
+    }
+
+    // Apply new visibility state immediately (nonmatching cards removed from layout & tab order).
+    existingCards.forEach((card) => {
+      const isMatch = matchingIds.has(card.dataset.projectId);
+      const firstRect = firstRects.get(card.dataset.projectId);
+
+      if (!isMatch && firstRect && !reduceMotion && typeof card.animate === "function") {
+        const ghost = card.cloneNode(true);
+        ghost.classList.add("project-card-exit-ghost");
+        ghost.removeAttribute("tabindex");
+        ghost.setAttribute("aria-hidden", "true");
+        ghost.style.left = `${firstRect.left - gridRect.left}px`;
+        ghost.style.top = `${firstRect.top - gridRect.top}px`;
+        ghost.style.width = `${firstRect.width}px`;
+        ghost.style.height = `${firstRect.height}px`;
+        container.appendChild(ghost);
+
+        const exitAnim = ghost.animate(
+          [
+            { opacity: 1, transform: "scale(1)" },
+            { opacity: 0, transform: "scale(0.92)" }
+          ],
+          {
+            duration: 220,
+            easing: "cubic-bezier(0.4, 0, 1, 1)",
+            fill: "forwards"
+          }
+        );
+        exitAnim.onfinish = () => ghost.remove();
+      }
+
+      card.hidden = !isMatch;
+      card.style.display = isMatch ? "" : "none";
+    });
+
+    // FLIP move for staying cards + gentle fade-in for newly revealed cards.
+    if (!reduceMotion) {
+      existingCards.forEach((card) => {
+        if (card.hidden || typeof card.animate !== "function") return;
+        const firstRect = firstRects.get(card.dataset.projectId);
+        if (firstRect) {
+          const lastRect = card.getBoundingClientRect();
+          const dx = firstRect.left - lastRect.left;
+          const dy = firstRect.top - lastRect.top;
+          if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+            card.animate(
+              [
+                { transform: `translate(${dx}px, ${dy}px)` },
+                { transform: "translate(0, 0)" }
+              ],
+              {
+                duration: 320,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+              }
+            );
+          }
+        } else {
+          card.animate(
+            [
+              { opacity: 0, transform: "scale(0.95)" },
+              { opacity: 1, transform: "scale(1)" }
+            ],
+            {
+              duration: 260,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+            }
+          );
+        }
+      });
+    }
+
+    return;
+  }
 
   const filteredProjects = activeProjectFilter === "All"
     ? projects
@@ -955,7 +1070,7 @@ function renderProjects(projects) {
       <div class="col-span-full card-static p-8 text-center space-y-3">
         <p class="text-base font-heading font-semibold text-[var(--text-primary)]">No projects match this filter yet.</p>
         <p class="text-sm text-[var(--text-secondary)]">Select another category or view all engineering projects.</p>
-        <button type="button" onclick="activeProjectFilter='All'; renderProjects(portfolioData.projects);"
+        <button type="button" onclick="activeProjectFilter='All'; renderProjects(portfolioData.projects, { animate: true });"
                 class="project-filter-btn is-active">Show All Projects</button>
       </div>
     `;
