@@ -8,7 +8,7 @@ Tagline: Everyday power. Smarter control.
 Project Type: Hardware Product Development
 Development Period: EngEx 2025
 Team Summary: Nodamic Engineering Team
-Product Website URL: https://www.nodamic.com/nodamic
+Product Website URL: https://nodamic.com/
 Alt Website URL: https://its-thakshila.github.io/nodamic-website/
 GitHub Firmware URL: https://github.com/its-thakshila/nodamic-smart-power-socket
 GitHub Hardware URL: https://github.com/SSW6421/NODE-1-Smart-Power-Socket
@@ -110,7 +110,7 @@ NODE 1 made its public debut at **EngEx 2025** (Faculty of Engineering, Universi
 Website Heading: Explore NODE 1
 Website Tagline: A smarter approach to everyday power.
 Website Description:
-Alongside the core hardware and control dashboard, the team built two dedicated web experiences introducing **NODE 1**: the official product site at **nodamic.com/nodamic** and an interactive real-time **Three.js / React Three Fiber 3D hardware showcase** highlighting the V2 enclosure design.
+Alongside the core hardware and control dashboard, the team built two dedicated web experiences introducing **NODE 1**: the official product site at **nodamic.com** and an interactive real-time **Three.js / React Three Fiber 3D hardware showcase** highlighting the V2 enclosure design.
 
 Team Note:
 NODE 1 was co-founded and built by three undergraduate engineers at the **University of Peradeniya**, bringing together embedded firmware, custom power electronics and mechanical CAD design.
