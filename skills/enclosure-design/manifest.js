@@ -176,22 +176,46 @@ window.enclosureShowcaseData = {
       projectLink: null
     },
 
-    // 6. Sixth gallery entry (Hidden automatically until `title` and `image.src` are supplied)
+    // 6. Spectra Leaf — Smart Tea Fermentation System (4-image lightbox: 01 -> 02 -> 03 -> 04)
     {
-      id: 'enclosure-6',
+      id: 'spectra-leaf',
       enabled: true,
-      title: '',
-      caption: '',
+      title: 'Spectra Leaf',
+      subtitle: 'Smart Tea Fermentation System',
+      caption:
+        'I designed and fabricated the enclosure for Spectra Leaf, with a laser-engraved acrylic front plate, a display opening, and a vented side panel.',
       image: {
-        src: '',
-        alt: '',
-        width: 1448,
-        height: 1086,
+        src: 'media/01-spectra-leaf-isometric.webp',
+        alt: 'Three-quarter view of the fabricated Spectra Leaf enclosure showing its engraved front plate, carrying strap and vented side panel',
+        width: 1408,
+        height: 880,
         fit: 'cover',
         objectPosition: '50% 50%',
-        lightboxCaption: ''
+        lightboxCaption: 'Spectra Leaf — Three-quarter view of the fabricated enclosure showing its engraved front plate, carrying strap and vented side panel.'
       },
-      additionalPhotos: [],
+      additionalPhotos: [
+        {
+          src: 'media/02-spectra-leaf-front.webp',
+          alt: 'Straight-on view of the Spectra Leaf enclosure showing the engraved acrylic plate and display opening',
+          width: 1440,
+          height: 960,
+          lightboxCaption: 'Spectra Leaf — straight-on view of the engraved acrylic plate and display opening.'
+        },
+        {
+          src: 'media/03-spectra-leaf-packaging.webp',
+          alt: 'Spectra Leaf enclosure displayed with its box and user manual',
+          width: 1440,
+          height: 960,
+          lightboxCaption: 'Spectra Leaf — enclosure displayed with its box and user manual.'
+        },
+        {
+          src: 'media/04-spectra-leaf-reference-render.webp',
+          alt: 'Reference render showing the Spectra Leaf enclosure and vent layout',
+          width: 2048,
+          height: 1152,
+          lightboxCaption: 'AI-generated reference render'
+        }
+      ],
       projectLink: null
     }
   ],

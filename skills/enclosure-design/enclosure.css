@@ -357,6 +357,15 @@ body.enc-page { margin: 0; background: var(--bg-main); color: var(--text-primary
   justify-content: space-between;
   gap: 12px;
 }
+.enc-card-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
 .enc-card h3 {
   margin: 0 0 6px;
   font-family: var(--font-heading);
