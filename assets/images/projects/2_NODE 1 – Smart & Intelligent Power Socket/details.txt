@@ -4,7 +4,7 @@ Project Type: Hardware Product Development
 Team: Nodamic Engineering Team
 Featured: true
 Page URL: projects/node-1/index.html
-Project URL: https://www.nodamic.com/nodamic
+Project URL: https://nodamic.com/
 GitHub URL: https://github.com/its-thakshila/nodamic-smart-power-socket
 
 Summary:

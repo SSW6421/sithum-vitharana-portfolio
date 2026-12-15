@@ -246,7 +246,7 @@ const portfolioData = {
         "team": [
             "Nodamic Engineering Team"
         ],
-        "projectUrl": "https://www.nodamic.com/nodamic",
+        "projectUrl": "https://nodamic.com/",
         "githubUrl": "https://github.com/its-thakshila/nodamic-smart-power-socket",
         "demoUrl": "",
         "documentationUrl": "",

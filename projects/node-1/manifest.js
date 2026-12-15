@@ -7,7 +7,7 @@ window.node1Data = {
   "projectType": "Hardware Product Development",
   "developmentPeriod": "EngEx 2025",
   "teamSummary": "Nodamic Engineering Team",
-  "productWebsiteUrl": "https://www.nodamic.com/nodamic",
+  "productWebsiteUrl": "https://nodamic.com/",
   "altWebsiteUrl": "https://its-thakshila.github.io/nodamic-website/",
   "githubFirmwareUrl": "https://github.com/its-thakshila/nodamic-smart-power-socket",
   "githubHardwareUrl": "https://github.com/SSW6421/NODE-1-Smart-Power-Socket",
@@ -154,7 +154,7 @@ window.node1Data = {
   "exhibitionIntro": "NODE 1 made its public debut at **EngEx 2025** (Faculty of Engineering, University of Peradeniya), where the Nodamic team demonstrated the connected V1 prototype live—showcasing remote web switching, power interruption detection, scheduling and system architecture to visitors, engineers and faculty reviewers.",
   "websiteHeading": "Explore NODE 1",
   "websiteTagline": "A smarter approach to everyday power.",
-  "websiteDescription": "Alongside the core hardware and control dashboard, the team built two dedicated web experiences introducing **NODE 1**: the official product site at **nodamic.com/nodamic** and an interactive real-time **Three.js / React Three Fiber 3D hardware showcase** highlighting the V2 enclosure design.",
+  "websiteDescription": "Alongside the core hardware and control dashboard, the team built two dedicated web experiences introducing **NODE 1**: the official product site at **nodamic.com** and an interactive real-time **Three.js / React Three Fiber 3D hardware showcase** highlighting the V2 enclosure design.",
   "teamNote": "NODE 1 was co-founded and built by three undergraduate engineers at the **University of Peradeniya**, bringing together embedded firmware, custom power electronics and mechanical CAD design.",
   "teamMembers": [
     {
@@ -445,8 +445,8 @@ window.node1Data = {
         {
           "src": "../../assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/website/1-nodamic-official.png",
           "repoPath": "assets/images/projects/2_NODE%201%20%E2%80%93%20Smart%20%26%20Intelligent%20Power%20Socket/showcase/website/1-nodamic-official.png",
-          "caption": "Official Nodamic NODE 1 product showcase website (nodamic.com/nodamic)",
-          "alt": "Official Nodamic NODE 1 product showcase website (nodamic.com/nodamic)",
+          "caption": "Official Nodamic NODE 1 product showcase website (nodamic.com)",
+          "alt": "Official Nodamic NODE 1 product showcase website (nodamic.com)",
           "section": "website",
           "order": 1,
           "kind": "image"
