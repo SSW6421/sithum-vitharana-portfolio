@@ -3568,9 +3568,9 @@ function initInstantNavigationPrefetch() {
       "assets/images/thumbs/01-99045cfd6c.webp"
     ],
     "skills/enclosure-design/index.html": [
-      "skills/enclosure-design/enclosure.css?v=5",
-      "skills/enclosure-design/manifest.js?v=3",
-      "skills/enclosure-design/page.js?v=5",
+      "skills/enclosure-design/enclosure.css?v=6",
+      "skills/enclosure-design/manifest.js?v=4",
+      "skills/enclosure-design/page.js?v=6",
       "assets/images/thumbs/5-9abc7aa223.webp"
     ]
   };

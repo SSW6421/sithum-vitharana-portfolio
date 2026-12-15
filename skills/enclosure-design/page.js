@@ -150,6 +150,7 @@ function renderPage(d) {
                   }) +
                   '<div class="enc-card-body">' +
                     '<div>' +
+                      (b.subtitle ? '<div class="enc-card-sub">' + esc(b.subtitle) + '</div>' : '') +
                       '<h3>' + esc(b.title) + '</h3>' +
                       '<p class="enc-card-caption">' + esc(b.caption || '') + '</p>' +
                     '</div>' +
