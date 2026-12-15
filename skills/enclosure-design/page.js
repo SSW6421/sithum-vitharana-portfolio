@@ -1,153 +1,171 @@
-/* Enclosure Design & Fabrication Showcase — Renderer, Lightbox & Ambient Canvas */
+/* Enclosure Design & Fabrication Showcase — Renderer, Per-Product Lightbox & Ambient Canvas */
 const $ = (id) => document.getElementById(id);
 const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const isHttpUrl = (u) => typeof u === 'string' && /^https?:\/\//i.test(u.trim());
 
-const galleryItems = [];
-let activeGalleryIndex = -1;
+const productGalleries = {};
+let activeGalleryId = null;
+let activeSlideIndex = -1;
 let previousFocus = null;
 
-function registerPhoto(item) {
-  if (!item || !item.src) return -1;
-  const idx = galleryItems.length;
-  galleryItems.push(item);
-  return idx;
+function isReadyEntry(entry) {
+  return Boolean(
+    entry &&
+      entry.enabled !== false &&
+      typeof entry.title === 'string' &&
+      entry.title.trim() &&
+      entry.image &&
+      typeof entry.image.src === 'string' &&
+      entry.image.src.trim()
+  );
 }
 
-function photoButton(item, extraClass = '', stageClass = '') {
-  if (!item) return '';
-  const idx = registerPhoto(item);
-  const displaySrc = window.getWebpThumb ? window.getWebpThumb(item.src, '../../') : item.src;
-  const meta = window.getWebpThumbMeta ? window.getWebpThumbMeta(item.src) : null;
-  const wAttr = (item.width || (meta && meta.w)) ? ' width="' + Number(item.width || meta.w) + '"' : '';
-  const hAttr = (item.height || (meta && meta.h)) ? ' height="' + Number(item.height || meta.h) + '"' : '';
+function registerProductGallery(entry) {
+  if (!isReadyEntry(entry)) return [];
+  const img = entry.image;
+  const slides = [
+    {
+      src: img.src,
+      alt: img.alt || entry.title || 'Enclosure photograph',
+      caption: img.lightboxCaption || img.caption || entry.caption || entry.title || ''
+    }
+  ];
+  if (Array.isArray(entry.additionalPhotos)) {
+    entry.additionalPhotos.forEach((extra) => {
+      if (extra && typeof extra.src === 'string' && extra.src.trim()) {
+        slides.push({
+          src: extra.src,
+          alt: extra.alt || entry.title || 'Enclosure detail photograph',
+          caption: extra.lightboxCaption || extra.caption || entry.title || ''
+        });
+      }
+    });
+  }
+  productGalleries[entry.id] = slides;
+  return slides;
+}
+
+function renderPhotoButton(entry, opts = {}) {
+  const slides = registerProductGallery(entry);
+  if (!slides.length) return '';
+  const img = entry.image;
+  const displaySrc = window.getWebpThumb ? window.getWebpThumb(img.src, '../../') : img.src;
+  const meta = window.getWebpThumbMeta ? window.getWebpThumbMeta(img.src) : null;
+  const wVal = Number(img.width || (meta && meta.w) || 1448);
+  const hVal = Number(img.height || (meta && meta.h) || 1086);
+  const fit = img.fit === 'contain' ? 'contain' : 'cover';
+  const pos = img.objectPosition || '50% 50%';
+  const loadingAttr = opts.priority ? ' fetchpriority="high"' : ' loading="lazy"';
+  const btnClass = 'enc-photo' + (opts.buttonClass ? ' ' + opts.buttonClass : '');
+  const frameClass = 'enc-photo-frame' + (opts.frameClass ? ' ' + opts.frameClass : '');
+  const countBadge =
+    slides.length > 1
+      ? '<span class="enc-photo-count">' + slides.length + ' photos</span>'
+      : '';
+  const blurBg =
+    img.backdropBlur
+      ? '<img class="enc-photo-bg-blur" src="' + esc(displaySrc) + '" alt="" aria-hidden="true"' + loadingAttr + ' decoding="async">'
+      : '';
+  const ariaText =
+    slides.length > 1
+      ? 'Open ' + slides.length + '-photo viewer: ' + (entry.title || img.alt || 'Enclosure')
+      : 'Open full-size photograph: ' + (entry.title || img.alt || 'Enclosure');
+
   return (
-    '<button class="enc-photo ' + extraClass + '" type="button" data-gallery-index="' + idx + '" aria-label="View photograph: ' + esc(item.caption || item.alt || 'Enclosure photograph') + '">' +
-      '<span class="enc-photo-frame ' + stageClass + '">' +
-        (item.discreetLabel ? '<span class="enc-discreet-label">' + esc(item.discreetLabel) + '</span>' : '') +
-        '<img src="' + esc(displaySrc) + '" alt="' + esc(item.alt || item.caption || '') + '"' + wAttr + hAttr + ' decoding="async">' +
+    '<button class="' + btnClass + '" type="button" data-gallery-id="' + esc(entry.id) + '" data-slide-index="0" aria-label="' + esc(ariaText) + '">' +
+      '<span class="' + frameClass + '">' +
+        blurBg +
+        '<img class="enc-photo-main" src="' + esc(displaySrc) + '" alt="' + esc(img.alt || entry.title || '') + '" width="' + wVal + '" height="' + hVal + '"' + loadingAttr + ' decoding="async" style="object-fit:' + esc(fit) + ';object-position:' + esc(pos) + ';">' +
+        countBadge +
         '<span class="enc-photo-zoom" aria-hidden="true">&#8599;</span>' +
-        (item.caption ? '<span class="enc-photo-overlay-caption">' + esc(item.caption) + '</span>' : '') +
       '</span>' +
     '</button>'
   );
 }
 
-function renderMethodPills(methods, accentFirst = false) {
-  if (!Array.isArray(methods) || !methods.length) return '';
-  return (
-    '<div class="enc-pill-row">' +
-      methods
-        .map((m, i) => '<span class="enc-pill' + (accentFirst && i === 0 ? ' enc-pill--accent' : '') + '">' + esc(m) + '</span>')
-        .join('') +
-    '</div>'
-  );
-}
-
-function renderAwardBlock(award) {
-  if (!award || !award.title) return '';
-  return (
-    '<div class="enc-card-award">' +
-      '<span class="enc-card-award-title">' + esc(award.title) + (award.event ? ' &middot; ' + esc(award.event) : '') + '</span>' +
-      (award.creditNote ? '<span>' + esc(award.creditNote) + '</span>' : '') +
-    '</div>'
-  );
-}
-
-function renderAdditionalThumbs(photos) {
-  if (!Array.isArray(photos) || !photos.length) return '';
-  return (
-    '<div class="enc-card-thumbs" aria-label="Additional build photographs">' +
-      photos.map((p) => photoButton(p)).join('') +
-    '</div>'
-  );
-}
-
-function renderProjectAnchor(link, linkClass = 'enc-card-link') {
-  if (!link || !link.href) return '';
+function renderSecondaryLink(link, linkClass = 'enc-secondary-link') {
+  if (!link || !link.href || !String(link.href).trim()) return '';
   const ext = Boolean(link.external);
   return (
-    '<a class="' + linkClass + '" href="' + esc(link.href) + '"' +
+    '<a class="' + linkClass + '" href="' + esc(link.href.trim()) + '"' +
       (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
-      esc(link.label || 'View project') +
-      ' <span aria-hidden="true">' + (ext ? '&#8599;' : '&rarr;') + '</span>' +
+      '<span>' + esc(link.label || 'View project') + '</span>' +
+      '<span aria-hidden="true">' + (ext ? '&#8599;' : '&rarr;') + '</span>' +
     '</a>'
   );
 }
 
 function renderPage(d) {
-  galleryItems.length = 0;
+  Object.keys(productGalleries).forEach((k) => delete productGalleries[k]);
 
-  const builds = Array.isArray(d.builds) ? d.builds : [];
-  const heroBuild = builds.find((b) => b.placement === 'hero') || builds[0];
-  const supportingBuilds = builds.filter((b) => b !== heroBuild);
+  const intro = d.intro || {};
+  const feat = d.featured && isReadyEntry(d.featured) ? d.featured : null;
+  const gallerySection = d.gallerySection || {};
+  const visibleGallery = (Array.isArray(d.gallery) ? d.gallery : []).filter(isReadyEntry);
 
   $('enc-hero').innerHTML =
     '<div class="enc-wrap">' +
-      '<a class="enc-back" href="' + esc(d.hero.backHref || '../../index.html#skills') + '">&larr; ' + esc(d.hero.backLabel || 'Back to Skills') + '</a>' +
-      '<div class="enc-hero-grid">' +
-        '<div>' +
-          '<span class="enc-eyebrow">' + esc(d.hero.eyebrow) + '</span>' +
-          '<h1>' + esc(d.hero.title) + '</h1>' +
-          '<p class="enc-intro">' + esc(d.hero.intro) + '</p>' +
-          renderMethodPills(d.hero.craftMethods, true) +
-        '</div>' +
-        (heroBuild ? photoButton(heroBuild.coverImage, 'enc-hero-photo') : '') +
-      '</div>' +
-      (heroBuild
-        ? '<article class="enc-hero-feature" aria-label="' + esc(heroBuild.title) + '">' +
-            '<div>' +
-              '<span class="enc-eyebrow">' + esc(d.sectionsHead.featuredEyebrow) + '</span>' +
-              '<div class="enc-feature-head">' +
-                '<h2>' + esc(heroBuild.title) + '</h2>' +
-                (heroBuild.subtitle ? '<span class="enc-feature-sub">' + esc(heroBuild.subtitle) + '</span>' : '') +
-              '</div>' +
-              '<p class="enc-copy">' + esc(heroBuild.shortDescription) + '</p>' +
-              '<p class="enc-contrib-line"><strong>My contribution:</strong> ' + esc(heroBuild.myContribution) + '</p>' +
-              renderAwardBlock(heroBuild.award) +
-              renderAdditionalThumbs(heroBuild.additionalPhotos) +
-            '</div>' +
-            '<div class="enc-feature-side">' +
-              renderMethodPills(heroBuild.fabricationMethods, true) +
-              renderProjectAnchor(heroBuild.projectLink, 'enc-action-link') +
+      '<a class="enc-back" href="' + esc(intro.backHref || '../../index.html#skills') + '">&larr; ' + esc(intro.backLabel || 'Back to Skills') + '</a>' +
+      '<header class="enc-intro-head">' +
+        (intro.eyebrow ? '<span class="enc-eyebrow">' + esc(intro.eyebrow) + '</span>' : '') +
+        '<h1>' + esc(intro.title || 'Enclosure Design & Fabrication') + '</h1>' +
+        (intro.copy ? '<p class="enc-intro">' + esc(intro.copy) + '</p>' : '') +
+      '</header>' +
+      (feat
+        ? '<article class="enc-featured-card" aria-label="' + esc(feat.title) + '">' +
+            renderPhotoButton(feat, {
+              priority: true,
+              buttonClass: 'enc-featured-media',
+              frameClass: 'enc-featured-stage'
+            }) +
+            '<div class="enc-featured-body">' +
+              (feat.eyebrow ? '<span class="enc-eyebrow">' + esc(feat.eyebrow) + '</span>' : '') +
+              '<h2>' + esc(feat.title) + '</h2>' +
+              '<p class="enc-featured-copy">' + esc(feat.description || feat.caption || '') + '</p>' +
+              (feat.projectLink && feat.projectLink.href
+                ? '<div class="enc-featured-actions">' + renderSecondaryLink(feat.projectLink, 'enc-action-link') + '</div>'
+                : '') +
             '</div>' +
           '</article>'
         : '') +
     '</div>';
 
-  $('enc-examples').innerHTML =
-    '<div class="enc-wrap">' +
-      '<div class="enc-section-head">' +
-        '<span class="enc-eyebrow">' + esc(d.sectionsHead.examplesEyebrow) + '</span>' +
-        '<h2>' + esc(d.sectionsHead.examplesTitle) + '</h2>' +
-        (d.sectionsHead.examplesSubtitle ? '<p class="enc-section-sub">' + esc(d.sectionsHead.examplesSubtitle) + '</p>' : '') +
-      '</div>' +
-      '<div class="enc-examples-grid">' +
-        supportingBuilds
-          .map(
-            (b) =>
-              '<article class="enc-card" id="build-' + esc(b.id) + '">' +
-                photoButton(b.coverImage, '', 'enc-card-stage') +
-                '<div class="enc-card-body">' +
-                  '<div>' +
-                    (b.subtitle ? '<div class="enc-card-meta">' + esc(b.subtitle) + '</div>' : '') +
-                    '<h3>' + esc(b.title) + '</h3>' +
-                    '<p class="enc-copy">' + esc(b.shortDescription) + '</p>' +
-                    '<p class="enc-contrib-line"><strong>My contribution:</strong> ' + esc(b.myContribution) + '</p>' +
-                    renderAwardBlock(b.award) +
-                    renderMethodPills(b.fabricationMethods) +
-                    renderAdditionalThumbs(b.additionalPhotos) +
+  if (visibleGallery.length > 0) {
+    $('enc-examples').classList.remove('hidden');
+    $('enc-examples').innerHTML =
+      '<div class="enc-wrap">' +
+        '<div class="enc-section-head">' +
+          (gallerySection.eyebrow ? '<span class="enc-eyebrow">' + esc(gallerySection.eyebrow) + '</span>' : '') +
+          '<h2>' + esc(gallerySection.title || 'Selected Enclosures') + '</h2>' +
+        '</div>' +
+        '<div class="enc-gallery-grid">' +
+          visibleGallery
+            .map(
+              (b) =>
+                '<article class="enc-card" id="build-' + esc(b.id) + '">' +
+                  renderPhotoButton(b, {
+                    priority: false,
+                    frameClass: 'enc-card-stage'
+                  }) +
+                  '<div class="enc-card-body">' +
+                    '<div>' +
+                      '<h3>' + esc(b.title) + '</h3>' +
+                      '<p class="enc-card-caption">' + esc(b.caption || '') + '</p>' +
+                    '</div>' +
+                    (b.projectLink && b.projectLink.href
+                      ? '<div class="enc-card-foot">' + renderSecondaryLink(b.projectLink, 'enc-secondary-link') + '</div>'
+                      : '') +
                   '</div>' +
-                  (b.projectLink && b.projectLink.href
-                    ? '<div class="enc-card-foot">' + renderProjectAnchor(b.projectLink, 'enc-card-link') + '</div>'
-                    : '') +
-                '</div>' +
-              '</article>'
-          )
-          .join('') +
-      '</div>' +
-    '</div>';
+                '</article>'
+            )
+            .join('') +
+        '</div>' +
+      '</div>';
+  } else {
+    $('enc-examples').classList.add('hidden');
+    $('enc-examples').innerHTML = '';
+  }
 
   const cre8 = d.cre8den || {};
   const hasCre8Url = isHttpUrl(cre8.url);
@@ -155,32 +173,34 @@ function renderPage(d) {
     '<div class="enc-wrap">' +
       '<div class="enc-cre8den-card">' +
         '<div class="enc-cre8den-text">' +
-          '<span class="enc-eyebrow">' + esc(cre8.eyebrow) + '</span>' +
-          '<h2>' + esc(cre8.heading) + '</h2>' +
-          '<p class="enc-copy">' + esc(cre8.copy) + '</p>' +
-          (cre8.methodsNote ? '<p class="enc-cre8den-note">' + esc(cre8.methodsNote) + '</p>' : '') +
+          (cre8.eyebrow ? '<span class="enc-eyebrow">' + esc(cre8.eyebrow) + '</span>' : '') +
+          '<h2>' + esc(cre8.heading || 'Laser Cutting & Engraving through CRE8DEN') + '</h2>' +
+          '<p class="enc-copy">' + esc(cre8.copy || '') + '</p>' +
         '</div>' +
         (hasCre8Url
           ? '<a class="enc-action-link enc-action-link--primary" href="' + esc(cre8.url.trim()) + '" target="_blank" rel="noopener noreferrer">' +
-              esc(cre8.actionLabel || 'Visit CRE8DEN') + ' <span aria-hidden="true">&rarr;</span>' +
+              '<span>' + esc(cre8.actionLabel || 'Explore CRE8DEN') + '</span>' +
+              '<span aria-hidden="true">&#8599;</span>' +
             '</a>'
           : '') +
       '</div>' +
     '</div>';
 }
 
-function showLightbox(index) {
-  if (!galleryItems.length) return;
-  activeGalleryIndex = (index + galleryItems.length) % galleryItems.length;
-  previousFocus = document.activeElement;
-  const item = galleryItems[activeGalleryIndex];
+function showLightbox(galleryId, slideIdx = 0) {
+  const slides = productGalleries[galleryId];
+  if (!slides || !slides.length) return;
+  activeGalleryId = galleryId;
+  activeSlideIndex = ((slideIdx % slides.length) + slides.length) % slides.length;
+  if (!previousFocus) previousFocus = document.activeElement;
+  const item = slides[activeSlideIndex];
   const lb = $('enc-lightbox');
   $('enc-lb-img').src = item.src;
   $('enc-lb-img').alt = item.alt || item.caption || 'Enclosure photograph';
   $('enc-lb-caption').textContent = item.caption || '';
-  $('enc-lb-counter').textContent = activeGalleryIndex + 1 + ' / ' + galleryItems.length;
-  $('enc-lb-prev').style.display = galleryItems.length > 1 ? '' : 'none';
-  $('enc-lb-next').style.display = galleryItems.length > 1 ? '' : 'none';
+  $('enc-lb-counter').textContent = slides.length > 1 ? activeSlideIndex + 1 + ' / ' + slides.length : '';
+  $('enc-lb-prev').style.display = slides.length > 1 ? '' : 'none';
+  $('enc-lb-next').style.display = slides.length > 1 ? '' : 'none';
   lb.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   $('enc-lb-close').focus();
@@ -189,12 +209,18 @@ function showLightbox(index) {
 window.closeEncLightbox = function closeEncLightbox() {
   $('enc-lightbox').classList.add('hidden');
   document.body.style.overflow = '';
-  activeGalleryIndex = -1;
-  if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  activeGalleryId = null;
+  activeSlideIndex = -1;
+  const toFocus = previousFocus;
+  previousFocus = null;
+  if (toFocus && typeof toFocus.focus === 'function') toFocus.focus();
 };
 
 window.navigateEncLightbox = function navigateEncLightbox(step) {
-  if (activeGalleryIndex >= 0) showLightbox(activeGalleryIndex + step);
+  if (!activeGalleryId || activeSlideIndex < 0) return;
+  const slides = productGalleries[activeGalleryId];
+  if (!slides || slides.length <= 1) return;
+  showLightbox(activeGalleryId, activeSlideIndex + step);
 };
 
 function initTechMeshCanvas() {
@@ -322,7 +348,10 @@ function init() {
   document.querySelectorAll('.theme-toggle').forEach((b) =>
     b.addEventListener('click', () => {
       const dark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+      try {
+        localStorage.setItem('portfolio_theme', dark ? 'dark' : 'light');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      } catch {}
       syncTheme();
     })
   );
@@ -335,8 +364,8 @@ function init() {
   });
 
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-gallery-index]');
-    if (b) showLightbox(Number(b.dataset.galleryIndex));
+    const b = e.target.closest('[data-gallery-id]');
+    if (b) showLightbox(b.dataset.galleryId, Number(b.dataset.slideIndex || 0));
   });
 
   $('enc-lightbox').addEventListener('click', (e) => {
@@ -344,7 +373,7 @@ function init() {
   });
 
   window.addEventListener('keydown', (e) => {
-    if (activeGalleryIndex < 0) return;
+    if (!activeGalleryId || activeSlideIndex < 0) return;
     if (e.key === 'Escape') closeEncLightbox();
     if (e.key === 'ArrowLeft') navigateEncLightbox(-1);
     if (e.key === 'ArrowRight') navigateEncLightbox(1);

@@ -11,15 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
 
-  <link rel="stylesheet" href="enclosure.css?v=3" />
-  <link rel="stylesheet" href="../../css/custom.css?v=4" />
+  <link rel="stylesheet" href="enclosure.css?v=5" />
+  <link rel="stylesheet" href="../../css/custom.css?v=5" />
   <script>document.documentElement.classList.add('enc-showcase-page');</script>
 
   <script>
     (function() {
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+      const savedTheme = localStorage.getItem('portfolio_theme') || localStorage.getItem('theme');
+      if (savedTheme === 'light') {
         document.documentElement.classList.remove('dark');
       } else {
         document.documentElement.classList.add('dark');
@@ -90,14 +89,14 @@
   </header>
 
   <main class="relative z-10 pt-16">
-    <!-- Compact Hero & Featured BottleMate V2 Housing -->
-    <section id="enc-hero" aria-label="Enclosure Design Showcase Hero"></section>
+    <!-- Compact Intro & Featured Build (BottleMate V2) -->
+    <section id="enc-hero" aria-label="Enclosure Design Intro and Featured Build"></section>
 
-    <!-- Supporting Hardware Examples (Rendered dynamically from manifest.js) -->
-    <section id="enc-examples" class="enc-section" aria-label="Selected Hardware Examples"></section>
+    <!-- Selected Enclosures Gallery (Rendered dynamically from manifest.js) -->
+    <section id="enc-examples" class="enc-section" aria-label="Selected Enclosures"></section>
 
     <!-- CRE8DEN Closing Section -->
-    <section id="enc-cre8den" class="enc-section enc-cre8den-band" aria-label="Laser-Cutting Work through CRE8DEN"></section>
+    <section id="enc-cre8den" class="enc-section enc-cre8den-band" aria-label="Laser Cutting and Engraving through CRE8DEN"></section>
   </main>
 
   <!-- Footer -->
@@ -144,8 +143,8 @@
     </div>
   </div>
 
-  <script src="../../js/webp-thumbs.js?v=2"></script>
-  <script src="manifest.js?v=1"></script>
-  <script src="page.js?v=3"></script>
+  <script src="../../js/webp-thumbs.js?v=3"></script>
+  <script src="manifest.js?v=3"></script>
+  <script src="page.js?v=5"></script>
 </body>
 </html>
