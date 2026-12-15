@@ -1506,7 +1506,7 @@ function renderSkills(skills) {
                       ${escapeHtml(featured.eyebrow || 'Featured Skill')}
                     </span>
                     <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
-                      3 HARDWARE EXAMPLES
+                      ${escapeHtml(featured.badge || 'HARDWARE SHOWCASE')}
                     </span>
                   </div>
                   <h3 class="text-lg sm:text-xl font-bold font-heading text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
@@ -1583,7 +1583,7 @@ function renderSkills(skills) {
     </div>
   `;
 
-  container.innerHTML = skillsHtml + featuredHtml + extraCardHtml;
+  container.innerHTML = featuredHtml + skillsHtml + extraCardHtml;
 }
 
 // --- 3.8 Contact Section ---
@@ -3568,9 +3568,9 @@ function initInstantNavigationPrefetch() {
       "assets/images/thumbs/01-99045cfd6c.webp"
     ],
     "skills/enclosure-design/index.html": [
-      "skills/enclosure-design/enclosure.css?v=3",
-      "skills/enclosure-design/manifest.js?v=1",
-      "skills/enclosure-design/page.js?v=3",
+      "skills/enclosure-design/enclosure.css?v=5",
+      "skills/enclosure-design/manifest.js?v=3",
+      "skills/enclosure-design/page.js?v=5",
       "assets/images/thumbs/5-9abc7aa223.webp"
     ]
   };

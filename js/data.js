@@ -2524,6 +2524,7 @@ const portfolioData = {
 
   featuredSkillShowcase: {
     eyebrow: "Featured Fabrication Practice",
+    badge: "HARDWARE SHOWCASE",
     title: "Enclosure Design & Fabrication",
     description: "I plan, design, and fabricate custom housings for electronics, with close attention to component fit, material choice, and assembly.",
     cta: "View Enclosure Showcase",

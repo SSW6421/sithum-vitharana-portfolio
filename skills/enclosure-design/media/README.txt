@@ -1,15 +1,14 @@
-Enclosure Design & Fabrication Showcase Media Folder
-===================================================
+Enclosure Design & Fabrication Showcase — Media Folder
+======================================================
 
-Place photographs for future enclosure builds (such as upcoming award-winning
-projects) in this folder, then add their entries to `../manifest.js`.
+Active assets in this folder:
+- `aquasense-enclosure.webp`       -> AquaSense — Smart Water Meter (Cover, 1448x1086)
+- `aquasense-plate-detail.webp`    -> AquaSense — Smart Water Meter (Lightbox photo 2/3, 1448x1086)
+- `aquasense-packaging.webp`       -> AquaSense — Smart Water Meter (Lightbox photo 3/3, 1448x1086)
+- `leaklock-engraved-panels.webp`  -> LeakLock — Detector and Valve Housings (Cover, 1448x1086)
+- `smart-metrolac-enclosure.webp`  -> Smart Metrolac — Control Enclosure (Cover, 1448x1086)
 
-Recommended workflow:
-1. Save compressed web-friendly images here (e.g. `award-build-1.jpg`).
-2. Reference them in `skills/enclosure-design/manifest.js` using relative paths
-   such as `'media/award-build-1.jpg'`.
-3. Include pixel `width` and `height` on each image entry so the grid reserves
-   space cleanly before load.
-
-Note: The initial three showcase photos reference their existing portfolio
-locations directly so no duplicate copies are stored.
+Adding the remaining 6th gallery enclosure later:
+- Save its image in this folder (e.g. `sixth-enclosure.webp`), then fill in the trailing
+  `id: 'enclosure-6'` entry in `../manifest.js` (`title`, `caption`, `image.src`, `image.alt`,
+  `image.width`, `image.height`).
