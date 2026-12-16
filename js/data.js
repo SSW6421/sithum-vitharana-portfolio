@@ -1765,6 +1765,43 @@ const portfolioData = {
   // ----------------------------------------------------------------------------
   engagements: [
     {
+        "id": "00-perabots-2026",
+        "title": "PeraBots '26",
+        "coverImage": "assets/images/engagements/00_PeraBots 2026/1.jpg",
+        "coverPosition": "center 28%",
+        "summary": "",
+        "description": "Served as an Organising Committee Member for PeraBots '26 at the University of Peradeniya. Designed competition tasks, scoring systems, and technical evaluation criteria for both school and university categories, authored and refined the official rulebook through continuous review meetings with academic staff, and supervised arena fabrication and competition-wide setup to match every specification.",
+        "eventUrl": "",
+        "photos": [
+            {
+                "src": "assets/images/engagements/00_PeraBots 2026/1.jpg",
+                "alt": "PeraBots '26 - Organising Committee",
+                "caption": "PeraBots '26 • Organising Committee at the University of Peradeniya"
+            },
+            {
+                "src": "assets/images/engagements/00_PeraBots 2026/2.jpg",
+                "alt": "PeraBots '26 - Event Backdrop",
+                "caption": "PeraBots '26 • Robotics Competition Showcase"
+            },
+            {
+                "src": "assets/images/engagements/00_PeraBots 2026/3.jpg",
+                "alt": "PeraBots '26 - Rulebook and Task Coordination",
+                "caption": "PeraBots '26 • Coordinating Tasks, Rules & Evaluation"
+            },
+            {
+                "src": "assets/images/engagements/00_PeraBots 2026/4.jpg",
+                "alt": "PeraBots '26 - Competition Floor Operations",
+                "caption": "PeraBots '26 • Competition Floor & Arena Supervision"
+            },
+            {
+                "src": "assets/images/engagements/00_PeraBots 2026/5.jpg",
+                "alt": "PeraBots '26 - Event Operations",
+                "caption": "PeraBots '26 • On-Site Competition Execution"
+            }
+        ],
+        "tags": []
+    },
+    {
         "id": "01-engex-2025",
         "title": "EngEx 2025",
         "coverImage": "assets/images/engagements/01_EngEx 2025/1.jpg",

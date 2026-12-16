@@ -1194,6 +1194,7 @@ function renderProjects(projects, options = {}) {
 
 // --- 3.3b Engagements Section (Compact Photography Gallery) ---
 const ENGAGEMENT_CROP_MAP = {
+  "00-perabots-2026": "center 28%",
   "01-engex-2025": "center 24%",
   "02-luminex-eees-night": "center 22%",
   "03-ieee-iceeet-2026": "center 25%",
