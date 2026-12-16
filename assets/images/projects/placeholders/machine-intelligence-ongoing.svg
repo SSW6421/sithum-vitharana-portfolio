@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Machine Intelligence Project — Ongoing placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111A1D" />
+      <stop offset="100%" stop-color="#0B1113" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#57CFC2" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)" />
+  <rect width="640" height="400" fill="url(#grid)" />
+  <g transform="translate(236, 120)" fill="none" stroke="#57CFC2" stroke-width="2" opacity="0.82">
+    <line x1="22" y1="28" x2="84" y2="18" stroke-opacity="0.45" />
+    <line x1="22" y1="28" x2="84" y2="60" stroke-opacity="0.45" />
+    <line x1="22" y1="92" x2="84" y2="60" stroke-opacity="0.45" />
+    <line x1="22" y1="92" x2="84" y2="102" stroke-opacity="0.45" />
+    <line x1="84" y1="18" x2="146" y2="60" stroke-opacity="0.55" />
+    <line x1="84" y1="60" x2="146" y2="60" stroke-opacity="0.55" />
+    <line x1="84" y1="102" x2="146" y2="60" stroke-opacity="0.55" />
+    <circle cx="22" cy="28" r="9" fill="#0F181B" />
+    <circle cx="22" cy="92" r="9" fill="#0F181B" />
+    <circle cx="84" cy="18" r="9" fill="#0F181B" />
+    <circle cx="84" cy="60" r="9" fill="#0F181B" />
+    <circle cx="84" cy="102" r="9" fill="#0F181B" />
+    <circle cx="146" cy="60" r="11" fill="#0F181B" />
+  </g>
+  <text x="320" y="278" text-anchor="middle" fill="#8FA3A6" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="2.4">ONGOING · DOCUMENTATION SOON</text>
+</svg>

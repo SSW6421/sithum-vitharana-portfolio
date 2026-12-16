@@ -1090,18 +1090,19 @@ function renderProjects(projects, options = {}) {
       const highlightsText =
         project.cardHighlights || (Array.isArray(project.tags) ? project.tags.slice(0, 3).join(" · ") : "");
 
-      const hasCustomPage = Boolean(project.customPageUrl && project.customPageUrl.trim());
+      const isOngoing = Boolean(project.isOngoing);
+      const hasCustomPage = !isOngoing && Boolean(project.customPageUrl && project.customPageUrl.trim());
       const customUrl = hasCustomPage ? escapeHtml(project.customPageUrl.trim()) : "";
       const cardAction = hasCustomPage
         ? `window.location.href='${customUrl}'`
         : `openProjectModal('${project.id}')`;
 
       return `
-        <article class="project-card-editorial group cursor-pointer" data-project-id="${project.id}"
-                 tabindex="0"
+        <article class="project-card-editorial ${isOngoing ? 'cursor-default opacity-90' : 'group cursor-pointer'}" data-project-id="${project.id}"
+                 ${isOngoing ? '' : `tabindex="0"
                  aria-label="${hasCustomPage ? 'Explore project' : 'View project details'}: ${escapeHtml(project.title)}"
                  onclick="if(!event.target.closest('a,button')) ${cardAction}"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){if(!event.target.closest('a,button')){event.preventDefault(); ${cardAction};}}">
+                 onkeydown="if(event.key==='Enter'||event.key===' '){if(!event.target.closest('a,button')){event.preventDefault(); ${cardAction};}}"`}>
           <!-- Framed Cover Photograph (16:10 consistent frame) -->
           <div class="project-thumb-outer">
             <div class="project-thumb-wrap">
@@ -1145,7 +1146,12 @@ function renderProjects(projects, options = {}) {
               ` : ''}
 
               <div class="flex items-center justify-between pt-2.5 border-t border-[var(--border-color)]">
-                ${hasCustomPage ? `
+                ${isOngoing ? `
+                  <span class="inline-flex items-center gap-1.5 text-[12px] font-mono font-medium text-[var(--text-muted)]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] opacity-80"></span>
+                    <span>Ongoing · In Progress</span>
+                  </span>
+                ` : hasCustomPage ? `
                   <a href="${customUrl}"
                      class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-primary)]">
                     <span>${escapeHtml(project.cardCta || 'Explore Project')}</span>
