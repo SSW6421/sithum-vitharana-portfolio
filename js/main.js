@@ -1348,6 +1348,11 @@ const EXPERIENCE_ORG_LOGOS = {
     path: "assets/images/experience-logos/eees.svg",
     uploaded: true
   },
+  "Organising Committee Member · PeraBots 2025 & 2026": {
+    key: "perabots",
+    path: "assets/images/experience-logos/perabots.png",
+    uploaded: true
+  },
   "2nd Year Department Representative": {
     key: "deee",
     path: "assets/images/experience-logos/deee.svg",
