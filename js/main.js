@@ -1213,11 +1213,30 @@ const ENGAGEMENT_CROP_MAP = {
   "16-ieee-student-branch-agm-2024-25": "center 22%"
 };
 
+let engagementsExpanded = false;
+let lastEngagementsInitialCount = null;
+
+function getEngagementInitialCount() {
+  const width = window.innerWidth || document.documentElement.clientWidth || 1024;
+  if (width >= 1024) return 16; // 4 columns x 4 rows
+  if (width >= 768) return 12;  // 3 columns x 4 rows
+  if (width >= 640) return 8;   // 2 columns x 4 rows
+  return 6;                     // 1 column mobile
+}
+
 function renderEngagements(engagements) {
   const container = document.getElementById("engagements-grid");
+  const toggleWrap = document.getElementById("engagements-toggle-wrap");
   if (!container || !Array.isArray(engagements)) return;
 
-  container.innerHTML = engagements
+  const initialCount = getEngagementInitialCount();
+  lastEngagementsInitialCount = initialCount;
+  const hasOverflow = engagements.length > initialCount;
+  const visibleEngagements = (!hasOverflow || engagementsExpanded)
+    ? engagements
+    : engagements.slice(0, initialCount);
+
+  container.innerHTML = visibleEngagements
     .map((event) => {
       const coverSrc = event.coverImage || (event.photos && event.photos[0] ? event.photos[0].src : "");
       const photoCount = event.photos && event.photos.length ? event.photos.length : 0;
@@ -1266,6 +1285,44 @@ function renderEngagements(engagements) {
       `;
     })
     .join("");
+
+  if (toggleWrap) {
+    if (!hasOverflow) {
+      toggleWrap.innerHTML = "";
+    } else {
+      const remaining = engagements.length - initialCount;
+      toggleWrap.innerHTML = `
+        <button type="button"
+                id="engagements-toggle-btn"
+                aria-expanded="${engagementsExpanded ? "true" : "false"}"
+                aria-controls="engagements-grid"
+                class="project-filter-btn px-5 py-2.5 text-xs sm:text-[13px] font-semibold">
+          <span>${engagementsExpanded ? "Show Less" : `See More (${remaining} more)`}</span>
+          <span aria-hidden="true">${engagementsExpanded ? "&uarr;" : "&darr;"}</span>
+        </button>
+      `;
+      const btn = document.getElementById("engagements-toggle-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          engagementsExpanded = !engagementsExpanded;
+          renderEngagements(engagements);
+        });
+      }
+    }
+  }
+
+  if (!container.dataset.resizeBound) {
+    container.dataset.resizeBound = "true";
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!engagementsExpanded && getEngagementInitialCount() !== lastEngagementsInitialCount) {
+          renderEngagements(engagements);
+        }
+      }, 150);
+    }, { passive: true });
+  }
 }
 
 // Backward compatibility alias
