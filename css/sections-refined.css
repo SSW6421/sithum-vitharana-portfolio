@@ -564,7 +564,8 @@ html.dark .project-card-editorial::before {
   transition: opacity 240ms ease, transform 240ms ease;
 }
 
-.exp-logo-slot-mobile.exp-logo-slot--deee::before {
+.exp-logo-slot-mobile.exp-logo-slot--deee::before,
+.exp-logo-slot-mobile.exp-logo-slot--perabots::before {
   width: 78px;
   height: 46px;
   background: radial-gradient(
@@ -586,7 +587,9 @@ html.dark .exp-logo-slot-desktop::before {
 }
 
 html.dark .exp-logo-slot-mobile.exp-logo-slot--deee::before,
-html.dark .exp-logo-slot-desktop.exp-logo-slot--deee::before {
+html.dark .exp-logo-slot-desktop.exp-logo-slot--deee::before,
+html.dark .exp-logo-slot-mobile.exp-logo-slot--perabots::before,
+html.dark .exp-logo-slot-desktop.exp-logo-slot--perabots::before {
   background: radial-gradient(
     ellipse at center,
     rgba(87, 207, 194, 0.25) 0%,
@@ -619,7 +622,12 @@ html:not(.dark) .exp-logo-slot--eees::before {
   display: block;
 }
 
-.exp-logo-slot-mobile.exp-logo-slot--deee {
+html:not(.dark) .exp-logo-slot--perabots img {
+  filter: invert(1) brightness(0.18);
+}
+
+.exp-logo-slot-mobile.exp-logo-slot--deee,
+.exp-logo-slot-mobile.exp-logo-slot--perabots {
   width: 56px;
   height: 30px;
 }
@@ -657,7 +665,8 @@ html:not(.dark) .exp-logo-slot--eees::before {
     height: 148px;
   }
 
-  .exp-logo-slot-desktop.exp-logo-slot--deee::before {
+  .exp-logo-slot-desktop.exp-logo-slot--deee::before,
+  .exp-logo-slot-desktop.exp-logo-slot--perabots::before {
     width: 172px;
     height: 112px;
   }
@@ -672,7 +681,8 @@ html:not(.dark) .exp-logo-slot--eees::before {
     max-height: 98px;
   }
 
-  .exp-logo-slot-desktop.exp-logo-slot--deee img {
+  .exp-logo-slot-desktop.exp-logo-slot--deee img,
+  .exp-logo-slot-desktop.exp-logo-slot--perabots img {
     max-width: 138px;
     max-height: 70px;
   }
@@ -712,7 +722,8 @@ html:not(.dark) .exp-logo-slot--eees::before {
     height: 168px;
   }
 
-  .exp-logo-slot-desktop.exp-logo-slot--deee::before {
+  .exp-logo-slot-desktop.exp-logo-slot--deee::before,
+  .exp-logo-slot-desktop.exp-logo-slot--perabots::before {
     width: 196px;
     height: 124px;
   }
@@ -727,7 +738,8 @@ html:not(.dark) .exp-logo-slot--eees::before {
     max-height: 110px;
   }
 
-  .exp-logo-slot-desktop.exp-logo-slot--deee img {
+  .exp-logo-slot-desktop.exp-logo-slot--deee img,
+  .exp-logo-slot-desktop.exp-logo-slot--perabots img {
     max-width: 164px;
     max-height: 78px;
   }

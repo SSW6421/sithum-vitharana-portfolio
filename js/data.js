@@ -2388,6 +2388,20 @@ const portfolioData = {
       skills: ["Executive Leadership", "Project Management", "Technical Coordination", "Public Speaking"]
     },
     {
+      role: "Organising Committee Member · PeraBots 2025 & 2026",
+      organization: "University of Peradeniya",
+      period: "Aug 2025 – Dec 2026",
+      location: "Faculty of Engineering, UoP",
+      type: "Competition & Technical Leadership",
+      description: "Led competition task architecture, evaluation rubrics, official rulebook authoring, and arena realization across both the school and university robotics categories.",
+      points: [
+        "Designed competition tasks, scoring systems, and technical evaluation criteria tailored for school and university robotics teams.",
+        "Authored and refined the official rulebook content through continuous review meetings with academic staff to incorporate faculty insights and technical rigor.",
+        "Supervised arena fabrication and end-to-end competition setup to ensure physical builds matched every rulebook specification."
+      ],
+      skills: ["Competition Design", "Rulebook Authoring", "Evaluation Rubrics", "Arena Fabrication"]
+    },
+    {
       role: "2nd Year Department Representative",
       organization: "Department of Electrical & Electronic Engineering – UoP",
       period: "Nov 2024 – Aug 2025",
