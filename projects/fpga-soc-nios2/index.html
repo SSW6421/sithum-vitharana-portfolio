@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +13,138 @@
 
   <link rel="stylesheet" href="../../css/tailwind.min.css?v=1" />
   <link rel="stylesheet" href="../../css/custom.css?v=5" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .soc-hero-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.625rem);
+      line-height: 1.12;
+    }
+    .soc-btn-primary,
+    .soc-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.35rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: opacity 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+    }
+    .soc-btn-primary {
+      background-color: var(--accent-primary);
+      color: #0b1113;
+      font-weight: 700;
+    }
+    html:not(.dark) .soc-btn-primary {
+      color: #eff4f3;
+    }
+    .soc-btn-primary:hover {
+      opacity: 0.9;
+    }
+    .soc-btn-secondary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .soc-btn-secondary:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+    html:not(.dark) .soc-cv-btn:hover {
+      color: #eff4f3 !important;
+    }
+    .soc-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .soc-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .soc-hero-grid {
+        gap: 2.5rem;
+      }
+    }
+    .soc-table th,
+    .soc-table td {
+      padding: 0.55rem 0.85rem 0.55rem 0;
+      vertical-align: top;
+    }
+    .soc-table tr + tr td {
+      border-top: 1px solid var(--border-color);
+    }
+    .soc-code-block {
+      background-color: #0d1416;
+      color: #99f6e4;
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .soc-timing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .soc-timing-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .soc-roadmap-list {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .soc-figure {
+      position: relative;
+      overflow: hidden;
+      background-color: #ffffff;
+      padding: 0.65rem;
+    }
+    .soc-figure:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+    .soc-figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 2rem 0.9rem 0.7rem;
+      background: linear-gradient(to top, rgba(11, 17, 19, 0.92) 0%, rgba(11, 17, 19, 0.72) 62%, transparent 100%);
+      color: #eff4f3;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      line-height: 1.4;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .soc-figure:hover .soc-figcaption,
+    .soc-figure:focus-within .soc-figcaption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .soc-btn-primary,
+      .soc-btn-secondary,
+      .soc-figcaption {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
 
   <script>
     (function () {
@@ -42,14 +174,14 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-xs font-mono tracking-wider uppercase" aria-label="Main Navigation">
-        <a href="../../index.html#about" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">About</a>
-        <a href="../../index.html#projects" class="nav-link text-[var(--accent-primary)] font-semibold transition-colors py-1">Projects</a>
-        <a href="../../index.html#achievements" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Achievements</a>
-        <a href="../../index.html#experience" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Experience</a>
-        <a href="../../index.html#volunteering" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Volunteering</a>
-        <a href="../../index.html#skills" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Skills</a>
-        <a href="../../index.html#engagements" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Engagements</a>
-        <a href="../../index.html#contact" class="nav-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Contact</a>
+        <a href="../../index.html#about" class="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">About</a>
+        <a href="../../index.html#projects" class="text-[var(--accent-primary)] font-semibold transition-colors py-1">Projects</a>
+        <a href="../../index.html#achievements" class="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Achievements</a>
+        <a href="../../index.html#experience" class="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Experience</a>
+        <a href="../../index.html#volunteering" class="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Volunteering</a>
+        <a href="../../index.html#skills" class="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Skills</a>
+        <a href="../../index.html#engagements" class="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Engagements</a>
+        <a href="../../index.html#contact" class="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-1">Contact</a>
       </nav>
 
       <div class="flex items-center gap-3">
@@ -57,7 +189,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
         </button>
 
-        <a href="../../assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-all">
+        <a href="../../assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" rel="noopener noreferrer" class="soc-cv-btn hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[var(--border-highlight)] bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-mono text-xs font-semibold hover:bg-[var(--accent-primary)] hover:text-slate-950 transition-all">
           <span>CV.PDF</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
         </a>
@@ -80,6 +212,7 @@
         <a href="../../index.html#skills" class="px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Skills</a>
         <a href="../../index.html#engagements" class="px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Engagements</a>
         <a href="../../index.html#contact" class="px-3 py-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Contact</a>
+        <a href="../../assets/cv/Sithum_Vitharana_CV.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg text-[var(--accent-primary)] font-semibold">Download CV.pdf</a>
       </nav>
     </div>
   </header>
@@ -92,7 +225,7 @@
           <span>&larr; Back to Projects</span>
         </a>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="soc-hero-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-5">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-[var(--accent-subtle)] text-[var(--accent-primary)] border border-[var(--border-highlight)]">
@@ -101,7 +234,7 @@
               <span class="text-xs font-mono text-[var(--text-muted)]">CO503 · Altera DE2-115</span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold font-heading tracking-tight text-[var(--text-primary)] leading-[1.12]">
+            <h1 class="soc-hero-title font-extrabold font-heading tracking-tight text-[var(--text-primary)]">
               FPGA SoC Design — Nios II &amp; JPEG Encoder
             </h1>
 
@@ -111,12 +244,12 @@
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <a href="https://github.com/SSW6421/de2-115-nios2-soc-design" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--accent-primary)] text-slate-950 font-heading font-bold text-sm hover:opacity-90 transition-opacity">
+                 class="soc-btn-primary font-heading">
                 <span>View GitHub Repository</span>
                 <span aria-hidden="true">&nearr;</span>
               </a>
               <a href="#architecture"
-                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] font-heading font-semibold text-sm hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors">
+                 class="soc-btn-secondary font-heading">
                 <span>Architecture &amp; Pinout</span>
                 <span aria-hidden="true">&darr;</span>
               </a>
@@ -124,13 +257,13 @@
           </div>
 
           <div class="lg:col-span-6">
-            <figure class="card-static overflow-hidden border border-[var(--border-color)] bg-white p-2 sm:p-3">
+            <figure class="soc-figure card-static border border-[var(--border-color)]" tabindex="0">
               <img src="../../assets/images/projects/fpga-soc-nios2/de2-115-board.jpg"
                    alt="Altera DE2-115 Cyclone IV E FPGA Development Board — Top View from User Manual"
                    class="w-full h-auto rounded-md object-contain"
                    width="1452" height="979" decoding="async" />
-              <figcaption class="pt-2.5 px-1 text-[11px] font-mono text-slate-600 text-center">
-                Altera DE2-115 (Cyclone IV E EP4CE115F29C7) — Top-View Board Reference from Official User Manual
+              <figcaption class="soc-figcaption">
+                Altera DE2-115 (Cyclone IV E EP4CE115F29C7) — Top-View Board Reference from User Manual
               </figcaption>
             </figure>
           </div>
@@ -168,7 +301,7 @@
 
     <!-- Part 1 Architecture & Pinout -->
     <section id="architecture" class="py-12 sm:py-16 border-b border-[var(--border-color)]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
           <span class="text-xs font-mono tracking-wider text-[var(--accent-primary)] uppercase">Part 1 · Completed</span>
           <h2 class="mt-1 text-2xl sm:text-3xl font-bold font-heading text-[var(--text-primary)]">Nios II LED Counter SoC Architecture</h2>
@@ -177,54 +310,54 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="soc-two-col">
           <!-- Qsys Peripherals -->
           <div class="card-static p-5 sm:p-6 space-y-4">
             <h3 class="text-base font-bold font-heading text-[var(--text-primary)]">Qsys System Components</h3>
             <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs sm:text-sm font-mono">
+              <table class="soc-table w-full text-left text-xs sm:text-sm font-mono">
                 <thead>
                   <tr class="border-b border-[var(--border-color)] text-[var(--text-muted)]">
-                    <th class="py-2 pr-3">Component</th>
-                    <th class="py-2 pr-3">IP Core</th>
-                    <th class="py-2">Configuration</th>
+                    <th>Component</th>
+                    <th>IP Core</th>
+                    <th>Configuration</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[var(--border-color)] text-[var(--text-secondary)]">
+                <tbody class="text-[var(--text-secondary)]">
                   <tr>
-                    <td class="py-2 pr-3 text-[var(--text-primary)]">clock</td>
-                    <td class="py-2 pr-3">Clock Source</td>
-                    <td class="py-2">50 MHz (PIN_Y2)</td>
+                    <td class="text-[var(--text-primary)]">clock</td>
+                    <td>Clock Source</td>
+                    <td>50 MHz (PIN_Y2)</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-3 text-[var(--text-primary)]">cpu</td>
-                    <td class="py-2 pr-3">Nios II/s</td>
-                    <td class="py-2">HW Multiply: None</td>
+                    <td class="text-[var(--text-primary)]">cpu</td>
+                    <td>Nios II/s</td>
+                    <td>HW Multiply: None</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-3 text-[var(--text-primary)]">onchip_mem</td>
-                    <td class="py-2 pr-3">On-Chip RAM</td>
-                    <td class="py-2">256 KB (Reset/Exception)</td>
+                    <td class="text-[var(--text-primary)]">onchip_mem</td>
+                    <td>On-Chip RAM</td>
+                    <td>256 KB (Reset/Exception)</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-3 text-[var(--text-primary)]">timer</td>
-                    <td class="py-2 pr-3">Interval Timer</td>
-                    <td class="py-2">Full Featured · IRQ 1</td>
+                    <td class="text-[var(--text-primary)]">timer</td>
+                    <td>Interval Timer</td>
+                    <td>Full Featured · IRQ 1</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-3 text-[var(--text-primary)]">jtag_uart</td>
-                    <td class="py-2 pr-3">JTAG UART</td>
-                    <td class="py-2">Default · IRQ 16</td>
+                    <td class="text-[var(--text-primary)]">jtag_uart</td>
+                    <td>JTAG UART</td>
+                    <td>Default · IRQ 16</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-3 text-[var(--text-primary)]">sysid</td>
-                    <td class="py-2 pr-3">System ID</td>
-                    <td class="py-2">0x00000000</td>
+                    <td class="text-[var(--text-primary)]">sysid</td>
+                    <td>System ID</td>
+                    <td>0x00000000</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-3 text-[var(--accent-primary)]">led_out</td>
-                    <td class="py-2 pr-3">PIO (Output)</td>
-                    <td class="py-2">8-bit · Base 0x00081020</td>
+                    <td class="text-[var(--accent-primary)]">led_out</td>
+                    <td>PIO (Output)</td>
+                    <td>8-bit · Base 0x00081020</td>
                   </tr>
                 </tbody>
               </table>
@@ -235,24 +368,24 @@
           <div class="card-static p-5 sm:p-6 space-y-4">
             <h3 class="text-base font-bold font-heading text-[var(--text-primary)]">DE2-115 Pin Assignments (<code class="text-xs font-mono text-[var(--accent-primary)]">TopLevel.qsf</code>)</h3>
             <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs sm:text-sm font-mono">
+              <table class="soc-table w-full text-left text-xs sm:text-sm font-mono">
                 <thead>
                   <tr class="border-b border-[var(--border-color)] text-[var(--text-muted)]">
-                    <th class="py-2 pr-3">Signal</th>
-                    <th class="py-2 pr-3">FPGA Pin</th>
-                    <th class="py-2">Board Peripheral</th>
+                    <th>Signal</th>
+                    <th>FPGA Pin</th>
+                    <th>Board Peripheral</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[var(--border-color)] text-[var(--text-secondary)]">
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">INPUT_CLOCK</td><td class="py-2 pr-3 text-[var(--accent-primary)]">PIN_Y2</td><td class="py-2">50 MHz Oscillator</td></tr>
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">LED[0]</td><td class="py-2 pr-3">PIN_E21</td><td class="py-2">LEDG0 (LSB)</td></tr>
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">LED[1]</td><td class="py-2 pr-3">PIN_E22</td><td class="py-2">LEDG1</td></tr>
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">LED[2]</td><td class="py-2 pr-3">PIN_E25</td><td class="py-2">LEDG2</td></tr>
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">LED[3]</td><td class="py-2 pr-3">PIN_E24</td><td class="py-2">LEDG3</td></tr>
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">LED[4]</td><td class="py-2 pr-3">PIN_H21</td><td class="py-2">LEDG4</td></tr>
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">LED[5]</td><td class="py-2 pr-3">PIN_G20</td><td class="py-2">LEDG5</td></tr>
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">LED[6]</td><td class="py-2 pr-3">PIN_G22</td><td class="py-2">LEDG6</td></tr>
-                  <tr><td class="py-2 pr-3 text-[var(--text-primary)]">LED[7]</td><td class="py-2 pr-3">PIN_G21</td><td class="py-2">LEDG7 (MSB)</td></tr>
+                <tbody class="text-[var(--text-secondary)]">
+                  <tr><td class="text-[var(--text-primary)]">INPUT_CLOCK</td><td class="text-[var(--accent-primary)]">PIN_Y2</td><td>50 MHz Oscillator</td></tr>
+                  <tr><td class="text-[var(--text-primary)]">LED[0]</td><td>PIN_E21</td><td>LEDG0 (LSB)</td></tr>
+                  <tr><td class="text-[var(--text-primary)]">LED[1]</td><td>PIN_E22</td><td>LEDG1</td></tr>
+                  <tr><td class="text-[var(--text-primary)]">LED[2]</td><td>PIN_E25</td><td>LEDG2</td></tr>
+                  <tr><td class="text-[var(--text-primary)]">LED[3]</td><td>PIN_E24</td><td>LEDG3</td></tr>
+                  <tr><td class="text-[var(--text-primary)]">LED[4]</td><td>PIN_H21</td><td>LEDG4</td></tr>
+                  <tr><td class="text-[var(--text-primary)]">LED[5]</td><td>PIN_G20</td><td>LEDG5</td></tr>
+                  <tr><td class="text-[var(--text-primary)]">LED[6]</td><td>PIN_G22</td><td>LEDG6</td></tr>
+                  <tr><td class="text-[var(--text-primary)]">LED[7]</td><td>PIN_G21</td><td>LEDG7 (MSB)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -260,13 +393,13 @@
         </div>
 
         <!-- Timing & Firmware -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="soc-two-col">
           <div class="card-static p-5 sm:p-6 space-y-3">
             <h3 class="text-base font-bold font-heading text-[var(--text-primary)]">Firmware (<code class="text-xs font-mono text-[var(--accent-primary)]">counter.c</code>)</h3>
             <p class="text-sm text-[var(--text-secondary)] leading-relaxed prose-justify">
               The Nios II C application drives the memory-mapped 8-bit LED PIO directly using <code class="font-mono text-[var(--accent-primary)]">IOWR_8DIRECT</code>, incrementing from <code class="font-mono">0x00</code> to <code class="font-mono">0xFF</code> every 100 ms with a 1-second pause at <code class="font-mono">0xFF</code>.
             </p>
-            <pre class="p-4 rounded-lg bg-[#0d1416] text-teal-200 text-xs font-mono overflow-x-auto border border-[var(--border-color)]"><code>#define LED_BASE 0x00081020
+            <pre class="soc-code-block font-mono"><code>#define LED_BASE 0x00081020
 #define OFFSET   0x00000000
 
 while (1) {
@@ -283,12 +416,12 @@ while (1) {
           <div class="card-static p-5 sm:p-6 space-y-3">
             <h3 class="text-base font-bold font-heading text-[var(--text-primary)]">Quartus II 13.1 &amp; TimeQuest Timing Summary</h3>
             <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
-              <li class="flex justify-between border-b border-[var(--border-color)] pb-1.5"><span>Fitter Status</span><span class="font-mono text-[var(--accent-primary)]">Successful</span></li>
-              <li class="flex justify-between border-b border-[var(--border-color)] pb-1.5"><span>Total Pins Used</span><span class="font-mono text-[var(--text-primary)]">9 / 529 (2%)</span></li>
-              <li class="flex justify-between border-b border-[var(--border-color)] pb-1.5"><span>Slow 85°C Setup Slack (<code class="text-xs">altera_reserved_tck</code>)</span><span class="font-mono text-[var(--accent-primary)]">+44.553 ns</span></li>
-              <li class="flex justify-between border-b border-[var(--border-color)] pb-1.5"><span>Slow 85°C Hold Slack</span><span class="font-mono text-[var(--text-primary)]">+0.402 ns</span></li>
-              <li class="flex justify-between border-b border-[var(--border-color)] pb-1.5"><span>Design-Wide TNS</span><span class="font-mono text-[var(--text-primary)]">0.000 ns</span></li>
-              <li class="flex justify-between pt-0.5"><span>Embedded Multipliers / PLLs</span><span class="font-mono text-[var(--text-primary)]">0 / 532 · 0 / 4</span></li>
+              <li class="soc-timing-row"><span>Fitter Status</span><span class="font-mono text-[var(--accent-primary)] shrink-0">Successful</span></li>
+              <li class="soc-timing-row"><span>Total Pins Used</span><span class="font-mono text-[var(--text-primary)] shrink-0">9 / 529 (2%)</span></li>
+              <li class="soc-timing-row"><span>Slow 85°C Setup Slack (<code class="text-xs">altera_reserved_tck</code>)</span><span class="font-mono text-[var(--accent-primary)] shrink-0">+44.553 ns</span></li>
+              <li class="soc-timing-row"><span>Slow 85°C Hold Slack</span><span class="font-mono text-[var(--text-primary)] shrink-0">+0.402 ns</span></li>
+              <li class="soc-timing-row"><span>Design-Wide TNS</span><span class="font-mono text-[var(--text-primary)] shrink-0">0.000 ns</span></li>
+              <li class="soc-timing-row"><span>Embedded Multipliers / PLLs</span><span class="font-mono text-[var(--text-primary)] shrink-0">0 / 532 · 0 / 4</span></li>
             </ul>
           </div>
         </div>
@@ -304,21 +437,21 @@ while (1) {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <figure class="card-static overflow-hidden bg-white p-3">
+          <figure class="soc-figure card-static border border-[var(--border-color)]" tabindex="0">
             <img src="../../assets/images/projects/fpga-soc-nios2/de2-115-block-diagram.jpg"
                  alt="DE2-115 FPGA System Block Diagram from User Manual"
                  class="w-full h-auto rounded object-contain"
                  loading="lazy" width="1737" height="1240" decoding="async" />
-            <figcaption class="pt-2.5 text-[11px] font-mono text-slate-600 text-center">
+            <figcaption class="soc-figcaption">
               DE2-115 Block Diagram — Cyclone IV E, SDRAM0/1, SRAM, Flash, LEDs &amp; I/O
             </figcaption>
           </figure>
-          <figure class="card-static overflow-hidden bg-white p-3">
+          <figure class="soc-figure card-static border border-[var(--border-color)]" tabindex="0">
             <img src="../../assets/images/projects/fpga-soc-nios2/de2-115-board-bottom.jpg"
                  alt="DE2-115 FPGA Board Bottom View from User Manual"
                  class="w-full h-auto rounded object-contain"
                  loading="lazy" width="1160" height="769" decoding="async" />
-            <figcaption class="pt-2.5 text-[11px] font-mono text-slate-600 text-center">
+            <figcaption class="soc-figcaption">
               DE2-115 Bottom View — EEPROM &amp; SD Card Socket
             </figcaption>
           </figure>
@@ -328,31 +461,33 @@ while (1) {
 
     <!-- Part 2 Roadmap & Demo Video -->
     <section class="py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="card-static p-5 sm:p-6 space-y-3 border border-[var(--border-highlight)]">
-          <span class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)]">Part 2 · Ongoing</span>
-          <h3 class="text-xl font-bold font-heading text-[var(--text-primary)]">JPEG Image Encoder SoC Roadmap</h3>
-          <p class="text-sm text-[var(--text-secondary)] leading-relaxed prose-justify">
-            The next phase replaces on-chip RAM with external onboard SDRAM and adds multi-clock domain synchronization for software JPEG compression via <code class="font-mono text-[var(--accent-primary)]">altera_hostfs</code>.
-          </p>
-          <ul class="space-y-2 text-sm text-[var(--text-secondary)] list-disc list-inside">
-            <li>SDRAM Controller (<code class="font-mono text-xs">4 banks · Row 13 · Col 10 · t_ac 6 ns</code>)</li>
-            <li>Avalon ALTPLL (<code class="font-mono text-xs">100 MHz</code>, <code class="font-mono text-xs">10 MHz</code>, <code class="font-mono text-xs">100 MHz @ -65°</code>)</li>
-            <li>Clock Crossing Bridge between 100 MHz and 10 MHz domains</li>
-            <li>Host filesystem I/O (<code class="font-mono text-xs">/mnt/host</code>) with LED processing status</li>
-          </ul>
-        </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="soc-two-col">
+          <div class="card-static p-5 sm:p-6 space-y-3 border border-[var(--border-highlight)]">
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--accent-primary)]">Part 2 · Ongoing</span>
+            <h3 class="text-xl font-bold font-heading text-[var(--text-primary)]">JPEG Image Encoder SoC Roadmap</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed prose-justify">
+              The next phase replaces on-chip RAM with external onboard SDRAM and adds multi-clock domain synchronization for software JPEG compression via <code class="font-mono text-[var(--accent-primary)]">altera_hostfs</code>.
+            </p>
+            <ul class="soc-roadmap-list space-y-2 text-sm text-[var(--text-secondary)]">
+              <li>SDRAM Controller (<code class="font-mono text-xs">4 banks · Row 13 · Col 10 · t_ac 6 ns</code>)</li>
+              <li>Avalon ALTPLL (<code class="font-mono text-xs">100 MHz</code>, <code class="font-mono text-xs">10 MHz</code>, <code class="font-mono text-xs">100 MHz @ -65°</code>)</li>
+              <li>Clock Crossing Bridge between 100 MHz and 10 MHz domains</li>
+              <li>Host filesystem I/O (<code class="font-mono text-xs">/mnt/host</code>) with LED processing status</li>
+            </ul>
+          </div>
 
-        <div class="card-static p-5 sm:p-6 flex flex-col justify-center items-start space-y-3">
-          <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">Hardware Demo</span>
-          <h3 class="text-xl font-bold font-heading text-[var(--text-primary)]">Working LED Counter Video — Coming Soon</h3>
-          <p class="text-sm text-[var(--text-secondary)] leading-relaxed prose-justify">
-            A live hardware recording of the DE2-115 green LEDs running the Nios II/s binary counter will be uploaded to the repository's <code class="font-mono text-[var(--accent-primary)]">media/</code> folder and embedded here.
-          </p>
-          <a href="https://github.com/SSW6421/de2-115-nios2-soc-design" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:underline">
-            <span>Follow progress on GitHub &rarr;</span>
-          </a>
+          <div class="card-static p-5 sm:p-6 flex flex-col justify-center items-start space-y-3">
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">Hardware Demo</span>
+            <h3 class="text-xl font-bold font-heading text-[var(--text-primary)]">Working LED Counter Video — Coming Soon</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed prose-justify">
+              A live hardware recording of the DE2-115 green LEDs running the Nios II/s binary counter will be uploaded to the repository's <code class="font-mono text-[var(--accent-primary)]">media/</code> folder and embedded here.
+            </p>
+            <a href="https://github.com/SSW6421/de2-115-nios2-soc-design" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:underline">
+              <span>Follow progress on GitHub &rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
